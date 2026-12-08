@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
+import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
@@ -34,6 +35,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
           {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined}>{l.label}</a>)}
         </div>
       </div>
+      <Mesh />
     </header>
 
     <section id="expertise" class="section wrap">
