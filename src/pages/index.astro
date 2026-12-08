@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { loadContent } from "../lib/content";
+const { seo, profile } = await loadContent();
 ---
-<Base title="Majd Yaqub | Senior Backend Engineer">
+<Base title={seo.title} description={seo.description}>
   <main class="wrap prose">
-    <h1>Majd Yaqub</h1>
-    <p>The new site is on its way.</p>
+    <h1>{profile.name}</h1>
+    <p>{profile.headline}. {profile.subheadline}.</p>
   </main>
 </Base>

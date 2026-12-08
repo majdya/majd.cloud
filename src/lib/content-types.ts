@@ -1,0 +1,23 @@
+// The content schema, shared by every content source and by the pages.
+// A source (JSON file, Supabase, MongoDB...) must return exactly this shape.
+export interface Seo { title: string; description: string }
+export interface Profile {
+  name: string; headline: string; subheadline: string; intro: string; featuredTech: string[];
+  cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
+}
+/** A layer of the stack. crossCutting draws it as a rail beside the other layers (e.g. observability); foundation draws it as the full-width base. */
+export interface Expertise { category: string; technologies: string[]; proof: string; crossCutting: boolean; foundation: boolean; icon: string }
+/** Four-part case study. `confirm` lists evidence still missing; it shows only in /admin, never on the site. */
+export interface CaseStudy {
+  slug: string; name: string; title: string; summary: string; role: string; period: string;
+  context: string; problem: string; decisions: string[]; impact: string[]; technologies: string[];
+  confirm: string[]; published: boolean; icon: string;
+}
+/** start/end are "YYYY-MM"; an empty end means the role is current. */
+export interface Job { company: string; companyUrl: string; title: string; start: string; end: string; featured: boolean; highlights: string[] }
+export interface Education { name: string; detail: string; period: string }
+export interface Step { title: string; body: string; icon: string }
+export interface Content {
+  seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
+  experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
+}
