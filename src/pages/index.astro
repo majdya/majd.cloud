@@ -26,8 +26,8 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
   <main>
     <header class="hero wrap">
       <div>
-        <h1>{profile.headline}</h1>
-        <p class="hero__sub">{profile.subheadline}</p>
+        <h1>{profile.headline.split(" ").map((w, i) => <>{i > 0 && " "}<span class="nowrap">{w}</span></>)}</h1>
+        <p class="hero__sub">{profile.subheadline.split(" · ").map((w, i) => <>{i > 0 && " · "}<span class="nowrap">{w}</span></>)}</p>
         <p class="hero__intro">{profile.intro}</p>
         <ul class="chips" aria-label="Core technologies">{profile.featuredTech.map((t) => <li>{t}</li>)}</ul>
         <div class="btns">
@@ -40,7 +40,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
 
     <section id="expertise" class="section wrap">
       <h2>Expertise</h2>
-      <p class="section__lede">The layers of a system, from the screen down to the infrastructure. Backend is where I live. Select a layer to see where I've used it.</p>
+      <p class="section__lede">The layers of a system, from the screen down to the infrastructure. Select a layer to see where I've used it.</p>
       <Expertise layers={expertise} studies={studies} />
     </section>
 
@@ -90,7 +90,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
     </section>
   </main>
   <footer id="contact" class="footer wrap">
-    <span>Hiring for backend or infrastructure? {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>
+    <span>Hiring for a full-stack or platform role? {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>
     <nav aria-label="Elsewhere">
       {profile.linkedinUrl && <a href={profile.linkedinUrl} rel="me noopener">LinkedIn</a>}
       {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener">GitHub</a>}

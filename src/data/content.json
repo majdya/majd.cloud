@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "Majd Yaqub | Senior Backend Engineer, distributed systems and real-time data",
-    "description": "Senior Backend Engineer building distributed, real-time systems on Azure and Kubernetes: C#/.NET, Node.js, Python, Kafka, RabbitMQ. Case studies from logistics, industrial IoT and computer vision."
+    "title": "Majd Yaqub | Senior Full-Stack Platform Engineer",
+    "description": "Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud on Azure and Kubernetes. React, C#/.NET, Node.js, Python, Kafka. Case studies from logistics, industrial IoT and computer vision."
   },
   "profile": {
     "name": "Majd Yaqub",
-    "headline": "Senior Backend Engineer",
-    "subheadline": "Distributed systems, cloud infrastructure and real-time data",
-    "intro": "I build backend platforms that move live data reliably: delivery fleets, industrial sensors and real-time analytics, running on Azure and Kubernetes. Seven years in production, from the device to the dashboard.",
+    "headline": "Senior Full-Stack Platform Engineer",
+    "subheadline": "UI · APIs · Distributed Systems · Cloud",
+    "intro": "I build platforms end to end, from the screens people use to the APIs, event pipelines and cloud underneath: delivery fleets, industrial sensors and real-time analytics on Azure and Kubernetes. Seven years in production.",
     "featuredTech": [
       "C# / .NET",
       "Node.js",
