@@ -76,11 +76,12 @@ const isDev = import.meta.env.DEV;
       { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated", wide: true },
       { key: "confirm", label: "Evidence still missing (never shown on the site)", kind: "lines", hint: "Delete a line once you've added it above", wide: true },
     ], blank: { name: "", title: "", role: "", period: "", slug: "", published: false, summary: "", context: "", problem: "", decisions: [], impact: [], technologies: [], confirm: [] } },
-    { key: "expertise", title: "Expertise", fields: [
+    { key: "expertise", title: "Expertise (top layer first)", fields: [
       { key: "category", label: "Area", kind: "text" },
       { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated" },
       { key: "proof", label: "Where you used it", kind: "text", wide: true },
-    ], blank: { category: "", technologies: [], proof: "" } },
+      { key: "crossCutting", label: "Spans every layer (drawn as a side rail)", kind: "check" },
+    ], blank: { category: "", technologies: [], proof: "", crossCutting: false } },
     { key: "experience", title: "Experience", fields: [
       { key: "title", label: "Role", kind: "text" },
       { key: "company", label: "Company", kind: "text" },

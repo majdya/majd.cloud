@@ -190,3 +190,46 @@ img, svg { max-width: 100%; }
 [id] { scroll-margin-top: 104px; }
 @media (min-width: 720px) { [id] { scroll-margin-top: 80px; } }
 @media (max-width: 719px) { .nav__links { gap: 0 12px; font-size: 14px; } }
+
+/* Expertise: an architecture stack with a cross-cutting rail */
+.xp { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .xp { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; } }
+.xp__diagram { display: grid; gap: 8px; }
+@media (min-width: 720px) { .xp__diagram { grid-template-columns: minmax(0, 1fr) repeat(var(--rails), 132px); } }
+.xp__stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; position: relative; }
+/* the spine: a blue line joining the layers, like a request travelling down the stack */
+.xp__stack::before { content: ""; position: absolute; left: 22px; top: 24px; bottom: 24px; width: 2px; background: var(--blue-tint); }
+.xp__layer { position: relative; width: 100%; display: grid; gap: 8px; padding: 16px 16px 16px 48px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.xp__layer::before { content: ""; position: absolute; left: 16px; top: 21px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--blue); }
+.xp__layer:hover { border-color: var(--blue); }
+.xp__name { font-weight: 600; font-size: 17px; line-height: 1.3; }
+.xp__tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp__tech span { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border-radius: 5px; background: var(--bg); color: var(--muted); }
+.xp__layer[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.xp__layer[aria-pressed="true"]::before { background: var(--red); border-color: #fff; }
+.xp__layer[aria-pressed="true"] .xp__tech span { background: rgba(255, 255, 255, 0.14); color: #fff; }
+/* the rail: dashed, because it touches every layer rather than sitting in one */
+.xp__rail { border-style: dashed; align-content: start; }
+@media (min-width: 720px) {
+  .xp__rail { padding: 48px 14px 16px; }
+  .xp__rail::before { left: 50%; margin-left: -7px; top: 16px; }
+  .xp__rail .xp__name { font-size: 15px; }
+}
+.xp__detail { background: var(--blue-tint); border-radius: 12px; padding: 24px; }
+@media (min-width: 1000px) { .xp__detail { position: sticky; top: 96px; } }
+.xp__detail h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.xp__detail p { margin: 0; }
+.xp__used { margin-top: 14px !important; font-weight: 400; }
+.xp__used a { color: var(--red); font-weight: 600; }
+[data-xp][hidden] { display: none; }
+.xp__layer { transition: none; }
+/* Phones and tablets: the detail opens right under the chosen layer. Wide screens: a side panel. */
+.xp__inline { position: relative; margin: 8px 0 4px; padding: 16px 18px; background: var(--blue-tint); border-radius: 10px; }
+.xp__inline p { margin: 0; }
+.xp__inline[hidden] { display: none; }
+.xp__detail { display: none; }
+@media (min-width: 720px) { .xp__railinline { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .xp__inline, .xp__railinline { display: none !important; }
+  .xp__detail { display: block; }
+}

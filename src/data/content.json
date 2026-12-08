@@ -8,7 +8,14 @@
     "headline": "Senior Backend Engineer",
     "subheadline": "Distributed systems, cloud infrastructure and real-time data",
     "intro": "I build backend platforms that move live data reliably: delivery fleets, industrial sensors and real-time analytics, running on Azure and Kubernetes. Seven years in production, from the device to the dashboard.",
-    "featuredTech": ["C# / .NET", "Node.js", "Python", "Kafka", "Kubernetes", "Azure"],
+    "featuredTech": [
+      "C# / .NET",
+      "Node.js",
+      "Python",
+      "Kafka",
+      "Kubernetes",
+      "Azure"
+    ],
     "cvUrl": "",
     "email": "",
     "githubUrl": "https://github.com/majdya",
@@ -16,34 +23,76 @@
   },
   "expertise": [
     {
+      "category": "Frontend and mobile",
+      "technologies": [
+        "React",
+        "Angular",
+        "React Native",
+        "Flutter"
+      ],
+      "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
+      "crossCutting": false
+    },
+    {
       "category": "Backend services",
-      "technologies": ["C#", ".NET", "ASP.NET Core", "Node.js", "Python", "gRPC", "REST"],
-      "proof": "Services behind real-time fleet management and routing at HAAT; Python microservices at Lynxight"
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Node.js",
+        "Python",
+        "gRPC",
+        "REST"
+      ],
+      "proof": "Services behind real-time fleet management and routing at HAAT; Python microservices at Lynxight",
+      "crossCutting": false
     },
     {
       "category": "Messaging and streaming",
-      "technologies": ["Kafka", "RabbitMQ", "Azure Event Hub", "Redis"],
-      "proof": "Event-driven pipelines from IoT gateways and delivery operations to live dashboards"
+      "technologies": [
+        "Kafka",
+        "RabbitMQ",
+        "Google Pub/Sub",
+        "Azure Event Hub",
+        "Redis"
+      ],
+      "proof": "Event-driven pipelines from IoT gateways and delivery operations to live dashboards",
+      "crossCutting": false
     },
     {
       "category": "Data",
-      "technologies": ["PostgreSQL", "SQL Server", "MySQL", "MongoDB", "InfluxDB"],
-      "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight"
+      "technologies": [
+        "PostgreSQL",
+        "SQL Server",
+        "MySQL",
+        "MongoDB",
+        "InfluxDB"
+      ],
+      "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight",
+      "crossCutting": false
     },
     {
       "category": "Cloud and infrastructure",
-      "technologies": ["Azure", "Azure Functions", "Kubernetes", "Docker", "Terraform"],
-      "proof": "Highly available, cloud-native services and infrastructure as code"
+      "technologies": [
+        "Azure",
+        "Azure Functions",
+        "Kubernetes",
+        "Docker",
+        "Terraform"
+      ],
+      "proof": "Highly available, cloud-native services and infrastructure as code",
+      "crossCutting": false
     },
     {
       "category": "Observability and delivery",
-      "technologies": ["Datadog", "Grafana", "Prometheus", "CI/CD"],
-      "proof": "Monitoring, pipelines and performance work on every platform I've run"
-    },
-    {
-      "category": "Frontend and mobile",
-      "technologies": ["React", "Angular", "React Native", "Flutter"],
-      "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight"
+      "technologies": [
+        "Datadog",
+        "Grafana",
+        "Prometheus",
+        "CI/CD"
+      ],
+      "proof": "Monitoring, pipelines and performance work on every platform I've run",
+      "crossCutting": true
     }
   ],
   "caseStudies": [
@@ -62,7 +111,22 @@
         "Observability through Datadog and Grafana, plus CI/CD and engineering practices across the platform."
       ],
       "impact": [],
-      "technologies": ["C#", ".NET", "ASP.NET Core", "Kafka", "RabbitMQ", "PostgreSQL", "SQL Server", "Redis", "gRPC", "Azure", "Kubernetes", "Terraform", "Datadog", "Grafana"],
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Kafka",
+        "RabbitMQ",
+        "PostgreSQL",
+        "SQL Server",
+        "Redis",
+        "gRPC",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Datadog",
+        "Grafana"
+      ],
       "confirm": [
         "A specific problem you solved (lag, scaling, reliability) and what changed",
         "Any numbers you can share: orders, couriers, events per second, latency, uptime"
@@ -88,7 +152,22 @@
         "Owned the solution end to end for four years, from gateway to dashboard.",
         "Plant teams could see the live state of monitored assets and plan maintenance before failures."
       ],
-      "technologies": ["Azure Event Hub", "Azure Functions", "C#", "Node.js", "Python", "InfluxDB", "MongoDB", "MySQL", "Redis", "Docker", "Grafana", "React", "Angular", "Flutter"],
+      "technologies": [
+        "Azure Event Hub",
+        "Azure Functions",
+        "C#",
+        "Node.js",
+        "Python",
+        "InfluxDB",
+        "MongoDB",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "Grafana",
+        "React",
+        "Angular",
+        "Flutter"
+      ],
       "confirm": [
         "Scale numbers: sites, sensors, messages per second",
         "Any cost, uptime or reliability result you can back up"
@@ -110,7 +189,14 @@
         "Built a monitoring platform with React, Node.js, Redis and Prometheus."
       ],
       "impact": [],
-      "technologies": ["Python", "Node.js", "SQL", "Redis", "Prometheus", "React"],
+      "technologies": [
+        "Python",
+        "Node.js",
+        "SQL",
+        "Redis",
+        "Prometheus",
+        "React"
+      ],
       "confirm": [
         "One concrete improvement and its effect (query time, throughput, alert latency)"
       ],
@@ -183,13 +269,33 @@
   ],
   "earlier": "Before 2019: QA, deployment and test automation at Hola (2017) and Shield34 (2018).",
   "education": [
-    { "name": "Founders and Coders", "detail": "Full-stack developer course, 16 weeks: Node.js, PostgreSQL, React, TDD", "period": "Mar – Aug 2019" },
-    { "name": "Hewlett Packard Enterprise", "detail": "Test automation course and certification: Selenium with Java and Python", "period": "Mar – Jun 2016" }
+    {
+      "name": "Founders and Coders",
+      "detail": "Full-stack developer course, 16 weeks: Node.js, PostgreSQL, React, TDD",
+      "period": "Mar – Aug 2019"
+    },
+    {
+      "name": "Hewlett Packard Enterprise",
+      "detail": "Test automation course and certification: Selenium with Java and Python",
+      "period": "Mar – Jun 2016"
+    }
   ],
   "workflow": [
-    { "title": "Define", "body": "Requirements, constraints and the architecture are written down before any code or prompt." },
-    { "title": "Generate", "body": "AI tools draft code and tests and help explore edge cases." },
-    { "title": "Review", "body": "I read every change like a teammate's pull request, checking data flow, security and trade-offs." },
-    { "title": "Verify", "body": "Tests, staging and production monitoring decide what ships." }
+    {
+      "title": "Define",
+      "body": "Requirements, constraints and the architecture are written down before any code or prompt."
+    },
+    {
+      "title": "Generate",
+      "body": "AI tools draft code and tests and help explore edge cases."
+    },
+    {
+      "title": "Review",
+      "body": "I read every change like a teammate's pull request, checking data flow, security and trade-offs."
+    },
+    {
+      "title": "Verify",
+      "body": "Tests, staging and production monitoring decide what ships."
+    }
   ]
 }

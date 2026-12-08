@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
+import Expertise from "../components/Expertise.astro";
 import { loadContent } from "../lib/content";
 const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
@@ -34,6 +35,12 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
       <Mesh />
     </header>
 
+    <section id="expertise" class="section wrap">
+      <h2>Expertise</h2>
+      <p class="section__lede">The layers of a system, from the screen down to the infrastructure. Backend is where I live. Select a layer to see where I've used it.</p>
+      <Expertise layers={expertise} studies={studies} />
+    </section>
+
     <section id="work" class="section wrap">
       <h2>Case studies</h2>
       <p class="section__lede">Three production systems: what they were for, what was hard, and the decisions I made.</p>
@@ -47,20 +54,6 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
           </a>
         ))}
       </div>
-    </section>
-
-    <section id="expertise" class="section wrap">
-      <h2>Expertise</h2>
-      <p class="section__lede">Backend first, with the infrastructure and the screens around it. Each area is something I've run in production.</p>
-      <ul class="stack">
-        {expertise.map((e) => (
-          <li>
-            <span class="stack__name">{e.category}</span>
-            <span class="stack__tools">{e.technologies.join(", ")}</span>
-            <span class="stack__proof">{e.proof}</span>
-          </li>
-        ))}
-      </ul>
     </section>
 
     <section id="experience" class="section wrap">

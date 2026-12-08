@@ -8,7 +8,8 @@ export interface Profile {
   name: string; headline: string; subheadline: string; intro: string; featuredTech: string[];
   cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
 }
-export interface Expertise { category: string; technologies: string[]; proof: string }
+/** A layer of the stack. crossCutting draws it as a rail beside the other layers (e.g. observability). */
+export interface Expertise { category: string; technologies: string[]; proof: string; crossCutting: boolean }
 /** Four-part case study. `confirm` lists evidence still missing; it shows only in /admin, never on the site. */
 export interface CaseStudy {
   slug: string; name: string; title: string; summary: string; role: string; period: string;
