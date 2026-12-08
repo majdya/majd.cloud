@@ -1,0 +1,318 @@
+{
+  "seo": {
+    "title": "Majd Yaqub | Senior Backend Engineer, distributed systems and real-time data",
+    "description": "Senior Backend Engineer building distributed, real-time systems on Azure and Kubernetes: C#/.NET, Node.js, Python, Kafka, RabbitMQ. Case studies from logistics, industrial IoT and computer vision."
+  },
+  "profile": {
+    "name": "Majd Yaqub",
+    "headline": "Senior Backend Engineer",
+    "subheadline": "Distributed systems, cloud infrastructure and real-time data",
+    "intro": "I build backend platforms that move live data reliably: delivery fleets, industrial sensors and real-time analytics, running on Azure and Kubernetes. Seven years in production, from the device to the dashboard.",
+    "featuredTech": [
+      "C# / .NET",
+      "Node.js",
+      "Python",
+      "Kafka",
+      "Kubernetes",
+      "Azure"
+    ],
+    "cvUrl": "",
+    "email": "",
+    "githubUrl": "https://github.com/majdya",
+    "linkedinUrl": ""
+  },
+  "expertise": [
+    {
+      "category": "Frontend and mobile",
+      "technologies": [
+        "React",
+        "React Native",
+        "Flutter"
+      ],
+      "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
+      "crossCutting": false,
+      "icon": "screen",
+      "foundation": false
+    },
+    {
+      "category": "Backend services",
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Node.js",
+        "Python",
+        "gRPC",
+        "REST"
+      ],
+      "proof": "Services behind real-time fleet management and routing at HAAT; Python microservices at Lynxight",
+      "crossCutting": false,
+      "icon": "server",
+      "foundation": false
+    },
+    {
+      "category": "Messaging and streaming",
+      "technologies": [
+        "Kafka",
+        "RabbitMQ",
+        "Google Pub/Sub",
+        "Azure Event Hub",
+        "Redis"
+      ],
+      "proof": "Event-driven pipelines from IoT gateways and delivery operations to live dashboards",
+      "crossCutting": false,
+      "icon": "stream",
+      "foundation": false
+    },
+    {
+      "category": "Data",
+      "technologies": [
+        "PostgreSQL",
+        "SQL Server",
+        "MySQL",
+        "MongoDB",
+        "InfluxDB"
+      ],
+      "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight",
+      "crossCutting": false,
+      "icon": "database",
+      "foundation": false
+    },
+    {
+      "category": "Cloud and infrastructure",
+      "technologies": [
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Docker",
+        "Azure Functions"
+      ],
+      "proof": "The platform everything else runs on: services on Azure and Kubernetes at HAAT, defined as code in Terraform, and serverless ingestion on Azure Functions at Feelit.",
+      "crossCutting": false,
+      "icon": "cloud",
+      "foundation": false
+    },
+    {
+      "category": "Observability and delivery",
+      "technologies": [
+        "Datadog",
+        "Grafana",
+        "Prometheus",
+        "CI/CD"
+      ],
+      "proof": "Monitoring, pipelines and performance work on every platform I've run",
+      "crossCutting": true,
+      "icon": "pulse",
+      "foundation": false
+    }
+  ],
+  "caseStudies": [
+    {
+      "slug": "haat-realtime-logistics",
+      "name": "HAAT Delivery",
+      "title": "Real-time logistics platform",
+      "summary": "Keeping fleet management and routing live for a delivery service in towns where many homes have no street address.",
+      "role": "Senior Infrastructure Engineer",
+      "period": "Jul 2026 – now",
+      "context": "HAAT is a food and goods delivery platform serving Arab communities across northern Israel, where many homes have no formal street address. Couriers and customers rely on it to get orders to the right door anyway.",
+      "problem": "Fleet management, routing and order flow all happen in real time. The backend has to stay available, observable and fast while the platform keeps changing.",
+      "decisions": [
+        "Event-driven messaging with Kafka and RabbitMQ between services, so live order and courier updates don't depend on synchronous calls.",
+        "Cloud-native C#/.NET services with gRPC and REST, running on Azure and Kubernetes, with infrastructure managed in Terraform.",
+        "Observability through Datadog and Grafana, plus CI/CD and engineering practices across the platform."
+      ],
+      "impact": [],
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Kafka",
+        "RabbitMQ",
+        "PostgreSQL",
+        "SQL Server",
+        "Redis",
+        "gRPC",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Datadog",
+        "Grafana"
+      ],
+      "confirm": [
+        "A specific problem you solved (lag, scaling, reliability) and what changed",
+        "Any numbers you can share: orders, couriers, events per second, latency, uptime"
+      ],
+      "published": true,
+      "icon": "route"
+    },
+    {
+      "slug": "feelit-industrial-iot",
+      "name": "Feelit Technologies",
+      "title": "Industrial IoT, sensor to dashboard",
+      "summary": "An end-to-end platform that turns nanotech sensors on pipes, valves and steam traps into live asset health.",
+      "role": "Full Stack Developer, IoT Solutions",
+      "period": "Aug 2019 – Nov 2023",
+      "context": "Feelit makes printed, nanotechnology-based sticker sensors for industrial equipment such as pipes, valves and steam traps. Paired with a wireless edge device, they report changes in the equipment's condition.",
+      "problem": "Raw readings from gateways in industrial plants had to reach the cloud securely and become a live, trustworthy picture of every asset that maintenance teams could act on.",
+      "decisions": [
+        "Encrypted communication between the IoT gateways and the company's servers.",
+        "Ingestion on Azure Event Hub with Azure Functions, decoupling the sensor stream from processing and analysis.",
+        "InfluxDB for time-series readings, with MongoDB, MySQL and Redis for operational data.",
+        "React dashboards and Grafana for the live state of assets, and a Flutter app for site surveys and sensor setup."
+      ],
+      "impact": [
+        "Owned the solution end to end for four years, from gateway to dashboard.",
+        "Plant teams could see the live state of monitored assets and plan maintenance before failures."
+      ],
+      "technologies": [
+        "Azure Event Hub",
+        "Azure Functions",
+        "C#",
+        "Node.js",
+        "Python",
+        "InfluxDB",
+        "MongoDB",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "Grafana",
+        "React",
+        "Flutter"
+      ],
+      "confirm": [
+        "Scale numbers: sites, sensors, messages per second",
+        "Any cost, uptime or reliability result you can back up"
+      ],
+      "published": true,
+      "icon": "sensor"
+    },
+    {
+      "slug": "lynxight-realtime-analytics",
+      "name": "Lynxight",
+      "title": "Real-time analytics for drowning detection",
+      "summary": "Data processing and monitoring behind computer vision that alerts lifeguards to swimmers in distress.",
+      "role": "Senior Software Developer",
+      "period": "May 2024 – Oct 2024",
+      "context": "Lynxight uses overhead cameras and real-time video analysis to detect early signs of drowning and alert lifeguards, without changing a pool's infrastructure.",
+      "problem": "Alerts are only useful if the data behind them is processed in real time and the system's health is visible to the team running it.",
+      "decisions": [
+        "Optimised a Python microservices cluster for real-time data processing.",
+        "Tuned SQL for near real-time analytics.",
+        "Built a monitoring platform with React, Node.js, Redis and Prometheus."
+      ],
+      "impact": [],
+      "technologies": [
+        "Python",
+        "Node.js",
+        "SQL",
+        "Redis",
+        "Prometheus",
+        "React"
+      ],
+      "confirm": [
+        "One concrete improvement and its effect (query time, throughput, alert latency)"
+      ],
+      "published": true,
+      "icon": "eye"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Feelit Technologies",
+      "companyUrl": "https://feelit.tech/",
+      "title": "Full Stack Developer, IoT Solutions",
+      "start": "2019-08",
+      "end": "2023-11",
+      "featured": false,
+      "highlights": [
+        "Designed and built the end-to-end IoT platform for Feelit's industrial sensors.",
+        "Encrypted gateway-to-server communication; ingestion on Azure Event Hub and Functions.",
+        "Live dashboards for asset health and predictive maintenance."
+      ]
+    },
+    {
+      "company": "Kav Mashve",
+      "companyUrl": "https://kavmashve.org.il/en/",
+      "title": "Full Stack Bootcamp Mentor",
+      "start": "2022-04",
+      "end": "2023-02",
+      "featured": false,
+      "highlights": [
+        "Mentored students and graduates in Node.js, React, SQL, MongoDB, Docker, CI/CD and cloud deployment.",
+        "Pair programming and code review on real projects."
+      ]
+    },
+    {
+      "company": "Lynxight",
+      "companyUrl": "https://lynxight.com/",
+      "title": "Senior Software Developer",
+      "start": "2024-05",
+      "end": "2024-10",
+      "featured": false,
+      "highlights": [
+        "Optimised a Python microservices cluster for real-time data processing.",
+        "SQL tuned for near real-time analytics.",
+        "Monitoring platform with React, Node.js, Redis and Prometheus."
+      ]
+    },
+    {
+      "company": "Independent consultant",
+      "companyUrl": "",
+      "title": "Senior Software Engineer",
+      "start": "2025-03",
+      "end": "",
+      "featured": false,
+      "highlights": [
+        "Freelance senior engineering for an early-stage startup in stealth."
+      ]
+    },
+    {
+      "company": "HAAT Delivery",
+      "companyUrl": "https://apps.apple.com/il/app/haat/id1496579620",
+      "title": "Senior Infrastructure Engineer",
+      "start": "2026-07",
+      "end": "",
+      "featured": true,
+      "highlights": [
+        "Design and evolve the backend platform behind real-time logistics and delivery.",
+        "Highly available, cloud-native services for fleet management and routing on Azure and Kubernetes.",
+        "Performance, reliability and observability across the platform; infrastructure, CI/CD and engineering practices."
+      ]
+    }
+  ],
+  "earlier": "Before 2019: QA, deployment and test automation at Hola (2017) and Shield34 (2018).",
+  "education": [
+    {
+      "name": "Founders and Coders",
+      "detail": "Full-stack developer course, 16 weeks: Node.js, PostgreSQL, React, TDD",
+      "period": "Mar – Aug 2019"
+    },
+    {
+      "name": "Hewlett Packard Enterprise",
+      "detail": "Test automation course and certification: Selenium with Java and Python",
+      "period": "Mar – Jun 2016"
+    }
+  ],
+  "workflow": [
+    {
+      "title": "Define",
+      "body": "Requirements, constraints and the architecture are written down before any code or prompt.",
+      "icon": "pencil"
+    },
+    {
+      "title": "Generate",
+      "body": "AI tools draft code and tests and help explore edge cases.",
+      "icon": "spark"
+    },
+    {
+      "title": "Review",
+      "body": "I read every change like a teammate's pull request, checking data flow, security and trade-offs.",
+      "icon": "search"
+    },
+    {
+      "title": "Verify",
+      "body": "Tests, staging and production monitoring decide what ships.",
+      "icon": "shield"
+    }
+  ]
+}
