@@ -1,32 +1,46 @@
-// The only module that knows where content lives.
-// POC: a JSON file in the repo. To move to Supabase (or any database), keep these
-// types and replace the body of loadContent() with queries; pages do not change.
-import data from "../data/content.json";
+// The only module pages import for content. It picks a source by the CONTENT_SOURCE
+// environment variable (default "json"), checks the result against the shared schema,
+// and caches it for the rest of the build. To add a source, implement ContentSource in
+// src/lib/sources/ and register it below; pages and types do not change.
+import type { Content } from "./content-types";
+import { env, type ContentSource } from "./sources/types";
+import { jsonSource } from "./sources/json";
+import { supabaseSource } from "./sources/supabase";
+import { mongoSource } from "./sources/mongo";
 
-export interface Seo { title: string; description: string }
-export interface Profile {
-  name: string; headline: string; subheadline: string; intro: string; featuredTech: string[];
-  cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
-}
-/** A layer of the stack. crossCutting draws it as a rail beside the other layers (e.g. observability); foundation draws it as the full-width base. */
-export interface Expertise { category: string; technologies: string[]; proof: string; crossCutting: boolean; foundation: boolean; icon: string }
-/** Four-part case study. `confirm` lists evidence still missing; it shows only in /admin, never on the site. */
-export interface CaseStudy {
-  slug: string; name: string; title: string; summary: string; role: string; period: string;
-  context: string; problem: string; decisions: string[]; impact: string[]; technologies: string[];
-  confirm: string[]; published: boolean; icon: string;
-}
-/** start/end are "YYYY-MM"; an empty end means the role is current. */
-export interface Job { company: string; companyUrl: string; title: string; start: string; end: string; featured: boolean; highlights: string[] }
-export interface Education { name: string; detail: string; period: string }
-export interface Step { title: string; body: string; icon: string }
-export interface Content {
-  seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
-  experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
+export * from "./content-types";
+export type { ContentSource } from "./sources/types";
+
+const SOURCES: Record<string, ContentSource> = {
+  json: jsonSource,
+  supabase: supabaseSource,
+  mongo: mongoSource,
+};
+
+const REQUIRED: (keyof Content)[] = ["seo", "profile", "expertise", "caseStudies", "experience", "earlier", "education", "workflow"];
+
+/** Fails the build with a clear message instead of rendering a broken page. */
+export function checkContent(c: unknown, from: string): Content {
+  if (!c || typeof c !== "object") throw new Error(`Content from "${from}" is not an object.`);
+  const missing = REQUIRED.filter((k) => !(k in (c as object)));
+  if (missing.length) throw new Error(`Content from "${from}" is missing: ${missing.join(", ")}.`);
+  for (const j of (c as Content).experience) {
+    if (!/^\d{4}-\d{2}$/.test(j.start) || (j.end && !/^\d{4}-\d{2}$/.test(j.end))) {
+      throw new Error(`Content from "${from}": "${j.title}" needs dates as YYYY-MM.`);
+    }
+  }
+  return c as Content;
 }
 
-export async function loadContent(): Promise<Content> {
-  return data as Content;
+let cached: Promise<Content> | undefined;
+export function loadContent(): Promise<Content> {
+  if (!cached) {
+    const name = (env("CONTENT_SOURCE") ?? "json").toLowerCase();
+    const source = SOURCES[name];
+    if (!source) throw new Error(`Unknown CONTENT_SOURCE "${name}". Use one of: ${Object.keys(SOURCES).join(", ")}.`);
+    cached = source.load().then((c) => checkContent(c, name));
+  }
+  return cached;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

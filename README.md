@@ -18,17 +18,40 @@ The easy way: run `npm run dev` and open **http://localhost:4321/admin**. Edit, 
 
 The editor only works on your machine. The deployed site is static and has no way to write content.
 
-Experience dates are `YYYY-MM`; leave `end` empty for a current role. The job marked "featured" is the one selected first on the timeline.
+Experience dates are `YYYY-MM`; leave `end` empty for a current role. The timeline sorts newest first by start date.
 
-## Moving content to a database later
+## Where content comes from
 
-`src/lib/content.ts` is the only module that knows where content comes from. To read from Supabase (or MongoDB), keep its types and replace the body of `loadContent()` with queries; the pages don't change. Editing would then move from `/admin` writing the JSON file to `/admin` writing the database, with a rebuild hook to publish.
+Pages call `loadContent()` from `src/lib/content.ts`. It picks a **content source** by the `CONTENT_SOURCE` environment variable, checks the result against the shared schema in `src/lib/content-types.ts`, and fails the build with a clear message if anything is missing.
+
+| `CONTENT_SOURCE` | Reads from | Needs |
+| --- | --- | --- |
+| `json` (default) | `src/data/content.json` | nothing |
+| `supabase` | one JSONB row in `public.site_content` | `SUPABASE_URL`, `SUPABASE_ANON_KEY` |
+| `mongo` | one document in `site_content` | `npm install mongodb`, `MONGODB_URI` |
+
+Every source returns the same document as `content.json`, so switching is a data move, not a code change. See `.env.example` for all settings.
+
+### Switching to Supabase or MongoDB
+
+1. Create the table or collection. The SQL and document shape are at the top of `src/lib/sources/supabase.ts` and `src/lib/sources/mongo.ts`.
+2. Copy the current `src/data/content.json` into it as the `main` document.
+3. In Netlify, set `CONTENT_SOURCE` and the source's variables under Site configuration > Environment variables, then redeploy.
+4. Add a Netlify build hook and call it whenever content changes in the database, because the site is static and only reads content at build time.
+
+`/admin` still edits the JSON file. Once a database is the source, edit there (the Supabase table editor, for example), or point `/admin` at it as a follow-up.
+
+### Adding another source
+
+Write a `ContentSource` (a `name` and an async `load()` that returns `Content`) in `src/lib/sources/`, then register it in the `SOURCES` map in `src/lib/content.ts`. Pages and types stay the same.
 
 ## Structure
 
 - `src/pages/index.astro`: the home page
 - `src/pages/work/[slug].astro`: one page per published case study
 - `src/pages/admin.astro`: the local content editor
-- `src/components/Mesh.astro`: the animated pipeline in the hero (paused for visitors who prefer reduced motion)
-- `src/components/Timeline.astro`: the clickable experience timeline
+- `src/lib/content.ts`, `src/lib/content-types.ts`, `src/lib/sources/`: content loading, schema and sources
+- `src/components/Mesh.astro`: the interactive pipeline in the hero (paused for visitors who prefer reduced motion)
+- `src/components/Expertise.astro`: the expertise stack
+- `src/components/Timeline.astro`: the experience timeline, newest first
 - `scripts/content-api.mjs`: the dev-only `/api/content` route behind the editor
