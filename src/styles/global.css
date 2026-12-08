@@ -233,3 +233,18 @@ img, svg { max-width: 100%; }
   .xp__inline, .xp__railinline { display: none !important; }
   .xp__detail { display: block; }
 }
+
+/* Stack polish: visible connectors between layers, softer hover, a glow on the chosen layer */
+.xp__stack { gap: 14px; }
+.xp__stack::before { display: none; }
+.xp__stack > li { position: relative; }
+.xp__stack > li + li::before { content: ""; position: absolute; left: 22px; top: -15px; height: 16px; width: 2px; background: var(--blue); opacity: .35; }
+.xp__layer:hover:not([aria-pressed="true"]) { background: #fafbff; }
+.xp__layer[aria-pressed="true"] { box-shadow: 0 8px 24px -12px rgba(31, 79, 255, 0.55); }
+.xp__layer[aria-pressed="true"]::before { box-shadow: 0 0 0 4px rgba(214, 40, 57, 0.25); }
+.xp__layer .xp__tech span { transition: none; }
+.xp__layer:not([aria-pressed="true"]) .xp__name { color: var(--ink); }
+@media (min-width: 720px) {
+  .xp__diagram { gap: 14px; }
+  .xp__rail { position: relative; background: var(--surface); }
+}

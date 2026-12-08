@@ -26,7 +26,6 @@
       "category": "Frontend and mobile",
       "technologies": [
         "React",
-        "Angular",
         "React Native",
         "Flutter"
       ],
@@ -146,7 +145,7 @@
         "Encrypted communication between the IoT gateways and the company's servers.",
         "Ingestion on Azure Event Hub with Azure Functions, decoupling the sensor stream from processing and analysis.",
         "InfluxDB for time-series readings, with MongoDB, MySQL and Redis for operational data.",
-        "React and Angular dashboards and Grafana for the live state of assets, and a Flutter app for site surveys and sensor setup."
+        "React dashboards and Grafana for the live state of assets, and a Flutter app for site surveys and sensor setup."
       ],
       "impact": [
         "Owned the solution end to end for four years, from gateway to dashboard.",
@@ -165,7 +164,6 @@
         "Docker",
         "Grafana",
         "React",
-        "Angular",
         "Flutter"
       ],
       "confirm": [
