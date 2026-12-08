@@ -12,3 +12,10 @@ const { name } = Astro.props;
     <a class="is-cta" href="/#contact">Contact</a>
   </div>
 </nav>
+<script>
+  // Show a hairline under the bar once the page has scrolled.
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav?.classList.toggle("is-stuck", window.scrollY > 4);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
