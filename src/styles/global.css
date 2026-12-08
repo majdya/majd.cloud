@@ -248,3 +248,24 @@ img, svg { max-width: 100%; }
   .xp__diagram { gap: 14px; }
   .xp__rail { position: relative; background: var(--surface); }
 }
+
+/* Icons */
+.icon { flex: none; display: inline-block; vertical-align: -0.2em; }
+.xp__name { display: flex; align-items: center; gap: 10px; }
+.xp__name .icon { color: var(--blue); }
+.xp__layer[aria-pressed="true"] .xp__name .icon { color: #fff; }
+.xp__rail .xp__name { flex-direction: column; align-items: flex-start; gap: 6px; }
+@media (max-width: 719px) { .xp__rail .xp__name { flex-direction: row; align-items: center; gap: 10px; } }
+.xp__detail h3 { display: flex; align-items: center; gap: 10px; }
+.xp__detail h3 .icon { color: var(--blue); }
+.card__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-tint); color: var(--blue); }
+.card:hover .card__icon { background: var(--blue); color: #fff; }
+.study__icon { margin-top: 24px; width: 56px; height: 56px; }
+.ai__step { display: inline-flex; align-items: center; gap: 8px; }
+.ai__step .icon { width: 18px; height: 18px; }
+.edu h3 { display: flex; align-items: center; gap: 10px; }
+.edu h3 .icon { color: var(--blue); }
+.ai__step { gap: 12px; }
+.ai__step .icon { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: #fbe4e7; box-sizing: border-box; }
+.ai .section__lede { margin-bottom: 28px; }
+.card__icon .icon { width: 26px; height: 26px; }

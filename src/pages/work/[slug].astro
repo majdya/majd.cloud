@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
+import Icon from "../../components/Icon.astro";
 import { loadContent, type CaseStudy } from "../../lib/content";
 export async function getStaticPaths() {
   const { caseStudies } = await loadContent();
@@ -14,6 +15,7 @@ const { profile } = await loadContent();
   <main class="wrap">
     <article class="prose study">
       <a href="/#work">All case studies</a>
+      <span class="card__icon study__icon"><Icon name={study.icon} size={28} /></span>
       <p class="study__meta">{study.name}, {study.role}, {study.period}</p>
       <h1>{study.title}</h1>
       <p class="study__summary">{study.summary}</p>

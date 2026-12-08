@@ -9,17 +9,17 @@ export interface Profile {
   cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
 }
 /** A layer of the stack. crossCutting draws it as a rail beside the other layers (e.g. observability). */
-export interface Expertise { category: string; technologies: string[]; proof: string; crossCutting: boolean }
+export interface Expertise { category: string; technologies: string[]; proof: string; crossCutting: boolean; icon: string }
 /** Four-part case study. `confirm` lists evidence still missing; it shows only in /admin, never on the site. */
 export interface CaseStudy {
   slug: string; name: string; title: string; summary: string; role: string; period: string;
   context: string; problem: string; decisions: string[]; impact: string[]; technologies: string[];
-  confirm: string[]; published: boolean;
+  confirm: string[]; published: boolean; icon: string;
 }
 /** start/end are "YYYY-MM"; an empty end means the role is current. */
 export interface Job { company: string; companyUrl: string; title: string; start: string; end: string; featured: boolean; highlights: string[] }
 export interface Education { name: string; detail: string; period: string }
-export interface Step { title: string; body: string }
+export interface Step { title: string; body: string; icon: string }
 export interface Content {
   seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
   experience: Job[]; earlier: string; education: Education[]; workflow: Step[];

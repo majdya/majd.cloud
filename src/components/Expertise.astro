@@ -3,6 +3,7 @@
 // with cross-cutting concerns (observability) as a rail beside them. Selecting a layer shows
 // where it was used and which case studies prove it.
 import type { Expertise, CaseStudy } from "../lib/content";
+import Icon from "./Icon.astro";
 interface Props { layers: Expertise[]; studies: CaseStudy[] }
 const { layers, studies } = Astro.props;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9#+]/g, "");
@@ -17,7 +18,7 @@ const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
       {stack.map((l) => (
         <li>
           <button type="button" class="xp__layer" aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
-            <span class="xp__name">{l.category}</span>
+            <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
             <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
           </button>
           <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
@@ -29,7 +30,7 @@ const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
     </ol>
     {rails.map((l) => (
       <button type="button" class="xp__layer xp__rail" aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
-        <span class="xp__name">{l.category}</span>
+        <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
         <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
       </button>
     ))}
@@ -44,7 +45,7 @@ const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
       const used = seenIn(l);
       return (
         <div data-xp={i} hidden={i !== start}>
-          <h3>{l.category}</h3>
+          <h3><Icon name={l.icon} size={22} />{l.category}</h3>
           <p>{l.proof}</p>
           {used.length > 0 && (
             <p class="xp__used">See it in {used.map((c, k) => <>{k > 0 && (k === used.length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>

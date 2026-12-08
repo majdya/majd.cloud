@@ -4,6 +4,7 @@ import Nav from "../components/Nav.astro";
 import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
+import Icon from "../components/Icon.astro";
 import { loadContent } from "../lib/content";
 const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
@@ -47,6 +48,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
       <div class="cards">
         {studies.map((c) => (
           <a class="card" href={`/work/${c.slug}`}>
+            <span class="card__icon"><Icon name={c.icon} size={24} /></span>
             <span class="card__meta">{c.name}, {c.period}</span>
             <span class="card__title">{c.title}</span>
             <span class="card__summary">{c.summary}</span>
@@ -63,7 +65,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
       {earlier && <p class="earlier">{earlier}</p>}
       {education.length > 0 && (
         <div class="edu">
-          <h3>Education and courses</h3>
+          <h3><Icon name="cap" size={22} />Education and courses</h3>
           <ul>
             {education.map((e) => (
               <li><span class="edu__name">{e.name}</span><span class="edu__period">{e.period}</span><span class="edu__detail">{e.detail}</span></li>
@@ -79,7 +81,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
         <p class="section__lede" style="color:var(--ink)">AI speeds up the drafting. Architecture, judgment and the final review stay with me.</p>
         <ol>
           {workflow.map((s, i) => (
-            <li><span class="ai__step">Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+            <li><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
           ))}
         </ol>
       </div>

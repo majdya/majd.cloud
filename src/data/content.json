@@ -30,7 +30,8 @@
         "Flutter"
       ],
       "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
-      "crossCutting": false
+      "crossCutting": false,
+      "icon": "screen"
     },
     {
       "category": "Backend services",
@@ -44,7 +45,8 @@
         "REST"
       ],
       "proof": "Services behind real-time fleet management and routing at HAAT; Python microservices at Lynxight",
-      "crossCutting": false
+      "crossCutting": false,
+      "icon": "server"
     },
     {
       "category": "Messaging and streaming",
@@ -56,7 +58,8 @@
         "Redis"
       ],
       "proof": "Event-driven pipelines from IoT gateways and delivery operations to live dashboards",
-      "crossCutting": false
+      "crossCutting": false,
+      "icon": "stream"
     },
     {
       "category": "Data",
@@ -68,7 +71,8 @@
         "InfluxDB"
       ],
       "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight",
-      "crossCutting": false
+      "crossCutting": false,
+      "icon": "database"
     },
     {
       "category": "Cloud and infrastructure",
@@ -80,7 +84,8 @@
         "Terraform"
       ],
       "proof": "Highly available, cloud-native services and infrastructure as code",
-      "crossCutting": false
+      "crossCutting": false,
+      "icon": "cloud"
     },
     {
       "category": "Observability and delivery",
@@ -91,7 +96,8 @@
         "CI/CD"
       ],
       "proof": "Monitoring, pipelines and performance work on every platform I've run",
-      "crossCutting": true
+      "crossCutting": true,
+      "icon": "pulse"
     }
   ],
   "caseStudies": [
@@ -130,7 +136,8 @@
         "A specific problem you solved (lag, scaling, reliability) and what changed",
         "Any numbers you can share: orders, couriers, events per second, latency, uptime"
       ],
-      "published": true
+      "published": true,
+      "icon": "route"
     },
     {
       "slug": "feelit-industrial-iot",
@@ -170,7 +177,8 @@
         "Scale numbers: sites, sensors, messages per second",
         "Any cost, uptime or reliability result you can back up"
       ],
-      "published": true
+      "published": true,
+      "icon": "sensor"
     },
     {
       "slug": "lynxight-realtime-analytics",
@@ -198,7 +206,8 @@
       "confirm": [
         "One concrete improvement and its effect (query time, throughput, alert latency)"
       ],
-      "published": true
+      "published": true,
+      "icon": "eye"
     }
   ],
   "experience": [
@@ -281,19 +290,23 @@
   "workflow": [
     {
       "title": "Define",
-      "body": "Requirements, constraints and the architecture are written down before any code or prompt."
+      "body": "Requirements, constraints and the architecture are written down before any code or prompt.",
+      "icon": "pencil"
     },
     {
       "title": "Generate",
-      "body": "AI tools draft code and tests and help explore edge cases."
+      "body": "AI tools draft code and tests and help explore edge cases.",
+      "icon": "spark"
     },
     {
       "title": "Review",
-      "body": "I read every change like a teammate's pull request, checking data flow, security and trade-offs."
+      "body": "I read every change like a teammate's pull request, checking data flow, security and trade-offs.",
+      "icon": "search"
     },
     {
       "title": "Verify",
-      "body": "Tests, staging and production monitoring decide what ships."
+      "body": "Tests, staging and production monitoring decide what ships.",
+      "icon": "shield"
     }
   ]
 }
