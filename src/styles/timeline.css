@@ -1,0 +1,32 @@
+/* Timeline: vertical, newest at the top. Blue line and dots are structure; red marks a current role. */
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl__item { position: relative; display: grid; gap: 4px; padding: 0 0 32px 32px; }
+.tl__item::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: -8px; width: 2px; background: var(--line); }
+.tl__item:last-child { padding-bottom: 0; }
+.tl__item:last-child::before { display: none; }
+.tl__dot { position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--blue); }
+.tl__item.is-current .tl__dot { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px rgba(214, 40, 57, 0.15); }
+.tl__dates { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tl__item.is-current .tl__dates { color: var(--red); }
+.tl__body h3 { margin: 2px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.tl__company { margin: 0 0 8px; color: var(--muted); }
+.tl__body ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 4px; }
+@media (min-width: 800px) {
+  .tl__item { grid-template-columns: 170px minmax(0, 1fr); gap: 0 32px; padding-left: 0; }
+  .tl__item::before { left: 192px; }
+  .tl__dot { left: 186px; }
+  .tl__dates { text-align: right; padding-top: 2px; padding-right: 8px; }
+  .tl__body { padding-left: 24px; max-width: 46em; }
+}
+
+/* Earlier roles and education, under the timeline */
+.earlier { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
+.edu { margin-top: 36px; }
+.edu h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.edu h3 .icon { color: var(--blue); }
+.edu ul { list-style: none; margin: 0; padding: 0; }
+.edu li { display: grid; gap: 2px; padding-block: 14px; border-top: 1px solid var(--line); }
+.edu__name { font-weight: 600; }
+.edu__period { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.edu__detail { color: var(--muted); }
+@media (min-width: 900px) { .edu li { grid-template-columns: 240px 160px minmax(0, 1fr); gap: 24px; align-items: baseline; } }

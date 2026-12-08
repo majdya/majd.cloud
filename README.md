@@ -54,4 +54,5 @@ Write a `ContentSource` (a `name` and an async `load()` that returns `Content`) 
 - `src/components/Mesh.astro`: the interactive pipeline in the hero (paused for visitors who prefer reduced motion)
 - `src/components/Expertise.astro`: the expertise stack
 - `src/components/Timeline.astro`: the experience timeline, newest first
+- `src/styles/`: one stylesheet per feature (`base.css` holds the colour and type tokens)
 - `scripts/content-api.mjs`: the dev-only `/api/content` route behind the editor

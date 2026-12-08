@@ -1,5 +1,6 @@
 ---
 import { formatMonth, type Job } from "../lib/content";
+import "../styles/timeline.css";
 interface Props { jobs: Job[] }
 // Newest first: sort by start date, latest at the top.
 const jobs = [...Astro.props.jobs].sort((a, b) => b.start.localeCompare(a.start));

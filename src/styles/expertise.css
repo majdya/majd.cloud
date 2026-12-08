@@ -1,0 +1,60 @@
+/* Expertise: an architecture stack with cross-cutting rails and an optional foundation */
+.xp { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .xp { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; } }
+.xp__diagram { display: grid; gap: 8px; }
+@media (min-width: 720px) { .xp__diagram { grid-template-columns: minmax(0, 1fr) repeat(var(--rails), 132px); gap: 14px; } }
+.xp__stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
+.xp__stack > li { position: relative; }
+/* short connectors between layers, like a request travelling down the stack */
+.xp__stack > li + li::before { content: ""; position: absolute; left: 22px; top: -15px; height: 16px; width: 2px; background: var(--blue); opacity: .35; }
+
+.xp__layer { position: relative; width: 100%; display: grid; gap: 8px; padding: 16px 16px 16px 48px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
+.xp__layer::before { content: ""; position: absolute; left: 16px; top: 21px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--blue); }
+.xp__layer:hover { border-color: var(--blue); }
+.xp__layer:hover:not([aria-pressed="true"]) { background: #fafbff; }
+.xp__name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; line-height: 1.3; }
+.xp__name .icon { color: var(--blue); }
+.xp__layer:not([aria-pressed="true"]) .xp__name { color: var(--ink); }
+.xp__tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp__tech span { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border-radius: 5px; background: var(--bg); color: var(--muted); }
+.xp__layer[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 8px 24px -12px rgba(31, 79, 255, 0.55); }
+.xp__layer[aria-pressed="true"]::before { background: var(--red); border-color: #fff; box-shadow: 0 0 0 4px rgba(214, 40, 57, 0.25); }
+.xp__layer[aria-pressed="true"] .xp__tech span { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.xp__layer[aria-pressed="true"] .xp__name .icon { color: #fff; }
+
+/* the rail: dashed, because it touches every layer rather than sitting in one */
+.xp__rail { border-style: dashed; align-content: start; }
+.xp__rail .xp__name { flex-direction: column; align-items: flex-start; gap: 6px; }
+@media (max-width: 719px) { .xp__rail .xp__name { flex-direction: row; align-items: center; gap: 10px; } }
+@media (min-width: 720px) {
+  .xp__rail { padding: 48px 14px 16px; }
+  .xp__rail::before { left: 50%; margin-left: -7px; top: 16px; }
+  .xp__rail .xp__name { font-size: 15px; }
+}
+
+/* the foundation (when a layer is marked as one): a full-width dark base under everything */
+.xp__base { grid-column: 1 / -1; background: var(--ink); border-color: var(--ink); color: #fff; padding-block: 20px; }
+.xp__base::before { background: var(--ink); border-color: #fff; }
+.xp__base:not([aria-pressed="true"]) .xp__name { color: #fff; }
+.xp__base .xp__name .icon { color: #8fa8ff; }
+.xp__base .xp__tech span { background: rgba(255, 255, 255, 0.1); color: #dfe6ee; }
+.xp__base:hover:not([aria-pressed="true"]) { background: #1a2b3e; border-color: #1a2b3e; }
+.xp__base[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
+@media (min-width: 720px) { .xp__base { box-shadow: 0 -6px 0 -2px var(--bg), 0 10px 24px -16px rgba(13, 27, 42, 0.6); } }
+
+/* Details: under the chosen layer on phones and tablets, a side panel on wide screens */
+.xp__inline { position: relative; margin: 8px 0 4px; padding: 16px 18px; background: var(--blue-tint); border-radius: 10px; }
+.xp__inline p { margin: 0; }
+.xp__inline[hidden] { display: none; }
+@media (min-width: 720px) { .xp__railinline { grid-column: 1 / -1; } }
+.xp__detail { display: none; background: var(--blue-tint); border-radius: 12px; padding: 24px; }
+.xp__detail h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.xp__detail h3 .icon { color: var(--blue); }
+.xp__detail p { margin: 0; }
+[data-xp][hidden] { display: none; }
+@media (min-width: 1000px) {
+  .xp__inline, .xp__railinline { display: none !important; }
+  .xp__detail { display: block; position: sticky; top: 96px; }
+}
+.xp__used { margin-top: 14px !important; font-weight: 400; }
+.xp__used a { color: var(--red); font-weight: 600; }

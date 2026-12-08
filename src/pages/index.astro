@@ -6,6 +6,8 @@ import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
 import { loadContent } from "../lib/content";
+import "../styles/case-studies.css";
+import "../styles/workflow.css";
 const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
@@ -78,7 +80,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
     <section id="workflow" class="section wrap">
       <div class="ai">
         <h2>How I work with AI</h2>
-        <p class="section__lede" style="color:var(--ink)">AI speeds up the drafting. Architecture, judgment and the final review stay with me.</p>
+        <p class="section__lede">AI speeds up the drafting. Architecture, judgment and the final review stay with me.</p>
         <ol data-reveal>
           {workflow.map((s, i) => (
             <li class="rv"><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>

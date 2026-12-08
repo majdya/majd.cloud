@@ -4,6 +4,7 @@
 // where it was used and which case studies prove it.
 import type { Expertise, CaseStudy } from "../lib/content";
 import Icon from "./Icon.astro";
+import "../styles/expertise.css";
 interface Props { layers: Expertise[]; studies: CaseStudy[] }
 const { layers, studies } = Astro.props;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9#+]/g, "");

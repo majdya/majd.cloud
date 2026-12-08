@@ -1,0 +1,19 @@
+/* Hero with the interactive pipeline beside the text on wide screens */
+@media (min-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; min-height: 560px; }
+}
+.mesh { width: 100%; height: auto; display: block; }
+.mesh__label { font-family: var(--mono); font-size: 16px; fill: var(--muted); }
+.sim { margin: 0; display: grid; gap: 12px; }
+.sim__node { cursor: pointer; outline: none; }
+.sim__node:focus-visible circle:not([fill="transparent"]) { stroke: var(--ink); stroke-width: 3; }
+.sim__node:hover .sim__core, .sim__node:hover circle[fill="#1f4fff"] { filter: brightness(1.2); }
+.sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.sim__seg { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.sim__seglabel { font-size: 14px; color: var(--muted); padding: 0 8px 0 6px; }
+.sim__seg button, .sim__fail { font: inherit; font-size: 14px; font-weight: 400; min-height: 40px; padding: 0 14px; border-radius: 7px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.sim__seg button[aria-pressed="true"] { background: var(--blue); color: #fff; font-weight: 600; }
+.sim__fail { border: 1.5px solid var(--red); color: var(--red); min-height: 48px; border-radius: 10px; }
+.sim__fail:hover:not(:disabled) { background: var(--red); color: #fff; }
+.sim__fail:disabled { opacity: 0.45; cursor: default; }
+.sim__note { min-height: 3.2em; font-size: 15px; color: var(--muted); }
