@@ -4,76 +4,100 @@ import Nav from "../components/Nav.astro";
 import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
 import { loadContent } from "../lib/content";
-const { profile, stack, aiSteps, caseStudies, experience } = await loadContent();
+const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
-const workflowStudy = studies.find((c) => c.slug === "building-majd-cloud");
+// Primary call to action: the strongest link that exists. Empty fields simply hide their button.
+const links = [
+  profile.cvUrl && { href: profile.cvUrl, label: "Download CV" },
+  profile.email && { href: `mailto:${profile.email}`, label: "Email me" },
+  profile.linkedinUrl && { href: profile.linkedinUrl, label: "LinkedIn" },
+  profile.githubUrl && { href: profile.githubUrl, label: "GitHub" },
+].filter(Boolean) as { href: string; label: string }[];
+const hasDirect = !!(profile.cvUrl || profile.email);
+const primary = hasDirect ? links[0] : { href: "#work", label: "See case studies" };
+const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...links.slice(1)] : links).slice(0, 2);
 ---
-<Base title={`${profile.name} | Senior Software Engineer`}>
+<Base title={seo.title} description={seo.description}>
   <Nav name={profile.name} />
   <main>
     <header class="hero wrap">
       <div>
         <h1>{profile.headline}</h1>
+        <p class="hero__sub">{profile.subheadline}</p>
         <p class="hero__intro">{profile.intro}</p>
+        <ul class="chips" aria-label="Core technologies">{profile.featuredTech.map((t) => <li>{t}</li>)}</ul>
         <div class="btns">
-          <a class="btn btn--primary" href="#work">See my work</a>
-          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+          <a class="btn btn--primary" href={primary.href}>{primary.label}</a>
+          {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined}>{l.label}</a>)}
         </div>
       </div>
       <Mesh />
     </header>
 
-    <section id="stack" class="section wrap">
-      <h2>Across the stack</h2>
-      <p class="section__lede">From the screen down to the infrastructure. Each layer is something I've owned in production.</p>
-      <ul class="stack">
-        {stack.map((l) => (
-          <li>
-            <span class={`stack__name${l.highlight ? " is-hl" : ""}`}>{l.name}</span>
-            <span class="stack__tools">{l.tools}</span>
-            <span class="stack__proof">{l.proof}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="ai" class="section wrap">
-      <div class="ai">
-        <h2>How I build with AI</h2>
-        <p class="section__lede" style="color:var(--ink)">AI drafts a lot of my code. Architecture, judgment and the final review stay with me.</p>
-        <ol>
-          {aiSteps.map((s, i) => (
-            <li><span class="ai__step">Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
-          ))}
-        </ol>
-        {workflowStudy && <a class="ai__link" href={`/work/${workflowStudy.slug}`}>Read how this site was built with Claude Code</a>}
-      </div>
-    </section>
-
     <section id="work" class="section wrap">
       <h2>Case studies</h2>
-      <div class="cards" style="margin-top:28px">
+      <p class="section__lede">Three production systems: what they were for, what was hard, and the decisions I made.</p>
+      <div class="cards">
         {studies.map((c) => (
           <a class="card" href={`/work/${c.slug}`}>
-            <span class="card__tags">{c.tags.join(", ")}</span>
+            <span class="card__meta">{c.name}, {c.period}</span>
             <span class="card__title">{c.title}</span>
             <span class="card__summary">{c.summary}</span>
+            <span class="card__tags">{c.technologies.slice(0, 5).join(", ")}</span>
           </a>
         ))}
       </div>
     </section>
 
+    <section id="expertise" class="section wrap">
+      <h2>Expertise</h2>
+      <p class="section__lede">Backend first, with the infrastructure and the screens around it. Each area is something I've run in production.</p>
+      <ul class="stack">
+        {expertise.map((e) => (
+          <li>
+            <span class="stack__name">{e.category}</span>
+            <span class="stack__tools">{e.technologies.join(", ")}</span>
+            <span class="stack__proof">{e.proof}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section id="experience" class="section wrap">
       <h2>Experience</h2>
-      <p class="section__lede">Overlaps are roles held at the same time. Select one for details.</p>
+      <p class="section__lede">Overlapping bars are roles held at the same time. Select one for details.</p>
       <Timeline jobs={experience} />
+      {earlier && <p class="earlier">{earlier}</p>}
+      {education.length > 0 && (
+        <div class="edu">
+          <h3>Education and courses</h3>
+          <ul>
+            {education.map((e) => (
+              <li><span class="edu__name">{e.name}</span><span class="edu__period">{e.period}</span><span class="edu__detail">{e.detail}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <section id="workflow" class="section wrap">
+      <div class="ai">
+        <h2>How I work with AI</h2>
+        <p class="section__lede" style="color:var(--ink)">AI speeds up the drafting. Architecture, judgment and the final review stay with me.</p>
+        <ol>
+          {workflow.map((s, i) => (
+            <li><span class="ai__step">Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+          ))}
+        </ol>
+      </div>
     </section>
   </main>
   <footer id="contact" class="footer wrap">
-    <span>Let's talk about your system{profile.email ? <>: <a href={`mailto:${profile.email}`}>{profile.email}</a></> : "."}</span>
+    <span>Hiring for backend or infrastructure? {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>
     <nav aria-label="Elsewhere">
-      {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener">GitHub</a>}
       {profile.linkedinUrl && <a href={profile.linkedinUrl} rel="me noopener">LinkedIn</a>}
+      {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener">GitHub</a>}
+      {profile.cvUrl && <a href={profile.cvUrl}>CV</a>}
     </nav>
   </footer>
 </Base>

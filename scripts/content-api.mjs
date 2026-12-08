@@ -4,12 +4,12 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const FILE = fileURLToPath(new URL("../src/data/content.json", import.meta.url));
-const KEYS = ["profile", "stack", "aiSteps", "caseStudies", "experience"];
+const KEYS = ["seo", "profile", "expertise", "caseStudies", "experience", "earlier", "education", "workflow"];
 
 function validate(data) {
   if (!data || typeof data !== "object") return "Content must be an object.";
   for (const k of KEYS) if (!(k in data)) return `Missing section "${k}".`;
-  for (const c of data.caseStudies) if (!/^[a-z0-9-]+$/.test(c.slug || "")) return `Case study "${c.title}" needs a slug of lowercase letters, numbers and dashes.`;
+  for (const c of data.caseStudies) if (!/^[a-z0-9-]+$/.test(c.slug || "")) return `Case study "${c.name || c.title}" needs a slug of lowercase letters, numbers and dashes.`;
   for (const j of data.experience) if (!/^\d{4}-\d{2}$/.test(j.start || "") || (j.end && !/^\d{4}-\d{2}$/.test(j.end))) return `Job "${j.title}" needs dates as YYYY-MM (leave end empty for a current role).`;
   return null;
 }

@@ -8,17 +8,20 @@ export async function getStaticPaths() {
 }
 const { study } = Astro.props as { study: CaseStudy };
 const { profile } = await loadContent();
-const paragraphs = study.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
-<Base title={`${study.title} | ${profile.name}`} description={study.summary}>
+<Base title={`${study.title} at ${study.name} | ${profile.name}`} description={study.summary}>
   <Nav name={profile.name} />
   <main class="wrap">
-    <article class="prose">
+    <article class="prose study">
       <a href="/#work">All case studies</a>
+      <p class="study__meta">{study.name}, {study.role}, {study.period}</p>
       <h1>{study.title}</h1>
-      <p class="mono muted" style="font-size:12px">{study.tags.join(", ")}</p>
-      <p style="font-size:20px">{study.summary}</p>
-      {paragraphs.map((p) => <p>{p}</p>)}
+      <p class="study__summary">{study.summary}</p>
+      <section><h2>Context</h2><p>{study.context}</p></section>
+      <section><h2>Problem</h2><p>{study.problem}</p></section>
+      <section><h2>What I did</h2><ul>{study.decisions.map((d) => <li>{d}</li>)}</ul></section>
+      {study.impact.length > 0 && <section><h2>Results</h2><ul>{study.impact.map((d) => <li>{d}</li>)}</ul></section>}
+      <section><h2>Technologies</h2><ul class="chips">{study.technologies.map((t) => <li>{t}</li>)}</ul></section>
     </article>
   </main>
 </Base>

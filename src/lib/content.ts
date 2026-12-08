@@ -3,13 +3,26 @@
 // types and replace the body of loadContent() with queries; pages do not change.
 import data from "../data/content.json";
 
-export interface Profile { name: string; headline: string; intro: string; email: string; githubUrl: string; linkedinUrl: string }
-export interface StackLayer { name: string; tools: string; proof: string; highlight: boolean }
-export interface AiStep { title: string; body: string }
-export interface CaseStudy { slug: string; title: string; tags: string[]; summary: string; body: string; published: boolean }
+export interface Seo { title: string; description: string }
+export interface Profile {
+  name: string; headline: string; subheadline: string; intro: string; featuredTech: string[];
+  cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
+}
+export interface Expertise { category: string; technologies: string[]; proof: string }
+/** Four-part case study. `confirm` lists evidence still missing; it shows only in /admin, never on the site. */
+export interface CaseStudy {
+  slug: string; name: string; title: string; summary: string; role: string; period: string;
+  context: string; problem: string; decisions: string[]; impact: string[]; technologies: string[];
+  confirm: string[]; published: boolean;
+}
 /** start/end are "YYYY-MM"; an empty end means the role is current. */
 export interface Job { company: string; companyUrl: string; title: string; start: string; end: string; featured: boolean; highlights: string[] }
-export interface Content { profile: Profile; stack: StackLayer[]; aiSteps: AiStep[]; caseStudies: CaseStudy[]; experience: Job[] }
+export interface Education { name: string; detail: string; period: string }
+export interface Step { title: string; body: string }
+export interface Content {
+  seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
+  experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
+}
 
 export async function loadContent(): Promise<Content> {
   return data as Content;

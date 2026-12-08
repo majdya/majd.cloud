@@ -43,17 +43,44 @@ const isDev = import.meta.env.DEV;
 
 <script>
   type Field = { key: string; label: string; kind: "text" | "textarea" | "check" | "lines" | "tags"; hint?: string; wide?: boolean };
-  type Section = { key: string; title: string; single?: boolean; fields: Field[]; blank?: Record<string, unknown> };
+  type Section = { key: string; title: string; single?: boolean; text?: boolean; fields: Field[]; blank?: Record<string, unknown> };
 
   const SECTIONS: Section[] = [
+    { key: "seo", title: "Search and sharing", single: true, fields: [
+      { key: "title", label: "Page title", kind: "text", wide: true },
+      { key: "description", label: "Description", kind: "textarea", hint: "Shown by Google and link previews; about 155 characters", wide: true },
+    ]},
     { key: "profile", title: "Profile", single: true, fields: [
       { key: "name", label: "Name", kind: "text" },
       { key: "headline", label: "Headline", kind: "text" },
+      { key: "subheadline", label: "Focus line", kind: "text", wide: true },
       { key: "intro", label: "Intro", kind: "textarea", wide: true },
-      { key: "email", label: "Email", kind: "text" },
+      { key: "featuredTech", label: "Core technologies", kind: "tags", hint: "Comma separated, shown under the intro", wide: true },
+      { key: "cvUrl", label: "CV link", kind: "text", hint: "Empty hides the Download CV button" },
+      { key: "email", label: "Email", kind: "text", hint: "Empty hides the Email button" },
       { key: "githubUrl", label: "GitHub URL", kind: "text" },
       { key: "linkedinUrl", label: "LinkedIn URL", kind: "text" },
     ]},
+    { key: "caseStudies", title: "Case studies", fields: [
+      { key: "name", label: "Company", kind: "text" },
+      { key: "title", label: "Title", kind: "text" },
+      { key: "role", label: "Your role", kind: "text" },
+      { key: "period", label: "Period", kind: "text", hint: "e.g. Aug 2019 – Nov 2023" },
+      { key: "slug", label: "Address", kind: "text", hint: "lowercase-with-dashes, used in /work/…" },
+      { key: "published", label: "Published", kind: "check" },
+      { key: "summary", label: "Card summary", kind: "textarea", wide: true },
+      { key: "context", label: "Context", kind: "textarea", wide: true },
+      { key: "problem", label: "Problem", kind: "textarea", wide: true },
+      { key: "decisions", label: "Decisions", kind: "lines", hint: "One per line", wide: true },
+      { key: "impact", label: "Results", kind: "lines", hint: "One per line, only what you can back up. Empty hides the section.", wide: true },
+      { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated", wide: true },
+      { key: "confirm", label: "Evidence still missing (never shown on the site)", kind: "lines", hint: "Delete a line once you've added it above", wide: true },
+    ], blank: { name: "", title: "", role: "", period: "", slug: "", published: false, summary: "", context: "", problem: "", decisions: [], impact: [], technologies: [], confirm: [] } },
+    { key: "expertise", title: "Expertise", fields: [
+      { key: "category", label: "Area", kind: "text" },
+      { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated" },
+      { key: "proof", label: "Where you used it", kind: "text", wide: true },
+    ], blank: { category: "", technologies: [], proof: "" } },
     { key: "experience", title: "Experience", fields: [
       { key: "title", label: "Role", kind: "text" },
       { key: "company", label: "Company", kind: "text" },
@@ -63,24 +90,16 @@ const isDev = import.meta.env.DEV;
       { key: "highlights", label: "Highlights", kind: "lines", hint: "One per line", wide: true },
       { key: "featured", label: "Selected first on the timeline", kind: "check" },
     ], blank: { title: "", company: "", start: "", end: "", companyUrl: "", highlights: [], featured: false } },
-    { key: "stack", title: "Across the stack", fields: [
-      { key: "name", label: "Layer", kind: "text" },
-      { key: "tools", label: "Tools", kind: "text" },
-      { key: "proof", label: "What you built there", kind: "text", wide: true },
-      { key: "highlight", label: "Highlight in red", kind: "check" },
-    ], blank: { name: "", tools: "", proof: "", highlight: false } },
-    { key: "aiSteps", title: "How I build with AI", fields: [
+    { key: "earlier", title: "Earlier roles", text: true, fields: [], },
+    { key: "education", title: "Education and courses", fields: [
+      { key: "name", label: "Where", kind: "text" },
+      { key: "period", label: "When", kind: "text" },
+      { key: "detail", label: "What", kind: "text", wide: true },
+    ], blank: { name: "", period: "", detail: "" } },
+    { key: "workflow", title: "How I work with AI", fields: [
       { key: "title", label: "Step", kind: "text" },
       { key: "body", label: "Description", kind: "textarea", wide: true },
     ], blank: { title: "", body: "" } },
-    { key: "caseStudies", title: "Case studies", fields: [
-      { key: "title", label: "Title", kind: "text" },
-      { key: "slug", label: "Address", kind: "text", hint: "lowercase-with-dashes, used in /work/…" },
-      { key: "tags", label: "Tags", kind: "tags", hint: "Comma separated" },
-      { key: "published", label: "Published", kind: "check" },
-      { key: "summary", label: "Summary", kind: "textarea", wide: true },
-      { key: "body", label: "Body", kind: "textarea", hint: "Blank line between paragraphs", wide: true },
-    ], blank: { title: "", slug: "", tags: [], published: false, summary: "", body: "" } },
   ];
 
   const status = document.getElementById("status")!;
@@ -122,7 +141,9 @@ const isDev = import.meta.env.DEV;
     root.replaceChildren();
     for (const s of SECTIONS) {
       const fs = el("fieldset", {}, el("legend", {}, s.title));
-      if (s.single) {
+      if (s.text) {
+        fs.append(el("div", { className: "item" }, fieldInput(data, { key: s.key, label: "One line under the timeline", kind: "textarea", wide: true })));
+      } else if (s.single) {
         fs.append(el("div", { className: "item" }, ...s.fields.map((f) => fieldInput(data[s.key], f))));
       } else {
         const list: any[] = data[s.key];

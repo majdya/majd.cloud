@@ -12,7 +12,7 @@ npm run build    # static site in dist/
 
 ## Edit your content
 
-All content lives in one file: `src/data/content.json` (profile, experience, stack layers, AI workflow steps, case studies).
+All content lives in one file: `src/data/content.json` (SEO, profile, case studies, expertise, experience, education, AI workflow). Each case study has a `confirm` list of evidence still missing; it shows in `/admin` only, never on the site. Empty `cvUrl`, `email` or `linkedinUrl` hide their buttons.
 
 The easy way: run `npm run dev` and open **http://localhost:4321/admin**. Edit, reorder, add or remove items, then press **Save changes**. That writes `content.json`; commit and push it to publish.
 
