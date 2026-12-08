@@ -1,8 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
+import Icon from "../components/Icon.astro";
 import { loadContent } from "../lib/content";
-const { seo, profile } = await loadContent();
+import "../styles/case-studies.css";
+const { seo, profile, caseStudies } = await loadContent();
+const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 const links = [
   profile.cvUrl && { href: profile.cvUrl, label: "Download CV" },
@@ -29,6 +32,22 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
         </div>
       </div>
     </header>
+
+    <section id="work" class="section wrap">
+      <h2>Case studies</h2>
+      <p class="section__lede">Three production systems: what they were for, what was hard, and the decisions I made.</p>
+      <div class="cards" data-reveal>
+        {studies.map((c) => (
+          <a class="card rv" href={`/work/${c.slug}`}>
+            <span class="card__icon"><Icon name={c.icon} size={24} /></span>
+            <span class="card__meta">{c.name}, {c.period}</span>
+            <span class="card__title">{c.title}</span>
+            <span class="card__summary">{c.summary}</span>
+            <span class="card__tags">{c.technologies.slice(0, 5).join(", ")}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   </main>
   <footer id="contact" class="footer wrap">
     <span>Hiring for backend or infrastructure? {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>

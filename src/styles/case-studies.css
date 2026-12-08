@@ -1,0 +1,23 @@
+/* Case study cards on the home page */
+.cards { display: grid; gap: 12px; }
+@media (min-width: 800px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.card:hover { box-shadow: 0 0 0 1.5px var(--blue); color: var(--ink); }
+.card__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-tint); color: var(--blue); }
+.card__icon .icon { width: 26px; height: 26px; }
+.card:hover .card__icon { background: var(--blue); color: #fff; }
+.card__meta { font-size: 14px; color: var(--blue); font-weight: 400; }
+.card__title { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.card__summary { color: var(--muted); }
+.card__tags { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* Case study page: context, problem, what I did, results, technologies */
+.study__icon { margin-top: 24px; width: 56px; height: 56px; }
+.study__meta { margin: 20px 0 0; color: var(--blue); font-size: 15px; }
+.study h1 { margin-top: 6px; }
+.study__summary { font-size: 20px; color: var(--muted); margin: 0 0 8px; }
+.study section { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 28px; }
+.study h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.study section p { margin: 0; }
+.study section ul:not(.chips) { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.study .chips { margin: 0; }
