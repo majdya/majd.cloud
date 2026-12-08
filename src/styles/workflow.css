@@ -1,0 +1,12 @@
+/* How I work with AI: four steps on a tinted panel */
+.ai { background: var(--blue-tint); border-radius: 16px; padding: 28px 20px; }
+@media (min-width: 720px) { .ai { padding: 48px; } }
+.ai .section__lede { color: var(--ink); margin-bottom: 28px; }
+.ai ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 800px) { .ai ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) { .ai ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ai li { background: var(--surface); border-radius: 12px; padding: 24px; }
+.ai__step { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--red); }
+.ai__step .icon { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: #fbe4e7; }
+.ai h3 { margin: 8px 0; font-size: 21px; font-weight: 600; }
+.ai p { margin: 0; color: var(--muted); }
