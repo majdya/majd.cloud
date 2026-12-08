@@ -101,27 +101,26 @@ img, svg { max-width: 100%; }
 .card__title { font-size: 22px; font-weight: 600; line-height: 1.2; }
 .card__summary { color: var(--muted); }
 
-/* Timeline: label above its bar, so it reads the same on a phone and a desktop */
-.axis { display: none; }
-@media (min-width: 720px) {
-  .axis { display: grid; font-family: var(--mono); font-size: 11px; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+/* Timeline: vertical, newest at the top. Blue line and dots are structure; red marks a current role. */
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl__item { position: relative; display: grid; gap: 4px; padding: 0 0 32px 32px; }
+.tl__item::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: -8px; width: 2px; background: var(--line); }
+.tl__item:last-child { padding-bottom: 0; }
+.tl__item:last-child::before { display: none; }
+.tl__dot { position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--blue); }
+.tl__item.is-current .tl__dot { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px rgba(214, 40, 57, 0.15); }
+.tl__dates { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tl__item.is-current .tl__dates { color: var(--red); }
+.tl__body h3 { margin: 2px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.tl__company { margin: 0 0 8px; color: var(--muted); }
+.tl__body ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 4px; }
+@media (min-width: 800px) {
+  .tl__item { grid-template-columns: 170px minmax(0, 1fr); gap: 0 32px; padding-left: 0; }
+  .tl__item::before { left: 192px; }
+  .tl__dot { left: 186px; }
+  .tl__dates { text-align: right; padding-top: 2px; padding-right: 8px; }
+  .tl__body { padding-left: 24px; max-width: 46em; }
 }
-.jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.job { width: 100%; display: grid; gap: 6px; padding: 10px 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.job__label { font-size: 15px; }
-.job__label span { color: var(--muted); }
-.job__dates { display: block; font-family: var(--mono); font-size: 12px; }
-@media (min-width: 720px) { .job__dates { display: inline; margin-left: 10px; } }
-.job__track { position: relative; height: 14px; border-radius: 7px; background: rgba(201, 210, 219, 0.35); }
-.job__bar { position: absolute; top: 0; bottom: 0; min-width: 14px; border-radius: 7px; background: #b8c3cf; }
-.job[aria-pressed="true"] .job__bar { background: var(--blue); }
-.job[aria-pressed="true"] .job__label { font-weight: 600; }
-.job:hover .job__bar { background: #8d9aa8; }
-.job[aria-pressed="true"]:hover .job__bar { background: var(--blue); }
-.detail { margin-top: 20px; padding: 24px; background: var(--surface); border-radius: 12px; display: grid; gap: 12px; }
-.detail h3 { margin: 0; font-size: 20px; font-weight: 600; }
-.detail ul { margin: 0; padding-left: 20px; color: var(--muted); }
-@media (min-width: 800px) { .detail { grid-template-columns: 280px minmax(0, 1fr); gap: 16px 48px; padding: 28px; } }
 
 /* Footer */
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 32px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }

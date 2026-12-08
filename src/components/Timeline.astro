@@ -1,51 +1,19 @@
 ---
-import { formatMonth, toYear, type Job } from "../lib/content";
+import { formatMonth, type Job } from "../lib/content";
 interface Props { jobs: Job[] }
-const { jobs } = Astro.props;
-const from = Math.floor(Math.min(...jobs.map((j) => toYear(j.start))));
-const to = Math.ceil(Math.max(...jobs.map((j) => toYear(j.end)))) ;
-const span = Math.max(1, to - from);
-const years = Array.from({ length: span }, (_, i) => from + i);
-const pct = (y: number) => ((y - from) / span) * 100;
-const startIndex = Math.max(0, jobs.findIndex((j) => j.featured));
+// Newest first: sort by start date, latest at the top.
+const jobs = [...Astro.props.jobs].sort((a, b) => b.start.localeCompare(a.start));
 ---
-<div class="axis" style={`grid-template-columns: repeat(${span}, minmax(0, 1fr))`} aria-hidden="true">
-  {years.map((y) => <span>{y}</span>)}
-</div>
-<ul class="jobs">
-  {jobs.map((j, i) => {
-    const left = pct(toYear(j.start));
-    const width = Math.max(pct(toYear(j.end) + 1 / 12) - left, 0);
-    return (
-      <li>
-        <button class="job" type="button" aria-pressed={i === startIndex ? "true" : "false"} aria-controls="job-detail" data-index={i}>
-          <span class="job__label">{j.title}, <span>{j.company}</span><span class="job__dates">{formatMonth(j.start)} – {formatMonth(j.end)}</span></span>
-          <span class="job__track" aria-hidden="true"><span class="job__bar" style={`left:${left}%;width:${width}%`}></span></span>
-        </button>
-      </li>
-    );
-  })}
-</ul>
-<div id="job-detail" class="detail" aria-live="polite">
-  {jobs.map((j, i) => (
-    <div data-detail={i} hidden={i !== startIndex} style="display:contents">
-      <div>
+<ol class="tl">
+  {jobs.map((j) => (
+    <li class={`tl__item${j.end ? "" : " is-current"}`}>
+      <span class="tl__dot" aria-hidden="true"></span>
+      <p class="tl__dates">{formatMonth(j.start)} – {formatMonth(j.end)}</p>
+      <div class="tl__body">
         <h3>{j.title}</h3>
-        <div class="muted">{j.companyUrl ? <a href={j.companyUrl} rel="noopener">{j.company}</a> : j.company}</div>
-        <div class="muted" style="white-space:nowrap">{formatMonth(j.start)} – {formatMonth(j.end)}</div>
+        <p class="tl__company">{j.companyUrl ? <a href={j.companyUrl} rel="noopener">{j.company}</a> : j.company}</p>
+        <ul>{j.highlights.map((h) => <li>{h}</li>)}</ul>
       </div>
-      <ul>{j.highlights.map((h) => <li>{h}</li>)}</ul>
-    </div>
+    </li>
   ))}
-</div>
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".job");
-  const panels = document.querySelectorAll<HTMLElement>("[data-detail]");
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    panels.forEach((p) => (p.hidden = p.dataset.detail !== b.dataset.index));
-  }));
-</script>
-<style>
-  [data-detail][hidden] { display: none !important; }
-</style>
+</ol>
