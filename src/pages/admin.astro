@@ -63,7 +63,7 @@ const isDev = import.meta.env.DEV;
     ]},
     { key: "caseStudies", title: "Case studies", fields: [
       { key: "name", label: "Company", kind: "text" },
-      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
+      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
       { key: "title", label: "Title", kind: "text" },
       { key: "role", label: "Your role", kind: "text" },
       { key: "period", label: "Period", kind: "text", hint: "e.g. Aug 2019 – Nov 2023" },
@@ -79,11 +79,12 @@ const isDev = import.meta.env.DEV;
     ], blank: { name: "", title: "", role: "", period: "", slug: "", published: false, summary: "", context: "", problem: "", decisions: [], impact: [], technologies: [], confirm: [], icon: "" } },
     { key: "expertise", title: "Expertise (top layer first)", fields: [
       { key: "category", label: "Area", kind: "text" },
-      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
+      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
       { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated" },
       { key: "proof", label: "Where you used it", kind: "text", wide: true },
       { key: "crossCutting", label: "Spans every layer (drawn as a side rail)", kind: "check" },
-    ], blank: { category: "", technologies: [], proof: "", crossCutting: false, icon: "" } },
+      { key: "foundation", label: "Foundation (drawn as the base under everything)", kind: "check" },
+    ], blank: { category: "", technologies: [], proof: "", crossCutting: false, foundation: false, icon: "" } },
     { key: "experience", title: "Experience", fields: [
       { key: "title", label: "Role", kind: "text" },
       { key: "company", label: "Company", kind: "text" },
@@ -101,7 +102,7 @@ const isDev = import.meta.env.DEV;
     ], blank: { name: "", period: "", detail: "" } },
     { key: "workflow", title: "How I work with AI", fields: [
       { key: "title", label: "Step", kind: "text" },
-      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
+      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
       { key: "body", label: "Description", kind: "textarea", wide: true },
     ], blank: { title: "", body: "", icon: "" } },
   ];

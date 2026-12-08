@@ -31,7 +31,8 @@
       ],
       "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
       "crossCutting": false,
-      "icon": "screen"
+      "icon": "screen",
+      "foundation": false
     },
     {
       "category": "Backend services",
@@ -46,7 +47,8 @@
       ],
       "proof": "Services behind real-time fleet management and routing at HAAT; Python microservices at Lynxight",
       "crossCutting": false,
-      "icon": "server"
+      "icon": "server",
+      "foundation": false
     },
     {
       "category": "Messaging and streaming",
@@ -59,7 +61,8 @@
       ],
       "proof": "Event-driven pipelines from IoT gateways and delivery operations to live dashboards",
       "crossCutting": false,
-      "icon": "stream"
+      "icon": "stream",
+      "foundation": false
     },
     {
       "category": "Data",
@@ -72,20 +75,22 @@
       ],
       "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight",
       "crossCutting": false,
-      "icon": "database"
+      "icon": "database",
+      "foundation": false
     },
     {
-      "category": "Cloud and infrastructure",
+      "category": "Infrastructure and platform",
       "technologies": [
         "Azure",
-        "Azure Functions",
         "Kubernetes",
+        "Terraform",
         "Docker",
-        "Terraform"
+        "Azure Functions"
       ],
-      "proof": "Highly available, cloud-native services and infrastructure as code",
+      "proof": "The platform everything else runs on: services on Azure and Kubernetes at HAAT, defined as code in Terraform, and serverless ingestion on Azure Functions at Feelit.",
       "crossCutting": false,
-      "icon": "cloud"
+      "icon": "layers",
+      "foundation": true
     },
     {
       "category": "Observability and delivery",
@@ -97,7 +102,8 @@
       ],
       "proof": "Monitoring, pipelines and performance work on every platform I've run",
       "crossCutting": true,
-      "icon": "pulse"
+      "icon": "pulse",
+      "foundation": false
     }
   ],
   "caseStudies": [

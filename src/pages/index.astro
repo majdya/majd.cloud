@@ -45,9 +45,9 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
     <section id="work" class="section wrap">
       <h2>Case studies</h2>
       <p class="section__lede">Three production systems: what they were for, what was hard, and the decisions I made.</p>
-      <div class="cards">
+      <div class="cards" data-reveal>
         {studies.map((c) => (
-          <a class="card" href={`/work/${c.slug}`}>
+          <a class="card rv" href={`/work/${c.slug}`}>
             <span class="card__icon"><Icon name={c.icon} size={24} /></span>
             <span class="card__meta">{c.name}, {c.period}</span>
             <span class="card__title">{c.title}</span>
@@ -64,11 +64,11 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
       <Timeline jobs={experience} />
       {earlier && <p class="earlier">{earlier}</p>}
       {education.length > 0 && (
-        <div class="edu">
+        <div class="edu" data-reveal>
           <h3><Icon name="cap" size={22} />Education and courses</h3>
           <ul>
             {education.map((e) => (
-              <li><span class="edu__name">{e.name}</span><span class="edu__period">{e.period}</span><span class="edu__detail">{e.detail}</span></li>
+              <li class="rv"><span class="edu__name">{e.name}</span><span class="edu__period">{e.period}</span><span class="edu__detail">{e.detail}</span></li>
             ))}
           </ul>
         </div>
@@ -79,9 +79,9 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
       <div class="ai">
         <h2>How I work with AI</h2>
         <p class="section__lede" style="color:var(--ink)">AI speeds up the drafting. Architecture, judgment and the final review stay with me.</p>
-        <ol>
+        <ol data-reveal>
           {workflow.map((s, i) => (
-            <li><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+            <li class="rv"><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
           ))}
         </ol>
       </div>

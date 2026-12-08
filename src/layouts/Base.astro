@@ -17,11 +17,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Scroll reveals only run with JavaScript and when the visitor hasn't asked for less motion.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal");
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;800&family=Martian+Mono:wght@400&display=swap" rel="stylesheet" />
   </head>
   <body>
     <slot />
+    <script>
+      // Reveal each [data-reveal] group as it scrolls into view. Items inside (.rv) stagger by --i.
+      const groups = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      groups.forEach((g) => g.querySelectorAll<HTMLElement>(".rv").forEach((el, i) => { if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i)); }));
+      if (!("IntersectionObserver" in window)) groups.forEach((g) => g.classList.add("is-in"));
+      else {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        }), { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+        groups.forEach((g) => io.observe(g));
+      }
+    </script>
   </body>
 </html>
