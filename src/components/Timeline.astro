@@ -1,0 +1,20 @@
+---
+import { formatMonth, type Job } from "../lib/content";
+import "../styles/timeline.css";
+interface Props { jobs: Job[] }
+// Newest first: sort by start date, latest at the top.
+const jobs = [...Astro.props.jobs].sort((a, b) => b.start.localeCompare(a.start));
+---
+<ol class="tl" data-reveal>
+  {jobs.map((j) => (
+    <li class={`tl__item rv${j.end ? "" : " is-current"}`}>
+      <span class="tl__dot" aria-hidden="true"></span>
+      <p class="tl__dates">{formatMonth(j.start)} – {formatMonth(j.end)}</p>
+      <div class="tl__body">
+        <h3>{j.title}</h3>
+        <p class="tl__company">{j.companyUrl ? <a href={j.companyUrl} rel="noopener">{j.company}</a> : j.company}</p>
+        <ul>{j.highlights.map((h) => <li>{h}</li>)}</ul>
+      </div>
+    </li>
+  ))}
+</ol>
