@@ -79,7 +79,7 @@
       "foundation": false
     },
     {
-      "category": "Infrastructure and platform",
+      "category": "Cloud and infrastructure",
       "technologies": [
         "Azure",
         "Kubernetes",
@@ -89,8 +89,8 @@
       ],
       "proof": "The platform everything else runs on: services on Azure and Kubernetes at HAAT, defined as code in Terraform, and serverless ingestion on Azure Functions at Feelit.",
       "crossCutting": false,
-      "icon": "layers",
-      "foundation": true
+      "icon": "cloud",
+      "foundation": false
     },
     {
       "category": "Observability and delivery",
