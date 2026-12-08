@@ -1,0 +1,14 @@
+/* Scroll reveals. Only active when <html> has .reveal (JavaScript on, no reduced-motion request). */
+html.reveal [data-reveal] .rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+/* the stack assembles from the bottom up: each layer settles onto the one below */
+html.reveal [data-reveal] .rv--drop { transform: translateY(-22px); }
+html.reveal [data-reveal] .rv--side { transform: translateX(18px); }
+html.reveal [data-reveal].is-in .rv { opacity: 1; transform: none; }
+/* the timeline spine draws downward as each role appears */
+html.reveal .tl[data-reveal] .tl__item::before { transform: scaleY(0); transform-origin: top; transition: transform .45s ease; transition-delay: calc(var(--i, 0) * 90ms + 250ms); }
+html.reveal .tl[data-reveal].is-in .tl__item::before { transform: scaleY(1); }
