@@ -2,7 +2,7 @@
   "profile": {
     "name": "Majd Yaqub",
     "headline": "Real-time systems that hold up at scale.",
-    "intro": "I'm Majd. I design and build distributed platforms end to end, from devices and browsers to the database, with AI in my workflow and a human review on every change.",
+    "intro": "I'm Majd, a senior infrastructure and software engineer. I design and build distributed, cloud-native platforms end to end, from IoT gateways and browsers to Kafka, Kubernetes and the database, with AI in my workflow and a human review on every change.",
     "email": "",
     "githubUrl": "https://github.com/majdya",
     "linkedinUrl": ""
@@ -16,38 +16,38 @@
     },
     {
       "name": "Frontend and mobile",
-      "tools": "React, React Native",
-      "proof": "Live dashboards; a field survey and sensor setup app",
+      "tools": "React, Angular, React Native, Flutter",
+      "proof": "Live asset dashboards at Feelit; a field survey and sensor setup app",
       "highlight": false
     },
     {
       "name": "APIs and services",
-      "tools": "Node.js, Express, Python",
-      "proof": "Microservices at Feelit; real-time Python cluster at Lynxight",
+      "tools": "C#, .NET, ASP.NET Core, Node.js, Python, gRPC",
+      "proof": "Backend services for real-time fleet management and routing at HAAT",
+      "highlight": false
+    },
+    {
+      "name": "Messaging and real-time",
+      "tools": "Kafka, RabbitMQ, Azure Event Hub, Redis",
+      "proof": "Event-driven pipelines from IoT gateways and delivery fleets to live dashboards",
       "highlight": false
     },
     {
       "name": "Data",
-      "tools": "MongoDB, SQL, Redis",
-      "proof": "SQL tuned for near real-time analytics",
-      "highlight": false
-    },
-    {
-      "name": "Real-time and IoT",
-      "tools": "Streaming ingest, sensors",
-      "proof": "Field-to-dashboard pipelines for live device data",
+      "tools": "PostgreSQL, SQL Server, MongoDB, InfluxDB, Redis",
+      "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight",
       "highlight": false
     },
     {
       "name": "Cloud and infrastructure",
-      "tools": "Serverless, microservices, [cloud]",
-      "proof": "Chose the architecture for SaaS and IoT products",
+      "tools": "Azure, Kubernetes, Docker, Terraform, Azure Functions",
+      "proof": "Highly available, cloud-native backends; infrastructure as code",
       "highlight": false
     },
     {
-      "name": "Delivery and operations",
-      "tools": "CI/CD, Prometheus, load tests",
-      "proof": "Built the pipelines; ran monitoring and performance testing",
+      "name": "Delivery and observability",
+      "tools": "CI/CD, Datadog, Grafana, Prometheus",
+      "proof": "Pipelines, monitoring and performance work across every platform I've run",
       "highlight": false
     }
   ],
@@ -67,14 +67,29 @@
   ],
   "caseStudies": [
     {
-      "slug": "feelit-realtime-iot",
-      "title": "Real-time sensor platform at Feelit",
+      "slug": "feelit-industrial-iot",
+      "title": "End-to-end industrial IoT at Feelit",
       "tags": [
         "IoT",
-        "serverless"
+        "Azure Functions",
+        "Event Hub",
+        "InfluxDB"
       ],
-      "summary": "From field devices to a live dashboard, and what broke at scale.",
-      "body": "[Write the case study here. Leave a blank line between paragraphs.]",
+      "summary": "From nanotech sensor stickers on pipes, valves and steam traps to live dashboards that predict failures.",
+      "body": "Feelit makes printed, nanotechnology-based sticker sensors that attach to industrial equipment such as pipes, valves and steam traps. Paired with a wireless edge device, they report changes in the equipment's condition so plants can fix problems before they become failures.\n\nI designed and built the end-to-end IoT solution around the sensor: encrypted communication between IoT gateways and our servers, a backend on Azure Functions and Azure Event Hub that processes and analyses the sensor stream, and interactive dashboards that show the live state of every monitored asset.\n\nThe stack: Node.js, Python and C# services, MongoDB, InfluxDB for time series, Redis, Docker, Grafana, React and Angular on the web, and a Flutter app for site surveys and sensor configuration.\n\n[Add: the hardest scaling problem you hit, how you solved it, and any numbers you can share (sites, sensors, messages per second).]",
+      "published": true
+    },
+    {
+      "slug": "haat-realtime-logistics",
+      "title": "Real-time logistics backend at HAAT",
+      "tags": [
+        "C#/.NET",
+        "Kafka",
+        "Kubernetes",
+        "Azure"
+      ],
+      "summary": "Scaling the platform behind a delivery service built for towns where streets have no names.",
+      "body": "HAAT is a food and goods delivery platform operating across dozens of Arab communities in northern Israel, where many homes have no formal street address. Couriers and customers depend on the platform to get orders to the right door anyway.\n\nAs Senior Infrastructure Engineer I design and evolve the backend behind real-time fleet management and routing: highly available, cloud-native services on Azure and Kubernetes, event-driven messaging with Kafka and RabbitMQ, PostgreSQL and SQL Server, gRPC and REST APIs, and observability through Datadog and Grafana.\n\n[Add: a problem you solved here, what changed, and any numbers you can share.]",
       "published": true
     },
     {
@@ -83,10 +98,11 @@
       "tags": [
         "Python",
         "Redis",
-        "SQL"
+        "SQL",
+        "Prometheus"
       ],
-      "summary": "Tuning a Python microservices cluster and the queries behind it.",
-      "body": "[Write the case study here. Leave a blank line between paragraphs.]",
+      "summary": "Data and monitoring behind computer vision that helps lifeguards spot swimmers in distress.",
+      "body": "Lynxight uses overhead cameras and real-time video analysis to detect early signs of drowning and alert lifeguards, without changing the pool's infrastructure.\n\nI worked on the platform around that system: a monitoring platform built with React, Redis, Prometheus and Node.js, SQL tuned for near real-time analytics, and a Python microservices cluster optimised for real-time data processing.\n\n[Add: one concrete improvement you made and its effect.]",
       "published": true
     },
     {
@@ -96,77 +112,126 @@
         "AI workflow"
       ],
       "summary": "The prompts, the reviews, and what I rewrote by hand.",
-      "body": "[Write the case study here. Leave a blank line between paragraphs.]",
-      "published": true
+      "body": "[Write this one once the site is live: how you framed the work, what the AI drafted, what you changed, and what you'd do differently.]",
+      "published": false
     }
   ],
   "experience": [
     {
-      "company": "Shield34",
-      "companyUrl": "https://www.linkedin.com/company/shield34/about/",
-      "title": "QA & Automation Engineer",
-      "start": "2018-04",
-      "end": "2019-11",
+      "company": "Hewlett Packard Enterprise",
+      "companyUrl": "https://www.hpe.com/",
+      "title": "Automation course, certification",
+      "start": "2016-03",
+      "end": "2016-06",
       "featured": false,
       "highlights": [
-        "Test plans and test cases for new features and bugs.",
-        "Automated tests to verify functionality.",
-        "Dashboards and reports to track test results and performance.",
-        "Performance and load testing tools."
+        "Automated testing project for Spiceworks, a social network and toolset for IT professionals.",
+        "Selenium with Java and Python."
       ]
     },
     {
-      "company": "Hola VPN",
+      "company": "Hola",
       "companyUrl": "https://hola.org/",
-      "title": "NOC & QA Engineer",
-      "start": "2018-04",
-      "end": "2019-11",
+      "title": "QA and Deployment",
+      "start": "2017-01",
+      "end": "2017-12",
       "featured": false,
       "highlights": [
         "Monitored network and servers to keep everything up and running.",
-        "Test plans and test cases for new features and bugs.",
-        "Automated tests to verify functionality."
+        "Test plans, test cases and automated tests for new features."
+      ]
+    },
+    {
+      "company": "Shield34",
+      "companyUrl": "https://www.linkedin.com/company/shield34/about/",
+      "title": "Automation Engineer",
+      "start": "2018-05",
+      "end": "2018-10",
+      "featured": false,
+      "highlights": [
+        "Test automation for Shield34, a tool that makes Selenium tests more reliable.",
+        "Dashboards and reports to track test results and performance.",
+        "Performance and load testing tools; code review and databases."
+      ]
+    },
+    {
+      "company": "Founders and Coders",
+      "companyUrl": "https://www.foundersandcoders.com/",
+      "title": "Full-stack Developer, 16-week course",
+      "start": "2019-03",
+      "end": "2019-08",
+      "featured": false,
+      "highlights": [
+        "Peer-led, project-based full-stack JavaScript course: Node.js, Express, PostgreSQL, React.",
+        "Delivered seminars, ran code reviews, and planned weekly projects with pair programming and agile sprints.",
+        "Test-driven development, OAuth, responsive and mobile-first design, CI with Travis."
       ]
     },
     {
       "company": "Feelit Technologies",
       "companyUrl": "https://feelit.tech/",
-      "title": "Full Stack Developer",
+      "title": "Full Stack Developer, IoT Solutions",
       "start": "2019-08",
-      "end": "2023-10",
-      "featured": true,
+      "end": "2023-11",
+      "featured": false,
       "highlights": [
-        "Cloud SaaS and real-time IoT on microservices and serverless: React, Node.js, Express, MongoDB.",
-        "Mobile app for site surveys, metadata collection and sensor configuration.",
-        "CI/CD pipelines, and building blocks the analytics team used to start their own projects.",
-        "Rapid prototyping with designers, mechanical engineers and product managers."
+        "Designed and built an end-to-end IoT solution around the FeelIT sensor, monitoring pipes, valves and steam traps in real time.",
+        "Encrypted communication between IoT gateways and company servers.",
+        "Backend on Azure Functions and Event Hub to process and analyse sensor data into actionable insights.",
+        "Dashboards showing the live state of monitored assets, enabling predictive maintenance.",
+        "Node.js, React, Angular, Python, C#, MongoDB, InfluxDB, Redis, Docker, Grafana, Flutter."
       ]
     },
     {
-      "company": "Kav-Mashve",
+      "company": "Kav Mashve",
       "companyUrl": "https://kavmashve.org.il/en/",
-      "title": "Full Stack Bootcamp Mentor",
+      "title": "Full Stack JavaScript Bootcamp Mentor",
       "start": "2022-04",
-      "end": "2023-03",
+      "end": "2023-02",
       "featured": false,
       "highlights": [
-        "Mentored students in JavaScript, React, Node.js, Express, MongoDB and SQL.",
-        "Code reviews and bi-weekly projects.",
-        "Final projects with companies such as Amdocs, Feelit and HAAT.",
-        "Interview preparation and soft-skills training."
+        "Mentored students and recent graduates in JavaScript, Node.js, React, SQL, MongoDB, Docker, CI/CD, Linux and cloud deployment.",
+        "Peer programming and collaborative work on public GitHub repositories.",
+        "Real-world projects, open-source contributions and version-control practice."
       ]
     },
     {
       "company": "Lynxight",
       "companyUrl": "https://lynxight.com/",
       "title": "Senior Software Developer",
-      "start": "2024-06",
+      "start": "2024-05",
       "end": "2024-10",
       "featured": false,
       "highlights": [
-        "Monitoring platform with React, Redis, Prometheus and Node.js.",
+        "Monitoring platform with React, Redis, Prometheus and Node.js, around computer vision that alerts lifeguards to swimmers in distress.",
         "SQL tuned for near real-time analytics.",
         "Optimised a Python microservices cluster for real-time data processing."
+      ]
+    },
+    {
+      "company": "Stealth startup",
+      "companyUrl": "",
+      "title": "Senior Software Engineer, freelance",
+      "start": "2025-03",
+      "end": "",
+      "featured": false,
+      "highlights": [
+        "[What you build for them, in one or two lines you're comfortable sharing.]"
+      ]
+    },
+    {
+      "company": "HAAT Delivery",
+      "companyUrl": "https://apps.apple.com/il/app/haat/id1496579620",
+      "title": "Senior Infrastructure Engineer",
+      "start": "2026-07",
+      "end": "",
+      "featured": true,
+      "highlights": [
+        "Design and evolve the backend platform behind real-time logistics and delivery operations.",
+        "Highly available, cloud-native services for real-time fleet management and routing.",
+        "Performance, reliability, observability and operational improvements across the platform.",
+        "Infrastructure architecture, CI/CD and engineering best practices.",
+        "C#, .NET, ASP.NET Core, Azure, Kubernetes, Docker, Terraform, Redis, RabbitMQ, Kafka, PostgreSQL, SQL Server, gRPC, Datadog, Grafana."
       ]
     }
   ]
