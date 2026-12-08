@@ -12,7 +12,11 @@ npm run build    # static site in dist/
 
 ## Edit your content
 
-All content lives in one file: `src/data/content.json` (SEO, profile, case studies, expertise, experience, education, AI workflow). Edit it, commit and push to publish. Each case study has a `confirm` list of evidence still missing; it never shows on the site. Empty `cvUrl`, `email` or `linkedinUrl` hide their buttons.
+All content lives in one file: `src/data/content.json` (SEO, profile, case studies, expertise, experience, education, AI workflow). Each case study has a `confirm` list of evidence still missing; it shows in `/admin` only, never on the site. Empty `cvUrl`, `email` or `linkedinUrl` hide their buttons.
+
+The easy way: run `npm run dev` and open **http://localhost:4321/admin**. Edit, reorder, add or remove items, then press **Save changes**. That writes `content.json`; commit and push it to publish.
+
+The editor only works on your machine. The deployed site is static and has no way to write content.
 
 Experience dates are `YYYY-MM`; leave `end` empty for a current role. The timeline sorts newest first by start date.
 
@@ -35,6 +39,20 @@ Every source returns the same document as `content.json`, so switching is a data
 3. In Netlify, set `CONTENT_SOURCE` and the source's variables under Site configuration > Environment variables, then redeploy.
 4. Add a Netlify build hook and call it whenever content changes in the database, because the site is static and only reads content at build time.
 
+`/admin` still edits the JSON file. Once a database is the source, edit there (the Supabase table editor, for example), or point `/admin` at it as a follow-up.
+
 ### Adding another source
 
 Write a `ContentSource` (a `name` and an async `load()` that returns `Content`) in `src/lib/sources/`, then register it in the `SOURCES` map in `src/lib/content.ts`. Pages and types stay the same.
+
+## Structure
+
+- `src/pages/index.astro`: the home page
+- `src/pages/work/[slug].astro`: one page per published case study
+- `src/pages/admin.astro`: the local content editor
+- `src/lib/content.ts`, `src/lib/content-types.ts`, `src/lib/sources/`: content loading, schema and sources
+- `src/components/Mesh.astro`: the interactive pipeline in the hero (paused for visitors who prefer reduced motion)
+- `src/components/Expertise.astro`: the expertise stack
+- `src/components/Timeline.astro`: the experience timeline, newest first
+- `src/styles/`: one stylesheet per feature (`base.css` holds the colour and type tokens)
+- `scripts/content-api.mjs`: the dev-only `/api/content` route behind the editor
