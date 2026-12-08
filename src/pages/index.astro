@@ -1,11 +1,41 @@
 ---
 import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
 import { loadContent } from "../lib/content";
 const { seo, profile } = await loadContent();
+// Primary call to action: the strongest link that exists. Empty fields simply hide their button.
+const links = [
+  profile.cvUrl && { href: profile.cvUrl, label: "Download CV" },
+  profile.email && { href: `mailto:${profile.email}`, label: "Email me" },
+  profile.linkedinUrl && { href: profile.linkedinUrl, label: "LinkedIn" },
+  profile.githubUrl && { href: profile.githubUrl, label: "GitHub" },
+].filter(Boolean) as { href: string; label: string }[];
+const hasDirect = !!(profile.cvUrl || profile.email);
+const primary = hasDirect ? links[0] : { href: "#work", label: "See case studies" };
+const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...links.slice(1)] : links).slice(0, 2);
 ---
 <Base title={seo.title} description={seo.description}>
-  <main class="wrap prose">
-    <h1>{profile.name}</h1>
-    <p>{profile.headline}. {profile.subheadline}.</p>
+  <Nav name={profile.name} />
+  <main>
+    <header class="hero wrap">
+      <div>
+        <h1>{profile.headline}</h1>
+        <p class="hero__sub">{profile.subheadline}</p>
+        <p class="hero__intro">{profile.intro}</p>
+        <ul class="chips" aria-label="Core technologies">{profile.featuredTech.map((t) => <li>{t}</li>)}</ul>
+        <div class="btns">
+          <a class="btn btn--primary" href={primary.href}>{primary.label}</a>
+          {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined}>{l.label}</a>)}
+        </div>
+      </div>
+    </header>
   </main>
+  <footer id="contact" class="footer wrap">
+    <span>Hiring for backend or infrastructure? {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>
+    <nav aria-label="Elsewhere">
+      {profile.linkedinUrl && <a href={profile.linkedinUrl} rel="me noopener">LinkedIn</a>}
+      {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener">GitHub</a>}
+      {profile.cvUrl && <a href={profile.cvUrl}>CV</a>}
+    </nav>
+  </footer>
 </Base>
