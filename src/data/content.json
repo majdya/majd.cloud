@@ -1,0 +1,173 @@
+{
+  "profile": {
+    "name": "Majd Yaqub",
+    "headline": "Real-time systems that hold up at scale.",
+    "intro": "I'm Majd. I design and build distributed platforms end to end, from devices and browsers to the database, with AI in my workflow and a human review on every change.",
+    "email": "",
+    "githubUrl": "https://github.com/majdya",
+    "linkedinUrl": ""
+  },
+  "stack": [
+    {
+      "name": "AI and LLM features",
+      "tools": "[LLM APIs, RAG, agents]",
+      "proof": "[An AI feature you shipped]",
+      "highlight": true
+    },
+    {
+      "name": "Frontend and mobile",
+      "tools": "React, React Native",
+      "proof": "Live dashboards; a field survey and sensor setup app",
+      "highlight": false
+    },
+    {
+      "name": "APIs and services",
+      "tools": "Node.js, Express, Python",
+      "proof": "Microservices at Feelit; real-time Python cluster at Lynxight",
+      "highlight": false
+    },
+    {
+      "name": "Data",
+      "tools": "MongoDB, SQL, Redis",
+      "proof": "SQL tuned for near real-time analytics",
+      "highlight": false
+    },
+    {
+      "name": "Real-time and IoT",
+      "tools": "Streaming ingest, sensors",
+      "proof": "Field-to-dashboard pipelines for live device data",
+      "highlight": false
+    },
+    {
+      "name": "Cloud and infrastructure",
+      "tools": "Serverless, microservices, [cloud]",
+      "proof": "Chose the architecture for SaaS and IoT products",
+      "highlight": false
+    },
+    {
+      "name": "Delivery and operations",
+      "tools": "CI/CD, Prometheus, load tests",
+      "proof": "Built the pipelines; ran monitoring and performance testing",
+      "highlight": false
+    }
+  ],
+  "aiSteps": [
+    {
+      "title": "Frame",
+      "body": "Problem, constraints and done-criteria are written before any prompt."
+    },
+    {
+      "title": "Generate and review",
+      "body": "Claude Code drafts; I read every diff like a teammate's PR."
+    },
+    {
+      "title": "Verify and ship",
+      "body": "Tests, previews and monitoring decide what merges."
+    }
+  ],
+  "caseStudies": [
+    {
+      "slug": "feelit-realtime-iot",
+      "title": "Real-time sensor platform at Feelit",
+      "tags": [
+        "IoT",
+        "serverless"
+      ],
+      "summary": "From field devices to a live dashboard, and what broke at scale.",
+      "body": "[Write the case study here. Leave a blank line between paragraphs.]",
+      "published": true
+    },
+    {
+      "slug": "lynxight-realtime-analytics",
+      "title": "Near real-time analytics at Lynxight",
+      "tags": [
+        "Python",
+        "Redis",
+        "SQL"
+      ],
+      "summary": "Tuning a Python microservices cluster and the queries behind it.",
+      "body": "[Write the case study here. Leave a blank line between paragraphs.]",
+      "published": true
+    },
+    {
+      "slug": "building-majd-cloud",
+      "title": "Building this site with Claude Code",
+      "tags": [
+        "AI workflow"
+      ],
+      "summary": "The prompts, the reviews, and what I rewrote by hand.",
+      "body": "[Write the case study here. Leave a blank line between paragraphs.]",
+      "published": true
+    }
+  ],
+  "experience": [
+    {
+      "company": "Shield34",
+      "companyUrl": "https://www.linkedin.com/company/shield34/about/",
+      "title": "QA & Automation Engineer",
+      "start": "2018-04",
+      "end": "2019-11",
+      "featured": false,
+      "highlights": [
+        "Test plans and test cases for new features and bugs.",
+        "Automated tests to verify functionality.",
+        "Dashboards and reports to track test results and performance.",
+        "Performance and load testing tools."
+      ]
+    },
+    {
+      "company": "Hola VPN",
+      "companyUrl": "https://hola.org/",
+      "title": "NOC & QA Engineer",
+      "start": "2018-04",
+      "end": "2019-11",
+      "featured": false,
+      "highlights": [
+        "Monitored network and servers to keep everything up and running.",
+        "Test plans and test cases for new features and bugs.",
+        "Automated tests to verify functionality."
+      ]
+    },
+    {
+      "company": "Feelit Technologies",
+      "companyUrl": "https://feelit.tech/",
+      "title": "Full Stack Developer",
+      "start": "2019-08",
+      "end": "2023-10",
+      "featured": true,
+      "highlights": [
+        "Cloud SaaS and real-time IoT on microservices and serverless: React, Node.js, Express, MongoDB.",
+        "Mobile app for site surveys, metadata collection and sensor configuration.",
+        "CI/CD pipelines, and building blocks the analytics team used to start their own projects.",
+        "Rapid prototyping with designers, mechanical engineers and product managers."
+      ]
+    },
+    {
+      "company": "Kav-Mashve",
+      "companyUrl": "https://kavmashve.org.il/en/",
+      "title": "Full Stack Bootcamp Mentor",
+      "start": "2022-04",
+      "end": "2023-03",
+      "featured": false,
+      "highlights": [
+        "Mentored students in JavaScript, React, Node.js, Express, MongoDB and SQL.",
+        "Code reviews and bi-weekly projects.",
+        "Final projects with companies such as Amdocs, Feelit and HAAT.",
+        "Interview preparation and soft-skills training."
+      ]
+    },
+    {
+      "company": "Lynxight",
+      "companyUrl": "https://lynxight.com/",
+      "title": "Senior Software Developer",
+      "start": "2024-06",
+      "end": "2024-10",
+      "featured": false,
+      "highlights": [
+        "Monitoring platform with React, Redis, Prometheus and Node.js.",
+        "SQL tuned for near real-time analytics.",
+        "Optimised a Python microservices cluster for real-time data processing."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Mesh from "../components/Mesh.astro";
+import Timeline from "../components/Timeline.astro";
+import { loadContent } from "../lib/content";
+const { profile, stack, aiSteps, caseStudies, experience } = await loadContent();
+const studies = caseStudies.filter((c) => c.published);
+const workflowStudy = studies.find((c) => c.slug === "building-majd-cloud");
+---
+<Base title={`${profile.name} | Senior Software Engineer`}>
+  <Nav name={profile.name} />
+  <main>
+    <header class="hero wrap">
+      <div>
+        <h1>{profile.headline}</h1>
+        <p class="hero__intro">{profile.intro}</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="#work">See my work</a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <Mesh />
+    </header>
+
+    <section id="stack" class="section wrap">
+      <h2>Across the stack</h2>
+      <p class="section__lede">Seven years from the screen down to the infrastructure. Each layer is something I've owned in production.</p>
+      <ul class="stack">
+        {stack.map((l) => (
+          <li>
+            <span class={`stack__name${l.highlight ? " is-hl" : ""}`}>{l.name}</span>
+            <span class="stack__tools">{l.tools}</span>
+            <span class="stack__proof">{l.proof}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="ai" class="section wrap">
+      <div class="ai">
+        <h2>How I build with AI</h2>
+        <p class="section__lede" style="color:var(--ink)">AI drafts a lot of my code. Architecture, judgment and the final review stay with me.</p>
+        <ol>
+          {aiSteps.map((s, i) => (
+            <li><span class="ai__step">Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
+          ))}
+        </ol>
+        {workflowStudy && <a class="ai__link" href={`/work/${workflowStudy.slug}`}>Read how this site was built with Claude Code</a>}
+      </div>
+    </section>
+
+    <section id="work" class="section wrap">
+      <h2>Case studies</h2>
+      <div class="cards" style="margin-top:28px">
+        {studies.map((c) => (
+          <a class="card" href={`/work/${c.slug}`}>
+            <span class="card__tags">{c.tags.join(", ")}</span>
+            <span class="card__title">{c.title}</span>
+            <span class="card__summary">{c.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="experience" class="section wrap">
+      <h2>Experience</h2>
+      <p class="section__lede">Overlaps are roles held at the same time. Select one for details.</p>
+      <Timeline jobs={experience} />
+    </section>
+  </main>
+  <footer id="contact" class="footer wrap">
+    <span>Let's talk about your system{profile.email ? <>: <a href={`mailto:${profile.email}`}>{profile.email}</a></> : "."}</span>
+    <nav aria-label="Elsewhere">
+      {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener">GitHub</a>}
+      {profile.linkedinUrl && <a href={profile.linkedinUrl} rel="me noopener">LinkedIn</a>}
+    </nav>
+  </footer>
+</Base>

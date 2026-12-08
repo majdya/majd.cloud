@@ -1,0 +1,70 @@
+---
+// Animated sketch of a distributed real-time pipeline: devices fan into ingest,
+// work spreads across workers (one scaling up), results land in storage and a live dashboard.
+// Red packets are traffic, blue nodes are infrastructure.
+const W = 600, H = 500;
+type Tier = { name: string; x: number; ys: number[] };
+const tiers: Tier[] = [
+  { name: "devices", x: 24, ys: Array.from({ length: 9 }, (_, i) => 40 + i * 50) },
+  { name: "ingest", x: 200, ys: [170, 330] },
+  { name: "workers", x: 370, ys: [90, 190, 290, 390] },
+  { name: "store", x: 540, ys: [160] },
+  { name: "dashboard", x: 540, ys: [340] },
+];
+const pos = (t: string, i: number) => { const tier = tiers.find((x) => x.name === t)!; return { x: tier.x, y: tier.ys[i] }; };
+type Edge = { a: { x: number; y: number }; b: { x: number; y: number }; live: boolean; n: number };
+const edges: Edge[] = [];
+for (let i = 0; i < 9; i++) edges.push({ a: pos("devices", i), b: pos("ingest", i < 5 ? 0 : 1), live: true, n: 1 });
+for (let i = 0; i < 2; i++) for (let w = 0; w < 4; w++) edges.push({ a: pos("ingest", i), b: pos("workers", w), live: w !== 3, n: 1 });
+for (let w = 0; w < 4; w++) edges.push({ a: pos("workers", w), b: pos("store", 0), live: w !== 3, n: 2 });
+edges.push({ a: pos("store", 0), b: pos("dashboard", 0), live: true, n: 2 });
+// deterministic pseudo-random timings so every build renders the same
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const packets = edges.filter((e) => e.live).flatMap((e) => {
+  const dur = 1.3 + rand() * 1.2;
+  return Array.from({ length: e.n }, () => ({ path: `M${e.a.x} ${e.a.y}L${e.b.x} ${e.b.y}`, dur: dur.toFixed(2), begin: (-rand() * dur).toFixed(2) }));
+});
+const nodes = tiers.flatMap((t) => t.ys.map((y, i) => ({ x: t.x, y, tier: t.name, scaling: t.name === "workers" && i === 3 })));
+---
+<svg class="mesh" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Animation: data from many devices flows through ingest nodes to workers, one of which is scaling up, then to storage and a live dashboard.">
+  <g stroke="#c9d2db" stroke-width="1.5">
+    {edges.map((e) => <line x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y} />)}
+  </g>
+  <g fill="#d62839" class="mesh__packets">
+    {packets.map((p) => (
+      <circle r="4">
+        <animateMotion dur={`${p.dur}s`} begin={`${p.begin}s`} repeatCount="indefinite" path={p.path} />
+      </circle>
+    ))}
+  </g>
+  {nodes.map((n) =>
+    n.tier === "devices" ? <circle cx={n.x} cy={n.y} r="4" fill="#0d1b2a" />
+    : n.scaling ? (
+      <g>
+        <circle cx={n.x} cy={n.y} r="8" fill="#f3f5f7" stroke="#1f4fff" stroke-width="2" stroke-dasharray="4 3">
+          <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite" />
+        </circle>
+        <text x={n.x + 16} y={n.y + 4} class="mesh__label">scaling</text>
+      </g>
+    )
+    : (
+      <g>
+        <circle cx={n.x} cy={n.y} r="8" fill="#1f4fff" />
+        {(n.tier === "store" || n.tier === "dashboard") && <text x={n.x} y={n.y - 18} text-anchor="middle" class="mesh__label">{n.tier}</text>}
+      </g>
+    )
+  )}
+  <g class="mesh__label">
+    <text x="0" y={H - 8}>devices</text>
+    <text x="200" y={H - 8} text-anchor="middle">ingest</text>
+    <text x="370" y={H - 8} text-anchor="middle">workers</text>
+  </g>
+</svg>
+<script>
+  // SMIL ignores CSS, so pause it here for people who ask for less motion.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const apply = () => document.querySelectorAll<SVGSVGElement>("svg.mesh").forEach((s) => (reduce.matches ? s.pauseAnimations() : s.unpauseAnimations()));
+  apply();
+  reduce.addEventListener("change", apply);
+</script>

@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import { loadContent, type CaseStudy } from "../../lib/content";
+export async function getStaticPaths() {
+  const { caseStudies } = await loadContent();
+  return caseStudies.filter((c) => c.published).map((c) => ({ params: { slug: c.slug }, props: { study: c } }));
+}
+const { study } = Astro.props as { study: CaseStudy };
+const { profile } = await loadContent();
+const paragraphs = study.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+<Base title={`${study.title} | ${profile.name}`} description={study.summary}>
+  <Nav name={profile.name} />
+  <main class="wrap">
+    <article class="prose">
+      <a href="/#work">All case studies</a>
+      <h1>{study.title}</h1>
+      <p class="mono muted" style="font-size:12px">{study.tags.join(", ")}</p>
+      <p style="font-size:20px">{study.summary}</p>
+      {paragraphs.map((p) => <p>{p}</p>)}
+    </article>
+  </main>
+</Base>
