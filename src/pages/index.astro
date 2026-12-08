@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
+import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
 import { loadContent } from "../lib/content";
 import "../styles/case-studies.css";
-const { seo, profile, caseStudies } = await loadContent();
+const { seo, profile, expertise, caseStudies } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 const links = [
@@ -32,6 +33,12 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
         </div>
       </div>
     </header>
+
+    <section id="expertise" class="section wrap">
+      <h2>Expertise</h2>
+      <p class="section__lede">The layers of a system, from the screen down to the infrastructure. Backend is where I live. Select a layer to see where I've used it.</p>
+      <Expertise layers={expertise} studies={studies} />
+    </section>
 
     <section id="work" class="section wrap">
       <h2>Case studies</h2>

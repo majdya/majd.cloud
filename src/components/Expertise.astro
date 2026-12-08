@@ -1,0 +1,81 @@
+---
+// Expertise drawn as an architecture stack: layers from the screen down to the infrastructure,
+// with cross-cutting concerns (observability) as a rail beside them. Selecting a layer shows
+// where it was used and which case studies prove it.
+import type { Expertise, CaseStudy } from "../lib/content";
+import Icon from "./Icon.astro";
+import "../styles/expertise.css";
+interface Props { layers: Expertise[]; studies: CaseStudy[] }
+const { layers, studies } = Astro.props;
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9#+]/g, "");
+const seenIn = (l: Expertise) => studies.filter((c) => c.technologies.some((t) => l.technologies.some((x) => norm(x) === norm(t))));
+const stack = layers.map((l, i) => ({ ...l, i })).filter((l) => !l.crossCutting && !l.foundation);
+const bases = layers.map((l, i) => ({ ...l, i })).filter((l) => l.foundation && !l.crossCutting);
+const rails = layers.map((l, i) => ({ ...l, i })).filter((l) => l.crossCutting);
+const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
+---
+<div class="xp">
+  <div class="xp__diagram" data-reveal style={`--rails:${rails.length}`}>
+    <ol class="xp__stack">
+      {stack.map((l, k) => (
+        <li class="rv rv--drop" style={`--i:${stack.length - k}`}>
+          <button type="button" class="xp__layer" aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
+            <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
+            <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
+          </button>
+          <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
+            <p>{l.proof}</p>
+            {seenIn(l).length > 0 && <p class="xp__used">See it in {seenIn(l).map((c, k) => <>{k > 0 && (k === seenIn(l).length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    {rails.map((l) => (
+      <button type="button" class="xp__layer xp__rail rv rv--side" style={`--i:${stack.length + 1}`} aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
+        <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
+        <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
+      </button>
+    ))}
+    {rails.map((l) => (<div class="xp__railinline">
+      <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
+        <p>{l.proof}</p>
+        {seenIn(l).length > 0 && <p class="xp__used">See it in {seenIn(l).map((c, k) => <>{k > 0 && (k === seenIn(l).length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>}
+      </div></div>))}
+    {bases.map((l) => (
+      <button type="button" class="xp__layer xp__base rv" style="--i:0" aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
+        <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
+        <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
+      </button>
+    ))}
+    {bases.map((l) => (<div class="xp__railinline">
+      <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
+        <p>{l.proof}</p>
+        {seenIn(l).length > 0 && <p class="xp__used">See it in {seenIn(l).map((c, k) => <>{k > 0 && (k === seenIn(l).length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>}
+      </div></div>))}
+  </div>
+  <div id="xp-detail" class="xp__detail" aria-live="polite">
+    {layers.map((l, i) => {
+      const used = seenIn(l);
+      return (
+        <div data-xp={i} hidden={i !== start}>
+          <h3><Icon name={l.icon} size={22} />{l.category}</h3>
+          <p>{l.proof}</p>
+          {used.length > 0 && (
+            <p class="xp__used">See it in {used.map((c, k) => <>{k > 0 && (k === used.length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".xp")) {
+    const btns = root.querySelectorAll<HTMLButtonElement>(".xp__layer");
+    const panels = root.querySelectorAll<HTMLElement>("[data-xp]");
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      panels.forEach((p) => (p.hidden = p.dataset.xp !== b.dataset.i));
+      root.querySelectorAll<HTMLElement>("[data-xpi]").forEach((p) => (p.hidden = p.dataset.xpi !== b.dataset.i));
+    }));
+  }
+</script>
