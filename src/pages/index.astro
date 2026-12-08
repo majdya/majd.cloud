@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
+import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
 import { loadContent } from "../lib/content";
 import "../styles/case-studies.css";
-const { seo, profile, expertise, caseStudies } = await loadContent();
+const { seo, profile, expertise, caseStudies, experience, earlier, education } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 const links = [
@@ -54,6 +55,23 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
           </a>
         ))}
       </div>
+    </section>
+
+    <section id="experience" class="section wrap">
+      <h2>Experience</h2>
+      <p class="section__lede">Newest first. Red marks a current role.</p>
+      <Timeline jobs={experience} />
+      {earlier && <p class="earlier">{earlier}</p>}
+      {education.length > 0 && (
+        <div class="edu" data-reveal>
+          <h3><Icon name="cap" size={22} />Education and courses</h3>
+          <ul>
+            {education.map((e) => (
+              <li class="rv"><span class="edu__name">{e.name}</span><span class="edu__period">{e.period}</span><span class="edu__detail">{e.detail}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   </main>
   <footer id="contact" class="footer wrap">
