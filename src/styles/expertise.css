@@ -1,33 +1,33 @@
-/* Expertise, horizontal: a row of isometric slabs (scope), then the stack and its explanation side by side.
-   A signal wire joins the picked slab to its tools and its explanation on wide screens. */
-.xp { position: relative; display: grid; gap: 22px; }
+/* Expertise in three bands: scope (an isometric stack), stack (the tools), in practice (where it was used).
+   A signal wire joins the picked layer to its tools and its explanation on wide screens. */
+.xp { position: relative; display: grid; gap: 20px; }
+@media (min-width: 900px) { .xp { grid-template-columns: minmax(300px, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; } }
 .xp__h { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+
+/* scope: slabs drawn in SVG, labels on the left so the picked slab can slide toward the stack */
+/* slab palette: soft tones from the theme (--slab-*), lighter than the structure colour so the stack stays calm */
 .xp { --pick-top: var(--blue); --pick-l: color-mix(in srgb, var(--blue) 75%, #000); --pick-r: color-mix(in srgb, var(--blue) 55%, #000); }
-
-/* scope: one row of slabs; three per row on phones */
-.xp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; }
-@media (min-width: 720px) { .xp__row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
-.xp__layer { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 4px 2px 8px; font: inherit; color: var(--ink); background: none; border: 0; border-radius: 14px; cursor: pointer; }
-.xp__layer:hover { background: color-mix(in srgb, var(--lay) 60%, transparent); }
-.xp__layer:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.xp__tile { display: block; width: 100%; max-width: 96px; height: auto; overflow: visible; }
-.xp__label { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 1.25; white-space: nowrap; }
-@media (min-width: 720px) { .xp__label { font-size: 13.5px; } .xp__tile { max-width: 116px; } }
-.xp__layer[aria-pressed="true"] .xp__label { font-weight: 600; }
-
-/* the slab: lifts off its shadow when picked */
-.xp__slab { transition: transform .4s cubic-bezier(.3, .7, .3, 1); }
-.xp__shadow { fill: var(--shadow); opacity: 0; transform: scale(.8); transform-origin: 60px 77px; transform-box: view-box; transition: opacity .4s; }
-.xp__layer[aria-pressed="true"] .xp__slab { transform: translateY(-13px); }
-.xp__layer[aria-pressed="true"] .xp__shadow { opacity: .7; }
-.xp__layer:hover:not([aria-pressed="true"]) .xp__slab { transform: translateY(-4px); }
+.xp__iso { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; overflow: visible; }
+.xp__layer { cursor: pointer; }
+.xp__layer:focus { outline: none; }
+.xp__layer:focus-visible text { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.xp__layer:focus-visible .xp__dot { stroke-width: 3.5; }
+.xp__layer text { font-family: var(--font); font-size: 14px; font-weight: 400; fill: var(--ink); }
+.xp__layer[aria-pressed="true"] text { font-weight: 600; }
+.xp__dot { fill: var(--surface); stroke: var(--slab-line); stroke-width: 2; }
+.xp__layer[aria-pressed="true"] .xp__dot { fill: var(--red); stroke: var(--red); }
+.xp__lead { stroke: var(--line); stroke-width: 1; }
+.xp__anchor { fill: none; }
+.xp__slab { transition: transform .45s cubic-bezier(.3, .7, .3, 1); }
 .xp__slab polygon { stroke: var(--slab-line); stroke-width: 1.5; stroke-linejoin: round; }
 .xp__t { fill: var(--slab-top); }
 .xp__l { fill: var(--slab-l); }
 .xp__r { fill: var(--slab-r); }
+.xp__layer:hover:not([aria-pressed="true"]) .xp__t { fill: var(--slab-l); }
 .xp__layer[data-kind="rail"] polygon { stroke-dasharray: 5 4; }
 .xp__layer[data-kind="base"] .xp__t { fill: var(--base-top); }
 .xp__layer[data-kind="base"] .xp__l, .xp__layer[data-kind="base"] .xp__r { fill: var(--base-side); }
+.xp__layer[aria-pressed="true"] .xp__slab { filter: drop-shadow(-10px 14px 10px var(--shadow)); }
 .xp__layer[aria-pressed="true"] polygon { stroke: var(--pick-r); }
 .xp__layer[aria-pressed="true"] .xp__t { fill: var(--pick-top); }
 .xp__layer[aria-pressed="true"] .xp__l { fill: var(--pick-l); }
@@ -35,29 +35,16 @@
 .xp__layer.is-flash .xp__t { animation: xp-flash .9s; }
 @keyframes xp-flash { 0%, 35% { fill: var(--red); } }
 
-/* AI marks: a red spark beside the label, unpicked AI slabs get a faint red top, and the panel gains a "With AI" note */
-.xp__aitoggle { justify-self: start; font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 18px; border-radius: 999px; transition: background-color .25s, color .25s, box-shadow .25s; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
+/* AI marks: a red spark to the left of the label, unpicked AI slabs get a faint red top, and the panel gains a "With AI" note */
+.xp__aitoggle { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 18px; border-radius: 999px; transition: background-color .25s, color .25s, box-shadow .25s; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
 .xp__aitoggle[aria-pressed="true"] { background: var(--red); color: var(--on-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px -8px color-mix(in srgb, var(--red) 70%, transparent); }
 .xp__aitoggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.xp__spark { width: 11px; height: 11px; flex: none; fill: var(--red); display: none; }
-.xp.ai-on .xp__spark { display: block; }
+.xp__spark { fill: var(--red); opacity: 0; transition: opacity .3s; }
+.xp.ai-on .xp__spark { opacity: 1; }
 .xp.ai-on .xp__layer[data-ai]:not([aria-pressed="true"]) .xp__t { fill: var(--red-tint); }
 .xp__withai { display: none; margin-top: 14px !important; padding-top: 12px; border-top: 1.5px dashed var(--red); }
 .xp.ai-on .xp__withai { display: block; }
 .xp__withai b { color: var(--red); font-weight: 600; }
-
-/* layout: phones stack everything; tablets put stack and explanation side by side under the row;
-   wide screens put the row, the stack and the AI switch on the left and the explanation beside them */
-.xp { grid-template-areas: "tog" "scope" "stk" "ex"; }
-.xp__aitoggle { grid-area: tog; }
-.xp__scope { grid-area: scope; }
-.xp__stk { grid-area: stk; }
-.xp__exc { grid-area: ex; }
-@media (min-width: 720px) { .xp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "tog tog" "scope scope" "stk ex"; column-gap: 48px; align-items: start; } }
-@media (min-width: 1000px) {
-  .xp { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "scope ex" "stk ex" "tog ex"; column-gap: 56px; row-gap: 18px; }
-  .xp__aitoggle { align-self: start; }
-}
 
 /* stack: the tools for the picked layer */
 .xp__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -65,7 +52,7 @@
 .xp__chips li { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); }
 
 /* in practice */
-.xp__ex { background: var(--blue-tint); border: 1px solid color-mix(in srgb, var(--blue) 14%, transparent); border-radius: 18px; padding: 18px 22px; box-shadow: var(--hi); }
+.xp__ex { background: var(--blue-tint); border: 1px solid color-mix(in srgb, var(--blue) 14%, transparent); border-radius: 18px; padding: 22px 24px; box-shadow: var(--hi); }
 .xp__ex h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .xp__ex h3 .icon { color: var(--blue); flex: none; }
 .xp__ex p { margin: 0; }
@@ -91,7 +78,39 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
 @keyframes xp-rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp__slab, .xp__shadow { transition: none; }
+  .xp__slab, .xp__spark { transition: none; }
   .xp__layer.is-flash .xp__t, .xp.is-go .xp__chips li, .xp.is-go .xp__ex, .xp__wire path.go { animation: none; }
   .xp__wire path.go { stroke: var(--blue); opacity: .5; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
+
+/* Narrow screens (below 900px): the tall stack gives way to one horizontal row of small slab tabs,
+   which scrolls sideways when it doesn't fit. Stack and explanation sit side by side from 600px. */
+.xp__tabs { display: none; }
+.xp > * { min-width: 0; }
+@media (max-width: 899px) {
+  .xp__iso { display: none; }
+  .xp__tabs { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px 4px; }
+  .xp__tabs::-webkit-scrollbar { display: none; }
+  .xp__tab { flex: 1 0 86px; scroll-snap-align: start; display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 8px 6px 9px; font: inherit; font-size: 12.5px; line-height: 1.2; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; cursor: pointer; white-space: nowrap; }
+  .xp__tab > span { display: inline-flex; align-items: center; gap: 4px; }
+  .xp__tab[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); font-weight: 600; }
+  .xp__tab:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .xp__tabslab { width: 46px; height: auto; display: block; transition: transform .3s cubic-bezier(.3, .7, .3, 1); }
+  .xp__tabslab polygon { stroke: var(--slab-line); stroke-width: 1.5; stroke-linejoin: round; }
+  .xp__tab[data-kind="rail"] polygon { stroke-dasharray: 4 3; }
+  .xp__tab[data-kind="base"] .xp__t { fill: var(--base-top); }
+  .xp__tab[data-kind="base"] .xp__l, .xp__tab[data-kind="base"] .xp__r { fill: var(--base-side); }
+  .xp.ai-on .xp__tab[data-ai]:not([aria-pressed="true"]) .xp__t { fill: var(--red-tint); }
+  .xp__tab[aria-pressed="true"] .xp__tabslab { transform: translateY(-3px); }
+  .xp__tab[aria-pressed="true"] polygon { stroke: var(--pick-r); }
+  .xp__tab[aria-pressed="true"] .xp__t { fill: var(--pick-top); }
+  .xp__tab[aria-pressed="true"] .xp__l { fill: var(--pick-l); }
+  .xp__tab[aria-pressed="true"] .xp__r { fill: var(--pick-r); }
+  .xp__tabspark { width: 10px; height: 10px; fill: var(--red); flex: none; display: none; }
+  .xp.ai-on .xp__tabspark { display: block; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .xp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 32px; align-items: start; }
+  .xp > .xp__band:first-of-type, .xp__aitoggle { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .xp__tabslab { transition: none; } }
