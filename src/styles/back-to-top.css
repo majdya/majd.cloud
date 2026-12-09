@@ -1,0 +1,7 @@
+/* Back-to-top arrow: a small round button, bottom right, clear of the iPhone home bar. Theme tokens only. */
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); text-decoration: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s, border-color .2s, color .2s; }
+.totop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s, border-color .2s, color .2s; }
+.totop:hover { color: var(--red); border-color: color-mix(in srgb, var(--red) 45%, transparent); }
+.totop:focus-visible { border-radius: 50%; }
+@media (min-width: 720px) { .totop { right: 24px; bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { .totop, .totop.is-on { transition: none; transform: none; } }
