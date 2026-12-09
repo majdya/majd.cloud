@@ -85,6 +85,15 @@ const note = last ? byPR.get(last.n) : undefined;
       card.classList.remove("is-go"); void card.offsetWidth; card.classList.add("is-go");
     }
 
+    // On first load the latest PR (selected at build time) is scrolled into view, until the visitor scrolls or picks one.
+    let touched = false;
+    const toLatest = () => { if (!touched) trail.scrollLeft = trail.scrollWidth; };
+    toLatest();
+    requestAnimationFrame(toLatest);
+    document.fonts?.ready.then(toLatest);
+    new ResizeObserver(toLatest).observe(trail);
+    for (const ev of ["pointerdown", "wheel", "touchstart", "keydown"]) trail.addEventListener(ev, () => { touched = true; }, { passive: true });
+
     trail.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".bt__pr"); if (b) show(b); });
     trail.addEventListener("keydown", (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>(".bt__pr"); if (!b) return;
