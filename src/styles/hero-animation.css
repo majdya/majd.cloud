@@ -75,7 +75,14 @@
 .mesh .aicore.hot { fill: var(--red); }
 .mesh .nd { cursor: pointer; outline: none; }
 .mesh .nd:focus-visible circle:not([fill="transparent"]), .mesh .nd:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
-@media (max-width: 600px) { .sim__stage .sim__controls { margin-top: 12px; } }
+/* Phones: one compact block under the drawing. Traffic spans the full width, and the two actions share a row. */
+@media (max-width: 600px) {
+  .sim__stage .sim__controls { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .sim__stage .sim__seg { grid-column: 1 / -1; display: flex; }
+  .sim__stage .sim__seg button { flex: 1; padding: 0 6px; }
+  .sim__stage .sim__acts { display: contents; }
+  .sim__stage .sim__acts .sim__fail { width: 100%; padding: 0 6px; }
+}
 /* When the drawing is small, the space beside the lane is narrow: drop the "Traffic" label and stack the actions. */
 .sim__stage .sim__controls { container-type: inline-size; }
 .sim__fail { white-space: nowrap; }

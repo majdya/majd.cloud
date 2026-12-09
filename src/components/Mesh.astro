@@ -147,7 +147,7 @@ import "../styles/hero-animation.css";
   // A generic request flow: clients, API gateway, service, cache (Redis), a queue with workers, and a database.
   // Reads try the cache first; writes go through the queue and come back as a live update the cache broadcasts.
   function flow(s, L) {
-    if (L.bands) L.bands.forEach((b, i) => { b.cls = i % 2 ? "lay alt" : "lay"; b.r = E("rect", { x: b.x0 ?? 4, y: b.y0, width: b.w ?? 592, height: b.h, rx: 10, class: b.cls }, s.bg); b.t = T((b.x0 ?? 4) + (b.w ?? 592) / 2, b.y0 + 22, b.name, "lbl ink", s.bg, b.w ? "middle" : "start"); if (b.w) E("line", { x1: b.x0 + 10, y1: b.y0 + 34, x2: b.x0 + b.w - 10, y2: b.y0 + 34, class: "ln" }, s.bg); if (!b.w) b.t.setAttribute("x", 16); });
+    if (L.bands) L.bands.forEach((b, i) => { b.cls = i % 2 ? "lay alt" : "lay"; b.r = E("rect", { x: b.x0 ?? 4, y: b.y0, width: b.w ?? 592, height: b.h, rx: 10, class: b.cls }, s.bg); b.t = T((b.x0 ?? 4) + (b.w ?? 592) / 2, b.y0 + 22, b.name, "lbl ink", s.bg, b.w ? "middle" : "start"); if (b.w) b.hl = E("line", { x1: b.x0 + 10, y1: b.y0 + 34, x2: b.x0 + b.w - 10, y2: b.y0 + 34, class: "ln" }, s.bg); if (!b.w) b.t.setAttribute("x", 16); });
     const C = L.clients, gw = L.gw, sv = L.sv, rd = L.redis, db = L.db, q = L.q;
     C.forEach((c) => s.line(c, gw));
     s.line(gw, sv); s.line(sv, rd); s.line(rd, db); s.line(sv, q);
@@ -165,11 +165,12 @@ import "../styles/hero-animation.css";
     const hitT = T(rd.x, rd.y + (L.rdhy || 32), "", "lbl sm", s.mid);
     // On call: logs collect errors, and an AI triage step groups them into one summary.
     const lg = L.logs, ai = L.ai;
-    s.line(lg, ai, "ln ai");
-    s.node(lg, "", "Logs: every service writes here. In this view only errors show.", { r: 9 });
-    const ain = s.node(ai, "", "AI triage: reads a burst of errors, groups them and writes one summary for whoever is on call. A person confirms before acting.", { r: 11, cls: "aicore" });
+    L.aiLine = s.line(lg, ai, "ln ai");
+    L.logsNode = s.node(lg, "", "Logs: every service writes here. In this view only errors show.", { r: 9 });
+    const ain = L.aiNode = s.node(ai, "", "AI triage: reads a burst of errors, groups them and writes one summary for whoever is on call. A person confirms before acting.", { r: 11, cls: "aicore" });
     lab.logs = T(lg.x, lg.y + 26, "logs", "lbl", s.mid);
     lab.ai = T(ai.x, ai.y + 28, "AI triage", "lbl", s.mid);
+    L.logsLab = lab.logs; L.aiLab = lab.ai;
     const dbn = s.node(db, "database", "Database: the durable source of truth, managed in the cloud.", { r: 12, ly: L.dbly || -20 });
     lab.gw = gwn.t; lab.sv = svn.t; lab.redis = rdn.t; lab.db = dbn.t;
     const P = pool(s, {
@@ -285,7 +286,9 @@ import "../styles/hero-animation.css";
 
   // Wide screens: the On call lane sits under the two right columns, and the controls fill the space under
   // the two left columns. Narrow screens: the lane spans the full width and the controls sit below the drawing.
-  const WIDE = matchMedia("(min-width: 601px)").matches;
+  // The layout follows the breakpoint live, so resizing or rotating a device never leaves the wrong one.
+  const wideMQ = matchMedia("(min-width: 601px)");
+  const WIDE = wideMQ.matches;
   const LANE_TOP = 448, LEFT_W = 294, VB_W = 680, MIN_LANE = 98;
   const L = {
     bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }, { name: "On call", x0: WIDE ? 304 : 2, w: WIDE ? 374 : 676, y0: 448, h: 98, keys: ["logs", "ai"] }],
@@ -296,11 +299,32 @@ import "../styles/hero-animation.css";
     gwly: 34, svly: 30,
   };
   const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); fit(fig); return s; });
+  // Move the On call lane and its nodes between the wide and narrow layouts. Packets read L.logs and L.ai,
+  // so updating those objects in place also reroutes the errors that are still to come.
+  function placeLane(wide) {
+    const b = L.bands[4], x0 = wide ? 304 : 2, w = wide ? 374 : 676;
+    b.r.setAttribute("x", x0); b.r.setAttribute("width", w);
+    b.t.setAttribute("x", x0 + w / 2);
+    b.hl.setAttribute("x1", x0 + 10); b.hl.setAttribute("x2", x0 + w - 10);
+    L.logs.x = wide ? 420 : 250; L.ai.x = wide ? 580 : 430;
+    for (const [n, p, lb] of [[L.logsNode, L.logs, L.logsLab], [L.aiNode, L.ai, L.aiLab]]) {
+      n.g.querySelectorAll("circle").forEach((c) => c.setAttribute("cx", p.x));
+      lb.setAttribute("x", p.x);
+    }
+    L.aiLine.setAttribute("x1", L.logs.x); L.aiLine.setAttribute("x2", L.ai.x);
+  }
   // Size the On call lane and the drawing's height to the controls beside it, so their top and bottom edges match.
   function fit(fig) {
     const svg = fig.querySelector("svg.mesh"), ctl = fig.querySelector(".sim__controls"), lane = L.bands[4].r;
+    let wide = null;
     const apply = () => {
-      if (!WIDE) { svg.setAttribute("viewBox", `0 0 ${VB_W} ${LANE_TOP + MIN_LANE + 2}`); return; }
+      if (wide !== wideMQ.matches) { wide = wideMQ.matches; placeLane(wide); }
+      if (!wide) {
+        ctl.style.top = ctl.style.width = ctl.style.height = "";
+        lane.setAttribute("height", MIN_LANE);
+        svg.setAttribute("viewBox", `0 0 ${VB_W} ${LANE_TOP + MIN_LANE + 2}`);
+        return;
+      }
       const k = svg.clientWidth / VB_W; if (!k) return;
       ctl.style.top = `${LANE_TOP * k}px`; ctl.style.width = `${LEFT_W * k}px`; ctl.style.height = "auto";
       const h = Math.max(MIN_LANE, ctl.offsetHeight / k);
@@ -310,6 +334,7 @@ import "../styles/hero-animation.css";
     };
     apply();
     new ResizeObserver(apply).observe(svg);
+    wideMQ.addEventListener("change", apply);
   }
   if (reduce.matches) sims.forEach((s) => s.say("Motion is reduced on this device, so the simulation is paused."));
   let last = 0;
