@@ -190,7 +190,7 @@ import "../styles/hero-animation.css";
     const W0 = () => (P.W.find((w) => w.state === "up") || P.W[0]).p;
     const acts = [
       [["web", C[0], "The app asks for some data."], ["gw", gw, "The API gateway checks the token, applies rate limits and routes the call."], ["sv", sv, "The service handles the request."], ["redis", rd, "It checks the cache first. Not cached yet, so this is a miss."], ["db", db, "It reads from the database."], ["redis", rd, "It stores the answer in the cache, so the next read is a fast hit."], ["web", C[0], "The response comes back through the gateway.", [sv, gw]]],
-      [["mobile", C[1], "Now the app saves something."], ["gw", gw, "The gateway checks and routes it."], ["sv", sv, "The service validates it and answers \"accepted\" straight away."], ["q", q, "The work goes onto a queue, so spikes never overwhelm the system."], ["w", W0, "A worker picks it up. The pool grows when the queue backs up."], ["db", db, "The result is saved in the database."], ["redis", rd, "The cache drops the stale entry and broadcasts the change."], ["mobile", C[1], "The app gets a live update. No refresh needed.", [sv, gw]]],
+      [["mobile", C[1], "Now the app saves something."], ["sv", sv, "The gateway routes it, and the service validates it and answers \"accepted\" straight away.", [gw]], ["q", q, "The work goes onto a queue, so spikes never overwhelm the system."], ["w", W0, "A worker picks it up. The pool grows when the queue backs up."], ["db", db, "The result is saved in the database."], ["redis", rd, "The cache drops the stale entry and broadcasts the change."], ["mobile", C[1], "The app gets a live update. No refresh needed.", [sv, gw]]],
     ];
     let act = 0;
     const hl = (k) => {
@@ -204,7 +204,7 @@ import "../styles/hero-animation.css";
       let i = 0;
       const go = () => {
         m.hold = true;
-        const st = steps[i]; cap.textContent = st[2]; num.textContent = `${i + 1}/${steps.length}`; hl(st[0]);
+        const st = steps[i]; cap.textContent = st[2]; num.textContent = `${act === 1 ? "Read" : "Write"} ${i + 1}/${steps.length}`; hl(st[0]);
         s.after(1.7, () => {
           i++;
           if (i >= steps.length) { s.kill(m); hl(null); s.after(0.8, run); return; }
