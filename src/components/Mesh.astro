@@ -17,16 +17,20 @@ import "../styles/hero-animation.css";
       <button type="button" data-step="next" aria-label="Next step">▶&#xFE0E;</button>
     </div>
   </div>
-  <svg class="mesh" viewBox="0 0 680 548" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud, with an AI triage step on call"></svg>
-  <div class="sim__controls">
-    <div class="sim__seg" role="group" aria-label="Traffic">
-      <span class="sim__seglabel">Traffic</span>
-      <button type="button" data-load="low" aria-pressed="false">Low</button>
-      <button type="button" data-load="normal" aria-pressed="true">Normal</button>
-      <button type="button" data-load="spike" aria-pressed="false">Spike</button>
+  <div class="sim__stage">
+    <svg class="mesh" viewBox="0 0 680 548" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud, with an AI triage step on call"></svg>
+    <div class="sim__controls">
+      <div class="sim__seg" role="group" aria-label="Traffic">
+        <span class="sim__seglabel">Traffic</span>
+        <button type="button" data-load="low" aria-pressed="false">Low</button>
+        <button type="button" data-load="normal" aria-pressed="true">Normal</button>
+        <button type="button" data-load="spike" aria-pressed="false">Spike</button>
+      </div>
+      <div class="sim__acts">
+        <button type="button" class="sim__fail" data-act="fail">Fail a worker</button>
+        <button type="button" class="sim__fail" data-act="flush">Flush the cache</button>
+      </div>
     </div>
-    <button type="button" class="sim__fail" data-act="fail">Fail a worker</button>
-    <button type="button" class="sim__fail" data-act="flush">Flush the cache</button>
   </div>
   <p class="sim__note" aria-live="polite">Faint dots are background traffic. The big dot is one request, explained step by step. Tap any part.</p>
 </figure>
@@ -279,15 +283,34 @@ import "../styles/hero-animation.css";
     s.ticks.push(() => (s.btn("fail").disabled = P.W.some((w) => w.state === "down")));
   }
 
+  // Wide screens: the On call lane sits under the two right columns, and the controls fill the space under
+  // the two left columns. Narrow screens: the lane spans the full width and the controls sit below the drawing.
+  const WIDE = matchMedia("(min-width: 601px)").matches;
+  const LANE_TOP = 448, LEFT_W = 294, VB_W = 680, MIN_LANE = 98;
   const L = {
-    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }, { name: "On call", x0: 2, w: 676, y0: 448, h: 98, keys: ["logs", "ai"] }],
+    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }, { name: "On call", x0: WIDE ? 304 : 2, w: WIDE ? 374 : 676, y0: 448, h: 98, keys: ["logs", "ai"] }],
     clients: [{ k: "web", name: "web", x: 46, y: 150 }, { k: "mobile", name: "mobile", x: 46, y: 290, phone: true }],
     gw: { x: 160, y: 220 }, sv: { x: 255, y: 220 }, redis: { x: 380, y: 100 }, db: { x: 627, y: 100 }, q: { x: 380, y: 330 },
     ws: [235, 290, 345, 400].map((y) => ({ x: 485, y })), wlab: { x: 485, y: 208 },
-    logs: { x: 250, y: 506 }, ai: { x: 430, y: 506 },
+    logs: WIDE ? { x: 420, y: 506 } : { x: 250, y: 506 }, ai: WIDE ? { x: 580, y: 506 } : { x: 430, y: 506 },
     gwly: 34, svly: 30,
   };
-  const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); return s; });
+  const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); fit(fig); return s; });
+  // Size the On call lane and the drawing's height to the controls beside it, so their top and bottom edges match.
+  function fit(fig) {
+    const svg = fig.querySelector("svg.mesh"), ctl = fig.querySelector(".sim__controls"), lane = L.bands[4].r;
+    const apply = () => {
+      if (!WIDE) { svg.setAttribute("viewBox", `0 0 ${VB_W} ${LANE_TOP + MIN_LANE + 2}`); return; }
+      const k = svg.clientWidth / VB_W; if (!k) return;
+      ctl.style.top = `${LANE_TOP * k}px`; ctl.style.width = `${LEFT_W * k}px`; ctl.style.height = "auto";
+      const h = Math.max(MIN_LANE, ctl.offsetHeight / k);
+      lane.setAttribute("height", h.toFixed(1));
+      svg.setAttribute("viewBox", `0 0 ${VB_W} ${(LANE_TOP + h + 2).toFixed(1)}`);
+      ctl.style.height = `${h * k}px`;
+    };
+    apply();
+    new ResizeObserver(apply).observe(svg);
+  }
   if (reduce.matches) sims.forEach((s) => s.say("Motion is reduced on this device, so the simulation is paused."));
   let last = 0;
   function frame(t) {
