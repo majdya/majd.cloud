@@ -11,7 +11,11 @@
 .bt__stats dd { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
 
 .bt__trail { position: relative; display: flex; gap: 4px; overflow-x: auto; padding: 18px 2px 8px; margin-top: 12px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-.bt__trail::before { content: ""; position: absolute; left: 12px; right: 12px; top: 39px; height: 2px; background: var(--line); }
+/* the line is drawn by each PR, through its dot, so it is centred on the dots and scrolls with them */
+.bt__pr::before { content: ""; position: absolute; left: -2px; right: -2px; top: 16px; height: 2px; background: var(--line); }
+.bt__pr:first-child::before { left: 50%; }
+.bt__pr:last-child::before { right: 50%; }
+.bt__pr i { position: relative; }
 .bt__pr { position: relative; flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 8px; min-width: 56px; min-height: 44px; padding: 4px 0; border: 0; background: none; cursor: pointer; font: 12px var(--mono); color: var(--muted); }
 .bt__pr i { width: 16px; height: 16px; margin-top: 5px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--blue); transition: transform .2s; }
 .bt__pr:hover i { background: var(--blue-tint); }
