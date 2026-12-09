@@ -1,19 +1,42 @@
-/* Hero with the interactive pipeline beside the text on wide screens */
+/* Hero with the interactive request flow beside the text on wide screens */
 @media (min-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; min-height: 560px; }
 }
 .mesh { width: 100%; height: auto; display: block; }
-.mesh__label { font-family: var(--mono); font-size: 16px; fill: var(--muted); }
 .sim { margin: 0; display: grid; gap: 12px; }
-.sim__node { cursor: pointer; outline: none; }
-.sim__node:focus-visible circle:not([fill="transparent"]) { stroke: var(--ink); stroke-width: 3; }
-.sim__node:hover .sim__core, .sim__node:hover circle[fill="#1f4fff"] { filter: brightness(1.2); }
-.sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.sim__cap { display: flex; gap: 12px; align-items: baseline; margin: 0; font-size: 17px; min-height: 2.8em; }
+.sim__cap .n { font: 13px var(--mono); color: var(--red); flex: none; }
+.sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .sim__seg { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
 .sim__seglabel { font-size: 14px; color: var(--muted); padding: 0 8px 0 6px; }
-.sim__seg button, .sim__fail { font: inherit; font-size: 14px; font-weight: 400; min-height: 40px; padding: 0 14px; border-radius: 7px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.sim__seg button, .sim__fail { font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 14px; border-radius: 7px; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .sim__seg button[aria-pressed="true"] { background: var(--blue); color: #fff; font-weight: 600; }
-.sim__fail { border: 1.5px solid var(--red); color: var(--red); min-height: 48px; border-radius: 10px; }
+.sim__fail { border: 1.5px solid var(--red); color: var(--red); border-radius: 10px; }
 .sim__fail:hover:not(:disabled) { background: var(--red); color: #fff; }
 .sim__fail:disabled { opacity: 0.45; cursor: default; }
-.sim__note { min-height: 3.2em; font-size: 15px; color: var(--muted); }
+.sim__note { min-height: 3.2em; font-size: 15px; color: var(--muted); margin: 0; }
+
+/* Drawing: layer columns, nodes, links and packets */
+.mesh .lbl { font: 13px var(--mono); fill: var(--muted); }
+.mesh .lbl.sm { font-size: 11px; }
+.mesh .lbl.ink { fill: var(--ink); }
+.mesh .lbl.hl { fill: var(--red); font-weight: 600; }
+.mesh .lay { fill: #e8ecf0; stroke: var(--line); stroke-width: 1.5; }
+.mesh .lay.alt { fill: var(--bg); }
+.mesh .lay.on { fill: var(--blue-tint); stroke: var(--blue); stroke-width: 2; }
+.mesh .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.mesh .ln.off { stroke-dasharray: 3 5; }
+.mesh .hub { fill: var(--blue); }
+.mesh .redis { fill: var(--red); }
+.mesh .dev { fill: var(--ink); }
+.mesh .core.up { fill: var(--blue); }
+.mesh .core.standby, .mesh .core.booting { fill: var(--surface); stroke: var(--blue); stroke-width: 2; stroke-dasharray: 4 3; }
+.mesh .core.down { fill: var(--surface); stroke: var(--red); stroke-width: 2; }
+.mesh .qbox { fill: var(--surface); stroke: var(--blue); stroke-width: 1.5; }
+.mesh .pk { fill: var(--red); }
+.mesh .pk.b { fill: var(--blue); }
+.mesh .pk.g { fill: var(--muted); }
+.mesh .pk.dim { opacity: 0.5; }
+.mesh .pk.hero { stroke: var(--surface); stroke-width: 2.5; }
+.mesh .nd { cursor: pointer; outline: none; }
+.mesh .nd:focus-visible circle:not([fill="transparent"]), .mesh .nd:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
