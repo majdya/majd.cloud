@@ -1,4 +1,4 @@
-/* Floating dock: a vertical bar, bottom right, with Contact (red, the action) above back-to-top. Clear of the iPhone home bar. Theme tokens only. */
+/* Floating dock: a vertical bar, bottom right, with back-to-top above Contact (red, the action). Clear of the iPhone home bar. Theme tokens only. */
 .dock { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9; display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s; }
 .dock.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s; }
 @media (min-width: 720px) { .dock { right: 24px; bottom: 24px; } }
