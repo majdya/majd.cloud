@@ -20,7 +20,7 @@ const first = incidents[0];
   </div>
   <div class="lt__grid">
     <pre class="lt__raw" tabindex="0" aria-label="Raw log lines">{first.lines.map((l) => <span>{l.text}</span>)}</pre>
-    <div class="lt__out" aria-live="polite"><p class="lt__empty">Raw logs on the left. Press Triage to group them.</p></div>
+    <div class="lt__out" aria-live="polite"><p class="lt__empty">Press Triage to group the raw logs.</p></div>
   </div>
   <p class="lt__foot">Synthetic sample logs, triaged ahead of time to show the workflow. Nothing is sent to a model from this page.</p>
 </div>
@@ -40,7 +40,7 @@ const first = incidents[0];
       stop(); cur = i;
       root.querySelectorAll(".lt__pick button").forEach((b) => b.setAttribute("aria-pressed", String(+(b as HTMLElement).dataset.i! === i)));
       raw.replaceChildren(...data[i].lines.map((l) => el("span", "", l.text)));
-      empty("Raw logs on the left. Press Triage to group them.");
+      empty("Press Triage to group the raw logs.");
     }
     function triage() {
       stop();
