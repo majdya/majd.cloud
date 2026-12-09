@@ -4,8 +4,10 @@
 }
 .mesh { width: 100%; height: auto; display: block; }
 .sim { margin: 0; display: grid; gap: 12px; }
-.sim__cap { display: flex; gap: 12px; align-items: baseline; margin: 0; font-size: 17px; min-height: 2.8em; }
-.sim__cap .n { font: 13px var(--mono); color: var(--red); flex: none; }
+/* Step tracker above the drawing. Fixed height and label width, so nothing below it moves as captions change. */
+.sim__cap { display: flex; gap: 12px; align-items: flex-start; margin: 0; font-size: 17px; line-height: 1.5; height: 3em; overflow: hidden; }
+.sim__cap .n { font: 13px/1.95 var(--mono); color: var(--red); flex: none; width: 6.5em; }
+@media (max-width: 600px) { .sim__cap { font-size: 16px; height: 4.5em; } }
 .sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .sim__seg { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
 .sim__seglabel { font-size: 14px; color: var(--muted); padding: 0 8px 0 6px; }
@@ -14,7 +16,7 @@
 .sim__fail { border: 1.5px solid var(--red); color: var(--red); border-radius: 10px; }
 .sim__fail:hover:not(:disabled) { background: var(--red); color: #fff; }
 .sim__fail:disabled { opacity: 0.45; cursor: default; }
-.sim__note { min-height: 3.2em; font-size: 15px; color: var(--muted); margin: 0; }
+.sim__note { height: 4.5em; overflow: hidden; font-size: 15px; line-height: 1.5; color: var(--muted); margin: 0; }
 
 /* Drawing: layer columns, nodes, links and packets */
 .mesh .lbl { font: 13px var(--mono); fill: var(--muted); }
