@@ -20,10 +20,14 @@ export interface Education { name: string; detail: string; period: string }
 export interface Step { title: string; body: string; icon: string }
 /** What AI drafted and what I decided in one pull request of this site. The PR list itself comes from GitHub; a note adds the story. */
 export interface BuildNote { pr: number; title: string; merged: string; ai: string; decided: string }
+/** A sample incident for the log triage demo. Each log line names the group it belongs to (an index into groups; group 0 is the cause). */
+export interface TriageIncident { name: string; lines: { text: string; group: number }[]; groups: { title: string; body: string }[]; cause: string; next: string; confirm: string }
 export interface Content {
   seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
   experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
   /** owner/name of this site's repository; its merged PRs make the build trail. Empty hides the trail. */
   siteRepo?: string;
   buildNotes?: BuildNote[];
+  /** Sample incidents for the log triage demo. Empty hides it. */
+  triage?: TriageIncident[];
 }
