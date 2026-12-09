@@ -48,5 +48,10 @@
 .mesh .pk.g { fill: var(--muted); }
 .mesh .pk.dim { opacity: 0.55; }
 .mesh .pk.hero { fill: var(--red); opacity: 1; stroke: var(--surface); stroke-width: 2.5; }
+/* On call: errors are red, the AI triage step is a dashed red ring that fills as errors arrive */
+.mesh .pk.err { fill: var(--red); opacity: 0.85; }
+.mesh .ln.ai { stroke: var(--red); stroke-dasharray: 4 4; opacity: 0.6; }
+.mesh .aicore { fill: var(--surface); stroke: var(--red); stroke-width: 2; stroke-dasharray: 3 3; }
+.mesh .aicore.hot { fill: var(--red); }
 .mesh .nd { cursor: pointer; outline: none; }
 .mesh .nd:focus-visible circle:not([fill="transparent"]), .mesh .nd:focus-visible rect { stroke: var(--ink); stroke-width: 3; }

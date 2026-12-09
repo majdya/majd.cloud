@@ -4,6 +4,8 @@ import "../styles/hero-animation.css";
 // A guided request stops at each part with a caption, alternating a read (cache miss, then fill) and a write
 // (queue, worker, database, live update). Background traffic flows around it. Visitors can change the traffic,
 // fail a worker, flush the cache and tap any part. Blue is infrastructure and background traffic; red is the one request being tracked.
+// When a worker fails, its errors flow into the logs and an AI triage step in the "On call" lane sums them up
+// for whoever is on call; a person still confirms before the worker restarts.
 // Everything is simulated, pauses when off screen, and stops under reduced motion.
 ---
 <figure class="sim">
@@ -15,7 +17,7 @@ import "../styles/hero-animation.css";
       <button type="button" data-step="next" aria-label="Next step">▶&#xFE0E;</button>
     </div>
   </div>
-  <svg class="mesh" viewBox="0 0 680 440" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud"></svg>
+  <svg class="mesh" viewBox="0 0 680 548" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud, with an AI triage step on call"></svg>
   <div class="sim__controls">
     <div class="sim__seg" role="group" aria-label="Traffic">
       <span class="sim__seglabel">Traffic</span>
@@ -103,7 +105,7 @@ import "../styles/hero-animation.css";
     P.fail = () => {
       const w = W.find((x) => x.state === "up"); if (!w) return;
       w.state = "down"; free(w); s.say(msg.fail(w.i + 1));
-      s.after(3.5, () => { w.state = "booting"; s.say(msg.boot(w.i + 1)); s.after(1.2, () => { w.state = "up"; s.say(msg.back(w.i + 1)); }); });
+      s.after(o.downFor || 3.5, () => { w.state = "booting"; s.say(msg.boot(w.i + 1)); s.after(1.2, () => { w.state = "up"; s.say(msg.back(w.i + 1)); }); });
     };
     P.anyDown = () => W.some((w) => w.state === "down" || (w.state === "booting" && w.i !== spare));
     s.ticks.push((dt) => {
@@ -157,10 +159,17 @@ import "../styles/hero-animation.css";
     const svn = s.node(sv, "service", "Service: the business logic. It answers reads, and hands slow work to the queue so the caller never waits for it.", { ly: L.svly || -18 });
     const rdn = s.node(rd, "cache", () => `Cache: an in-memory store in front of the database. It also broadcasts changes for live updates. Hit rate now about ${Math.round(hit * 100)}%.`, { r: 12, cls: "redis", ly: L.rdly || -20 });
     const hitT = T(rd.x, rd.y + (L.rdhy || 32), "", "lbl sm", s.mid);
+    // On call: logs collect errors, and an AI triage step groups them into one summary.
+    const lg = L.logs, ai = L.ai;
+    s.line(lg, ai, "ln ai");
+    s.node(lg, "", "Logs: every service writes here. In this view only errors show, in red.", { r: 9 });
+    const ain = s.node(ai, "", "AI triage: reads a burst of errors, groups them and writes one summary for whoever is on call. A person confirms before acting.", { r: 11, cls: "aicore" });
+    lab.logs = T(lg.x, lg.y + 26, "logs", "lbl", s.mid);
+    lab.ai = T(ai.x, ai.y + 28, "AI triage", "lbl", s.mid);
     const dbn = s.node(db, "database", "Database: the durable source of truth, managed in the cloud.", { r: 12, ly: L.dbly || -20 });
     lab.gw = gwn.t; lab.sv = svn.t; lab.redis = rdn.t; lab.db = dbn.t;
     const P = pool(s, {
-      q, ws: L.ws, service: 0.5, busy: () => load === "spike",
+      q, ws: L.ws, service: 0.5, busy: () => load === "spike", downFor: 7.5,
       qlabel: "queue", wlabel: "Worker",
       qnote: "Queue: writes and slow jobs wait here, so a spike never overwhelms the database or the user.",
       wnote: "Worker: takes a job from the queue, does the work and saves the result.",
@@ -168,8 +177,8 @@ import "../styles/hero-animation.css";
         scale: "The queue is backing up, so the pool starts a fourth worker.",
         up: "Fourth worker is up. The backlog drains.",
         down: "Traffic is back to normal, so the extra worker scales in.",
-        fail: (i) => `Worker ${i} failed. Its job goes back on the queue and another worker takes it. Nothing is lost.`,
-        boot: (i) => `Worker ${i} is restarting.`,
+        fail: (i) => `Worker ${i} failed. Its job goes back on the queue, and its errors flow into the logs.`,
+        boot: (i) => `Worker ${i} restarts after someone on call checks the metrics.`,
         back: (i) => `Worker ${i} is healthy again.`,
       },
       done(m) { s.move(m, db, () => s.move(m, rd, () => reply(m, true))); },
@@ -248,16 +257,34 @@ import "../styles/hero-animation.css";
     playBtn.addEventListener("click", () => setPlaying(!playing));
     show();
     seg(s, (v) => { load = v; s.say({ low: "Quiet traffic. Most reads come straight from the cache.", normal: "Normal traffic. Reads hit the cache; writes flow through the queue.", spike: "Traffic spike. The gateway rate-limits the excess (grey), and the queue absorbs the rest." }[v]); });
-    s.btn("fail").addEventListener("click", () => P.fail());
+    s.btn("fail").addEventListener("click", () => {
+      P.fail();
+      const w = P.W.find((x) => x.state === "down");
+      if (!w) return;
+      // a short burst of errors from the failed worker, through the logs to the AI triage step
+      let sent = 0, got = 0;
+      const burst = () => {
+        if (w.state !== "down" || sent >= 6) return;
+        sent++;
+        s.path(s.dot(w.p, "pk err", 3.5), [lg, ai], () => {
+          got++; ain.c.setAttribute("class", "aicore hot");
+          s.after(0.25, () => ain.c.setAttribute("class", "aicore"));
+        }, 170);
+        s.after(0.35, burst);
+      };
+      burst();
+      s.after(3.6, () => { if (w.state === "down") s.say(`AI triage: ${got || sent} errors in seconds, all timeouts on worker ${w.i + 1}. Likely cause: the worker is unhealthy.`); });
+    });
     s.btn("flush").addEventListener("click", () => { hit = 0.05; s.say("Cache flushed. Every read misses and goes to the database until the cache warms up again."); });
     s.ticks.push(() => (s.btn("fail").disabled = P.W.some((w) => w.state === "down")));
   }
 
   const L = {
-    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }],
+    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }, { name: "On call", x0: 304, w: 374, y0: 446, h: 98, keys: ["logs", "ai"] }],
     clients: [{ k: "web", name: "web", x: 46, y: 150 }, { k: "mobile", name: "mobile", x: 46, y: 290, phone: true }],
     gw: { x: 160, y: 220 }, sv: { x: 255, y: 220 }, redis: { x: 380, y: 100 }, db: { x: 627, y: 100 }, q: { x: 380, y: 330 },
     ws: [235, 290, 345, 400].map((y) => ({ x: 485, y })), wlab: { x: 485, y: 208 },
+    logs: { x: 400, y: 502 }, ai: { x: 580, y: 502 },
     gwly: 34, svly: 30,
   };
   const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); return s; });
