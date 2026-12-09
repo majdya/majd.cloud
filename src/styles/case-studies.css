@@ -1,8 +1,10 @@
 /* Case study cards on the home page */
 .cards { display: grid; gap: 12px; }
 @media (min-width: 800px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
-.card { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface); border-radius: 12px; color: var(--ink); text-decoration: none; }
-.card:hover { box-shadow: 0 0 0 1.5px var(--blue); color: var(--ink); }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--surface); border: 1px solid var(--edge); border-radius: 18px; box-shadow: var(--hi), var(--elev-1); color: var(--ink); text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--blue) 35%, var(--edge)); box-shadow: var(--hi), var(--elev-2); color: var(--ink); }
+.card__icon { transition: background-color .3s, color .3s; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 .card__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-tint); color: var(--blue); }
 .card__icon .icon { width: 26px; height: 26px; }
 .card:hover .card__icon { background: var(--blue); color: var(--on-blue); }

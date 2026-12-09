@@ -36,8 +36,8 @@
 @keyframes xp-flash { 0%, 35% { fill: var(--red); } }
 
 /* AI marks: a red spark to the left of the label, unpicked AI slabs get a faint red top, and the panel gains a "With AI" note */
-.xp__aitoggle { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
-.xp__aitoggle[aria-pressed="true"] { background: var(--red); color: var(--on-red); }
+.xp__aitoggle { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 18px; border-radius: 999px; transition: background-color .25s, color .25s, box-shadow .25s; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
+.xp__aitoggle[aria-pressed="true"] { background: var(--red); color: var(--on-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px -8px color-mix(in srgb, var(--red) 70%, transparent); }
 .xp__aitoggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .xp__spark { fill: var(--red); opacity: 0; transition: opacity .3s; }
 .xp.ai-on .xp__spark { opacity: 1; }
@@ -49,10 +49,10 @@
 /* stack: the tools for the picked layer */
 .xp__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .xp__chips[hidden], .xp__ex[hidden] { display: none; }
-.xp__chips li { font-family: var(--mono); font-size: 12px; padding: 7px 11px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); }
+.xp__chips li { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); }
 
 /* in practice */
-.xp__ex { background: var(--blue-tint); border-radius: 12px; padding: 20px 22px; }
+.xp__ex { background: var(--blue-tint); border: 1px solid color-mix(in srgb, var(--blue) 14%, transparent); border-radius: 18px; padding: 22px 24px; box-shadow: var(--hi); }
 .xp__ex h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .xp__ex h3 .icon { color: var(--blue); flex: none; }
 .xp__ex p { margin: 0; }
@@ -74,7 +74,7 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
 /* after a pick: tools light up one by one, then the explanation lands */
 .xp.is-go .xp__chips li { animation: xp-chip .5s calc(var(--k) * 60ms + .3s) both; }
 .xp.is-go .xp__ex { animation: xp-rise .45s .75s both; }
-@keyframes xp-chip { 0% { opacity: 0; transform: translateY(6px); border-color: var(--red); background: var(--red-tint); } 55% { opacity: 1; transform: none; border-color: var(--red); background: var(--red-tint); } 100% { border-color: var(--line); } }
+@keyframes xp-chip { 0% { opacity: 0; transform: translateY(6px); border-color: var(--red); background: var(--red-tint); } 55% { opacity: 1; transform: none; border-color: var(--red); background: var(--red-tint); } 100% { border-color: var(--edge); } }
 @keyframes xp-rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
