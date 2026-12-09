@@ -1,0 +1,15 @@
+---
+// Landing page for the contact form when JavaScript is off (the form posts here after Netlify stores it).
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import { loadContent } from "../lib/content";
+const { profile, contact } = await loadContent();
+---
+<Base title={`Message sent | ${profile.name}`} noindex>
+  <Nav name={profile.name} />
+  <main id="main" class="section wrap">
+    <h2>Message sent</h2>
+    <p class="section__lede">{contact?.success ?? "Thanks, your message is in."}</p>
+    <div class="btns"><a class="btn btn--primary" href="/">Back to the site</a></div>
+  </main>
+</Base>

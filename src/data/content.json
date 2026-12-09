@@ -659,5 +659,15 @@
       "next": "pause the rollout and diff CourierMapper.",
       "confirm": "with a trace of a failing request before rolling back."
     }
-  ]
+  ],
+  "contact": {
+    "title": "Get in touch",
+    "lede": "Hiring for a full-stack or platform role, or need help with a system? Send a short note and I'll reply by email.",
+    "topics": [
+      "Full-time role",
+      "Contract work",
+      "Something else"
+    ],
+    "success": "Thanks, your message is in. I'll reply to the email you gave."
+  }
 }

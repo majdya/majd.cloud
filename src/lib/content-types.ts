@@ -26,6 +26,8 @@ export interface Step { title: string; body: string; icon: string }
 export interface BuildNote { pr: number; title: string; merged: string; ai: string; decided: string }
 /** A sample incident for the log triage demo. Each log line names the group it belongs to (an index into groups; group 0 is the cause). */
 export interface TriageIncident { name: string; lines: { text: string; group: number }[]; groups: { title: string; body: string }[]; cause: string; next: string; confirm: string }
+/** The contact form. Topics show as pick-one chips; an empty list hides them. */
+export interface Contact { title: string; lede: string; topics?: string[]; success: string }
 export interface Content {
   seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
   experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
@@ -34,4 +36,6 @@ export interface Content {
   buildNotes?: BuildNote[];
   /** Sample incidents for the log triage demo. Empty hides it. */
   triage?: TriageIncident[];
+  /** The contact form at the end of the home page. Missing hides it. */
+  contact?: Contact;
 }

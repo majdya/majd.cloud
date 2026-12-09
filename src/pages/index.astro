@@ -8,10 +8,11 @@ import Icon from "../components/Icon.astro";
 import Avatar from "../components/Avatar.astro";
 import BuildTrail from "../components/BuildTrail.astro";
 import LogTriage from "../components/LogTriage.astro";
+import ContactForm from "../components/ContactForm.astro";
 import { loadContent } from "../lib/content";
 import "../styles/case-studies.css";
 import "../styles/workflow.css";
-const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [] } = await loadContent();
+const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 const links = [
@@ -22,7 +23,8 @@ const links = [
 ].filter(Boolean) as { href: string; label: string }[];
 const hasDirect = !!(profile.cvUrl || profile.email);
 const primary = hasDirect ? links[0] : { href: "#work", label: "See case studies" };
-const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...links.slice(1)] : links).slice(0, 2);
+const getInTouch = contact ? [{ href: "#contact", label: "Get in touch" }] : [];
+const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...links.slice(1)] : [...getInTouch, ...links]).slice(0, 2);
 ---
 <Base title={seo.title} description={seo.description}>
   <Nav name={profile.name} />
@@ -97,9 +99,11 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
       {siteRepo && <BuildTrail repo={siteRepo} notes={buildNotes} />}
       {triage.length > 0 && <LogTriage incidents={triage} />}
     </section>
+
+    {contact && <ContactForm contact={contact} email={profile.email} linkedinUrl={profile.linkedinUrl} githubUrl={profile.githubUrl} />}
   </main>
-  <footer id="contact" class="footer wrap">
-    <span>Hiring for a full-stack or platform role? {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>
+  <footer id={contact ? undefined : "contact"} class="footer wrap">
+    <span>Hiring for a full-stack or platform role? {contact ? <a href="#contact">Reach me here</a> : profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : "Reach me here:"}</span>
     <nav aria-label="Elsewhere">
       {profile.linkedinUrl && <a href={profile.linkedinUrl} rel="me noopener">LinkedIn</a>}
       {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener">GitHub</a>}

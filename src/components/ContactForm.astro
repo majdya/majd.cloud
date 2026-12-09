@@ -1,0 +1,68 @@
+---
+// Contact form, handled by Netlify Forms: Netlify finds the form in the built HTML and stores each submission, so there is no backend.
+// Without JavaScript the form posts normally and lands on /thanks/. With it, the form sends in the background and shows the reply in place.
+// Spam: a hidden honeypot field (bots fill it, people never see it) that Netlify drops, plus Netlify's own spam filter.
+import "../styles/contact.css";
+import type { Contact } from "../lib/content-types";
+interface Props { contact: Contact; email?: string; linkedinUrl?: string; githubUrl?: string }
+const { contact, email, linkedinUrl, githubUrl } = Astro.props;
+const topics = contact.topics ?? [];
+---
+<section id="contact" class="section wrap contact">
+  <div class="contact__intro">
+    <h2>{contact.title}</h2>
+    <p class="section__lede">{contact.lede}</p>
+    {(email || linkedinUrl || githubUrl) && (
+      <p class="contact__alt">
+        <span>Or reach me directly</span>
+        {email && <a href={`mailto:${email}`}>{email}</a>}
+        {linkedinUrl && <a href={linkedinUrl} rel="me noopener">LinkedIn</a>}
+        {githubUrl && <a href={githubUrl} rel="me noopener">GitHub</a>}
+      </p>
+    )}
+  </div>
+  <form class="contact__form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company" data-success={contact.success}>
+    <input type="hidden" name="form-name" value="contact" />
+    <p class="contact__trap" aria-hidden="true"><label>Company website <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+    {topics.length > 0 && (
+      <fieldset class="contact__topics">
+        <legend>What's it about?</legend>
+        <div>
+          {topics.map((t, i) => <label><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>)}
+        </div>
+      </fieldset>
+    )}
+    <div class="contact__row">
+      <label class="contact__field"><span>Name</span><input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label class="contact__field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" /></label>
+    </div>
+    <label class="contact__field"><span>Message</span><textarea name="message" rows="5" required minlength="10" maxlength="4000"></textarea></label>
+    <div class="contact__send">
+      <button class="btn btn--primary" type="submit">Send message</button>
+      <p class="contact__status" role="status" aria-live="polite" tabindex="-1"></p>
+    </div>
+  </form>
+</section>
+<script>
+  // Send in the background so the visitor stays on the page. Any failure falls back to the plain post.
+  const form = document.querySelector<HTMLFormElement>(".contact__form");
+  const status = form?.querySelector<HTMLElement>(".contact__status");
+  const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+  form?.addEventListener("submit", async (e) => {
+    if (!window.fetch) return;
+    e.preventDefault();
+    if (button) button.disabled = true;
+    if (status) { status.textContent = "Sending…"; status.dataset.state = ""; }
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      if (status) { status.textContent = form.dataset.success || "Thanks, your message is in."; status.dataset.state = "ok"; status.focus(); }
+    } catch {
+      if (status) { status.textContent = "That didn't go through. Please try again in a moment."; status.dataset.state = "err"; }
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>
