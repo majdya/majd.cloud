@@ -463,6 +463,13 @@
       "merged": "2026-12-09",
       "ai": "Four palettes previewed on the real site, then every colour moved into theme tokens",
       "decided": "Ink for every visitor. Midnight, Navy & Brass and Forest & Copper as options in a picker."
+    },
+    {
+      "pr": 28,
+      "title": "Log triage on phones",
+      "merged": "2026-12-09",
+      "ai": "A phone layout for the log demo: one row of incident picks, a full-width Triage button and wrapped log lines",
+      "decided": "Phones only. Desktop keeps the side-by-side panels and the scrolling log."
     }
   ],
   "triage": [

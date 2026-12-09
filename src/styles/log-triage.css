@@ -28,5 +28,14 @@
 .lt__verdict { background: var(--blue-tint); border-radius: 12px; padding: 14px 16px; font-size: 15px; animation: lt-rise .4s both; }
 .lt__verdict b { font-weight: 600; }
 .lt__foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+/* Phones: incident picks share one row, Triage spans the width, log lines wrap instead of scrolling sideways */
+@media (max-width: 719px) {
+  .lt__bar { display: grid; gap: 10px; }
+  .lt__pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lt__pick button { padding: 6px 4px; font-size: 13px; line-height: 1.25; }
+  .lt__go { width: 100%; }
+  .lt__raw { min-height: 0; overflow-x: visible; font-size: 11.5px; line-height: 1.6; padding: 12px 10px; }
+  .lt__raw span { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc(8px + 2ch); text-indent: -2ch; }
+}
 @keyframes lt-rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .lt__grp, .lt__verdict { animation: none; } .lt__raw span { transition: none; } }
