@@ -1,7 +1,9 @@
 ---
-// Expertise drawn as an architecture stack: layers from the screen down to the infrastructure,
-// with cross-cutting concerns (observability) as a rail beside them. Selecting a layer shows
-// where it was used and which case studies prove it.
+// Expertise in three bands: scope, stack, in practice.
+// The scope band is an isometric stack of slabs, cross-cutting layers dashed on top and
+// foundations dark at the base. Picking a slab slides it out toward the stack, and a signal
+// wire runs from it through the stack to the explanation, like a request through the hero.
+// The picked slab slides straight out along its right edge, like a drawer; the rest stay put.
 import type { Expertise, CaseStudy } from "../lib/content";
 import Icon from "./Icon.astro";
 import "../styles/expertise.css";
@@ -9,55 +11,67 @@ interface Props { layers: Expertise[]; studies: CaseStudy[] }
 const { layers, studies } = Astro.props;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9#+]/g, "");
 const seenIn = (l: Expertise) => studies.filter((c) => c.technologies.some((t) => l.technologies.some((x) => norm(x) === norm(t))));
-const stack = layers.map((l, i) => ({ ...l, i })).filter((l) => !l.crossCutting && !l.foundation);
-const bases = layers.map((l, i) => ({ ...l, i })).filter((l) => l.foundation && !l.crossCutting);
-const rails = layers.map((l, i) => ({ ...l, i })).filter((l) => l.crossCutting);
+const all = layers.map((l, i) => ({ ...l, i }));
+// top to bottom: cross-cutting layers, the stack in content order, then foundations
+const order = [...all.filter((l) => l.crossCutting), ...all.filter((l) => !l.crossCutting && !l.foundation), ...all.filter((l) => l.foundation && !l.crossCutting)];
 const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
+
+// geometry of the drawing, in viewBox units
+// DX/DY: the drawer slide along the slab's right edge
+const CX = 240, W = 78, H = 39, T = 18, GAP = 44, DX = 56, DY = 28;
+const Y0 = 48;
+const VW = 390, VH = Y0 + GAP * (order.length - 1) + H + T + DY + 12;
+const startK = order.findIndex((l) => l.i === start);
+const slabs = order.map((l, k) => {
+  const y = Y0 + GAP * k, ly = y + T / 2;
+  return {
+    ...l, k, ly,
+    top: `${CX},${y - H} ${CX + W},${y} ${CX},${y + H} ${CX - W},${y}`,
+    left: `${CX - W},${y} ${CX},${y + H} ${CX},${y + H + T} ${CX - W},${y + T}`,
+    right: `${CX},${y + H} ${CX + W},${y} ${CX + W},${y + T} ${CX},${y + H + T}`,
+    label: l.short?.trim() || l.category,
+    anchorY: y + T / 2 + DY,
+  };
+});
+// paint bottom slab first so upper ones overlap it, as they would in 3D
+const painted = [...slabs].reverse();
+const OUT = `translate(${DX}px, ${DY}px)`;
 ---
-<div class="xp">
-  <div class="xp__diagram" data-reveal style={`--rails:${rails.length}`}>
-    <ol class="xp__stack">
-      {stack.map((l, k) => (
-        <li class="rv rv--drop" style={`--i:${stack.length - k}`}>
-          <button type="button" class="xp__layer" aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
-            <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
-            <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
-          </button>
-          <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
-            <p>{l.proof}</p>
-            {seenIn(l).length > 0 && <p class="xp__used">See it in {seenIn(l).map((c, k) => <>{k > 0 && (k === seenIn(l).length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>}
-          </div>
-        </li>
+<div class="xp" data-reveal>
+  <div class="xp__band">
+    <p class="xp__h">Scope</p>
+    <svg class="xp__iso" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="Areas of expertise, drawn as the layers of a platform">
+      {painted.map((s) => (
+        <g class="xp__layer rv rv--drop" role="button" tabindex="0" style={`--i:${order.length - s.k}`}
+          data-i={s.i} data-k={s.k} aria-pressed={s.i === start ? "true" : "false"} aria-controls="xp-stack xp-detail" aria-label={s.category}
+          data-kind={s.crossCutting ? "rail" : s.foundation ? "base" : "layer"}>
+          <text x={CX - W - 46} y={s.ly + 5} text-anchor="end">{s.label}</text>
+          <circle class="xp__dot" cx={CX - W - 34} cy={s.ly} r="5" />
+          <line class="xp__lead" x1={CX - W - 28} y1={s.ly} x2={CX - W - 14} y2={s.ly} />
+          <g class="xp__slab" style={s.k === startK ? `transform:${OUT}` : undefined}>
+            <polygon class="xp__l" points={s.left} />
+            <polygon class="xp__r" points={s.right} />
+            <polygon class="xp__t" points={s.top} />
+          </g>
+          <circle class="xp__anchor" cx={CX + W + DX} cy={s.anchorY} r="1" />
+        </g>
       ))}
-    </ol>
-    {rails.map((l) => (
-      <button type="button" class="xp__layer xp__rail rv rv--side" style={`--i:${stack.length + 1}`} aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
-        <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
-        <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
-      </button>
-    ))}
-    {rails.map((l) => (<div class="xp__railinline">
-      <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
-        <p>{l.proof}</p>
-        {seenIn(l).length > 0 && <p class="xp__used">See it in {seenIn(l).map((c, k) => <>{k > 0 && (k === seenIn(l).length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>}
-      </div></div>))}
-    {bases.map((l) => (
-      <button type="button" class="xp__layer xp__base rv" style="--i:0" aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-detail" data-i={l.i}>
-        <span class="xp__name"><Icon name={l.icon} size={20} />{l.category}</span>
-        <span class="xp__tech">{l.technologies.map((t) => <span>{t}</span>)}</span>
-      </button>
-    ))}
-    {bases.map((l) => (<div class="xp__railinline">
-      <div class="xp__inline" data-xpi={l.i} hidden={l.i !== start}>
-        <p>{l.proof}</p>
-        {seenIn(l).length > 0 && <p class="xp__used">See it in {seenIn(l).map((c, k) => <>{k > 0 && (k === seenIn(l).length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>}
-      </div></div>))}
+    </svg>
   </div>
-  <div id="xp-detail" class="xp__detail" aria-live="polite">
+  <div class="xp__band xp__stk" id="xp-stack">
+    <p class="xp__h">Stack</p>
+    {layers.map((l, i) => (
+      <ul class="xp__chips" data-xp={i} hidden={i !== start} aria-label={`${l.category} technologies`}>
+        {l.technologies.map((t, k) => <li style={`--k:${k}`}>{t}</li>)}
+      </ul>
+    ))}
+  </div>
+  <div class="xp__band" id="xp-detail" aria-live="polite">
+    <p class="xp__h">In practice</p>
     {layers.map((l, i) => {
       const used = seenIn(l);
       return (
-        <div data-xp={i} hidden={i !== start}>
+        <div class="xp__ex" data-xp={i} hidden={i !== start}>
           <h3><Icon name={l.icon} size={22} />{l.category}</h3>
           <p>{l.proof}</p>
           {used.length > 0 && (
@@ -67,15 +81,68 @@ const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
       );
     })}
   </div>
+  <svg class="xp__wire" aria-hidden="true"></svg>
 </div>
-<script>
-  for (const root of document.querySelectorAll<HTMLElement>(".xp")) {
-    const btns = root.querySelectorAll<HTMLButtonElement>(".xp__layer");
-    const panels = root.querySelectorAll<HTMLElement>("[data-xp]");
-    btns.forEach((b) => b.addEventListener("click", () => {
-      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      panels.forEach((p) => (p.hidden = p.dataset.xp !== b.dataset.i));
-      root.querySelectorAll<HTMLElement>("[data-xpi]").forEach((p) => (p.hidden = p.dataset.xpi !== b.dataset.i));
-    }));
+<script define:vars={{ OUT }}>
+  for (const root of document.querySelectorAll(".xp")) {
+    const wireEl = root.querySelector(".xp__wire");
+    const layers = [...root.querySelectorAll(".xp__layer")];
+    let cur = layers.find((g) => g.getAttribute("aria-pressed") === "true");
+
+    const drawWire = (animate) => {
+      if (!cur || getComputedStyle(wireEl).display === "none") return;
+      const i = cur.dataset.i;
+      const chip = root.querySelector(`.xp__chips[data-xp="${i}"] li`);
+      const ex = root.querySelector(`.xp__ex[data-xp="${i}"]`);
+      if (!chip || !ex) return;
+      const r = root.getBoundingClientRect(), a = cur.querySelector(".xp__anchor").getBoundingClientRect();
+      const stk = root.querySelector(".xp__stk").getBoundingClientRect(), c = chip.getBoundingClientRect(), e = ex.getBoundingClientRect();
+      const x1 = a.left - r.left + 8, y1 = a.top + a.height / 2 - r.top;
+      const x2 = stk.left - r.left - 8, y2 = c.top + c.height / 2 - r.top, m = (x1 + x2) / 2;
+      const x3 = stk.right - r.left + 6, x4 = e.left - r.left - 8, y4 = e.top + 30 - r.top, m2 = (x3 + x4) / 2;
+      const cls = animate ? ' class="go"' : "";
+      wireEl.innerHTML =
+        `<path${cls} d="M${x1} ${y1}H${m}V${y2}H${x2}"/>` +
+        `<path${animate ? ' class="go go2"' : ""} d="M${x3} ${y2}H${m2}V${y4}H${x4}"/>` +
+        `<circle cx="${x2}" cy="${y2}" r="4"/><circle cx="${x4}" cy="${y4}" r="4"/>`;
+      wireEl.querySelectorAll("path").forEach((p) => p.style.setProperty("--len", String(Math.ceil(p.getTotalLength()))));
+    };
+
+    const pick = (g) => {
+      if (g === cur) return;
+      cur = g;
+      layers.forEach((x) => {
+        const on = x === g;
+        x.setAttribute("aria-pressed", String(on));
+        x.querySelector(".xp__slab").style.transform = on ? OUT : "none";
+        x.classList.remove("is-flash");
+      });
+      root.querySelectorAll("[data-xp]").forEach((p) => (p.hidden = p.dataset.xp !== g.dataset.i));
+      root.classList.remove("is-go");
+      void root.offsetWidth; // restart the chip and panel animations
+      root.classList.add("is-go");
+      g.classList.add("is-flash");
+      g.focus({ preventScroll: true });
+      drawWire(true);
+    };
+
+    root.addEventListener("click", (e) => { const g = e.target.closest(".xp__layer"); if (g) pick(g); });
+    root.addEventListener("keydown", (e) => {
+      const g = e.target.closest(".xp__layer");
+      if (!g) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g); }
+      // arrows move through the stack, top to bottom
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const next = layers.find((x) => +x.dataset.k === +g.dataset.k + (e.key === "ArrowDown" ? 1 : -1));
+        if (next) pick(next);
+      }
+    });
+
+    // the reveal moves the slabs into place; redraw once they land
+    root.addEventListener("transitionend", (e) => { if (e.target.classList?.contains("rv")) drawWire(false); });
+    const ro = new ResizeObserver(() => drawWire(false));
+    ro.observe(root);
+    document.fonts?.ready.then(() => drawWire(false));
   }
 </script>
