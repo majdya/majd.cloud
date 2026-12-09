@@ -5,6 +5,7 @@ import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
+import Avatar from "../components/Avatar.astro";
 import BuildTrail from "../components/BuildTrail.astro";
 import LogTriage from "../components/LogTriage.astro";
 import { loadContent } from "../lib/content";
@@ -28,6 +29,10 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
   <main>
     <header class="hero wrap">
       <div>
+        <div class="hero__id">
+          <Avatar name={profile.name} photo={profile.photo} variant={profile.avatar} />
+          <span class="hero__name">{profile.name}</span>
+        </div>
         <h1>{profile.headline.split(" ").map((w, i) => <>{i > 0 && " "}<span class="nowrap">{w}</span></>)}</h1>
         <p class="hero__sub">{profile.subheadline.split(" · ").map((w, i) => <>{i > 0 && " · "}<span class="nowrap">{w}</span></>)}</p>
         <p class="hero__intro">{profile.intro}</p>

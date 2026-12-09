@@ -3,12 +3,12 @@
 @media (min-width: 720px) { .bt { padding: 40px 48px; } }
 .bt__head { display: grid; gap: 16px 48px; }
 @media (min-width: 900px) { .bt__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
-.bt h3 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.bt h3 { margin: 0 0 8px; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .bt__head p { margin: 0; color: var(--muted); max-width: 40em; }
 .bt__stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
 .bt__stats div { display: flex; flex-direction: column-reverse; }
 .bt__stats dt { font-size: 13px; color: var(--muted); }
-.bt__stats dd { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.bt__stats dd { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
 
 .bt__trail { position: relative; display: flex; gap: 4px; overflow-x: auto; padding: 18px 2px 8px; margin-top: 12px; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .bt__trail::before { content: ""; position: absolute; left: 12px; right: 12px; top: 39px; height: 2px; background: var(--line); }
@@ -21,7 +21,7 @@
 
 .bt__card { display: grid; gap: 12px; margin-top: 8px; }
 @media (min-width: 800px) { .bt__card { grid-template-columns: 1.1fr 1fr 1fr; gap: 16px; } }
-.bt__card h4 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.bt__card h4 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
 .bt__card h4 a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 4px; }
 .bt__card h4 a:hover { color: var(--red); }
 .bt__k { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
@@ -29,7 +29,7 @@
 .bt__box--me { background: var(--blue-tint); }
 .bt__box p { margin: 0; }
 .bt__box a, .bt__foot a { color: var(--red); font-weight: 600; }
-.bt__foot { margin: 16px 0 0; font-size: 15px; }
+.bt__foot { margin: 16px 0 0; font-size: 14px; }
 .bt__card.is-go > * { animation: bt-rise .4s both; }
 .bt__card.is-go > *:nth-child(2) { animation-delay: .08s; }
 .bt__card.is-go > *:nth-child(3) { animation-delay: .16s; }
