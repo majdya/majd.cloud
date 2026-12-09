@@ -83,9 +83,10 @@ const isDev = import.meta.env.DEV;
       { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
       { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated" },
       { key: "proof", label: "Where you used it", kind: "text", wide: true },
+      { key: "ai", label: "With AI", kind: "text", hint: "How AI is part of your work on this layer. Empty leaves the layer unmarked.", wide: true },
       { key: "crossCutting", label: "Spans every layer (drawn dashed, on top of the stack)", kind: "check" },
       { key: "foundation", label: "Foundation (drawn dark, at the base of the stack)", kind: "check" },
-    ], blank: { category: "", short: "", technologies: [], proof: "", crossCutting: false, foundation: false, icon: "" } },
+    ], blank: { category: "", short: "", technologies: [], proof: "", ai: "", crossCutting: false, foundation: false, icon: "" } },
     { key: "experience", title: "Experience", fields: [
       { key: "title", label: "Role", kind: "text" },
       { key: "company", label: "Company", kind: "text" },
