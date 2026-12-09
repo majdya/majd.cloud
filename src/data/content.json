@@ -326,5 +326,99 @@
       "body": "Tests, staging and production monitoring decide what ships.",
       "icon": "shield"
     }
+  ],
+  "siteRepo": "majdya/majd.cloud",
+  "buildNotes": [
+    {
+      "pr": 2,
+      "title": "Project skeleton",
+      "merged": "2026-12-08",
+      "ai": "The Astro project, design tokens and Netlify config",
+      "decided": "Stay on Astro after a walkthrough, though I mostly write React. Ship small stacked PRs, never one big one."
+    },
+    {
+      "pr": 3,
+      "title": "Content layer",
+      "merged": "2026-12-08",
+      "ai": "The schema, JSON content and source adapters",
+      "decided": "Local JSON first, with a swappable adapter so Supabase or Mongo can come later."
+    },
+    {
+      "pr": 4,
+      "title": "Layout",
+      "merged": "2026-12-08",
+      "ai": "Navbar, hero text, footer and icons",
+      "decided": "The light red-and-blue design. I rejected a dark version entirely and kept colour restrained."
+    },
+    {
+      "pr": 5,
+      "title": "Case studies",
+      "merged": "2026-12-08",
+      "ai": "Cards and four-part pages",
+      "decided": "Never invent metrics. Gaps go to an admin-only list, not onto the page."
+    },
+    {
+      "pr": 6,
+      "title": "Expertise",
+      "merged": "2026-12-08",
+      "ai": "An interactive architecture stack",
+      "decided": "Which layers count, and which one cuts across all of them."
+    },
+    {
+      "pr": 7,
+      "title": "Experience",
+      "merged": "2026-12-08",
+      "ai": "Timeline, earlier roles and education",
+      "decided": "Condense early QA roles to one line. Courses go under Education."
+    },
+    {
+      "pr": 8,
+      "title": "Workflow",
+      "merged": "2026-12-08",
+      "ai": "The four-step AI workflow section",
+      "decided": "AI drafts. Architecture, judgment and the final review stay with me."
+    },
+    {
+      "pr": 9,
+      "title": "Hero animation",
+      "merged": "2026-12-08",
+      "ai": "A pipeline simulation",
+      "decided": "A tiered pipeline that shows a distributed system, not decoration."
+    },
+    {
+      "pr": 10,
+      "title": "Scroll reveals",
+      "merged": "2026-12-08",
+      "ai": "Reveal animations",
+      "decided": "Motion stays off under reduced-motion settings."
+    },
+    {
+      "pr": 11,
+      "title": "Admin",
+      "merged": "2026-12-08",
+      "ai": "A dev-only local content editor",
+      "decided": "Editing stays local for now, with no database in production."
+    },
+    {
+      "pr": 12,
+      "title": "New title",
+      "merged": "2026-12-08",
+      "ai": "Copy changes across the site",
+      "decided": "Senior Full-Stack Platform Engineer, because \"backend\" hid my frontend work."
+    },
+    {
+      "pr": 13,
+      "title": "Hero request flow",
+      "merged": "2026-12-09",
+      "ai": "Six working hero prototypes, then the build",
+      "decided": "The left-to-right flow with layer columns, and \"cache\" instead of \"Redis\" in visible text."
+    },
+    {
+      "pr": 14,
+      "title": "Expertise stack",
+      "merged": "2026-12-09",
+      "ai": "Three concepts, a combined one, then the build",
+      "decided": "Combine two of the concepts. The picked slab slides out like a drawer, with no overlap."
+    }
   ]
 }
