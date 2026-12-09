@@ -79,12 +79,13 @@ const isDev = import.meta.env.DEV;
     ], blank: { name: "", title: "", role: "", period: "", slug: "", published: false, summary: "", context: "", problem: "", decisions: [], impact: [], technologies: [], confirm: [], icon: "" } },
     { key: "expertise", title: "Expertise (top layer first)", fields: [
       { key: "category", label: "Area", kind: "text" },
+      { key: "short", label: "Short label on the 3D stack", kind: "text", hint: "About 14 characters, e.g. Backend" },
       { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
       { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated" },
       { key: "proof", label: "Where you used it", kind: "text", wide: true },
-      { key: "crossCutting", label: "Spans every layer (drawn as a side rail)", kind: "check" },
-      { key: "foundation", label: "Foundation (drawn as the base under everything)", kind: "check" },
-    ], blank: { category: "", technologies: [], proof: "", crossCutting: false, foundation: false, icon: "" } },
+      { key: "crossCutting", label: "Spans every layer (drawn dashed, on top of the stack)", kind: "check" },
+      { key: "foundation", label: "Foundation (drawn dark, at the base of the stack)", kind: "check" },
+    ], blank: { category: "", short: "", technologies: [], proof: "", crossCutting: false, foundation: false, icon: "" } },
     { key: "experience", title: "Experience", fields: [
       { key: "title", label: "Role", kind: "text" },
       { key: "company", label: "Company", kind: "text" },

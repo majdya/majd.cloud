@@ -5,8 +5,8 @@ export interface Profile {
   name: string; headline: string; subheadline: string; intro: string; featuredTech: string[];
   cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
 }
-/** A layer of the stack. crossCutting draws it as a rail beside the other layers (e.g. observability); foundation draws it as the full-width base. */
-export interface Expertise { category: string; technologies: string[]; proof: string; crossCutting: boolean; foundation: boolean; icon: string }
+/** A layer of the stack. `short` is its label on the 3D stack (falls back to category). crossCutting draws it dashed on top (e.g. observability); foundation draws it dark at the base. */
+export interface Expertise { category: string; short?: string; technologies: string[]; proof: string; crossCutting: boolean; foundation: boolean; icon: string }
 /** Four-part case study. `confirm` lists evidence still missing; it shows only in /admin, never on the site. */
 export interface CaseStudy {
   slug: string; name: string; title: string; summary: string; role: string; period: string;
