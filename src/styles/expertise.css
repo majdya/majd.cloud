@@ -5,6 +5,8 @@
 .xp__h { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 
 /* scope: slabs drawn in SVG, labels on the left so the picked slab can slide toward the stack */
+/* slab palette: a soft grey-blue, lighter than the site blue so the stack stays calm */
+.xp { --slab-line: #7f95c4; --slab-top: #ffffff; --slab-l: #e6ebf4; --slab-r: #cdd6e8; --pick-top: #7c97d6; --pick-l: #6580c2; --pick-r: #5069a8; }
 .xp__iso { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; overflow: visible; }
 .xp__layer { cursor: pointer; }
 .xp__layer:focus { outline: none; }
@@ -12,23 +14,24 @@
 .xp__layer:focus-visible .xp__dot { stroke-width: 3.5; }
 .xp__layer text { font-family: var(--font); font-size: 15px; font-weight: 400; fill: var(--ink); }
 .xp__layer[aria-pressed="true"] text { font-weight: 600; }
-.xp__dot { fill: var(--surface); stroke: var(--blue); stroke-width: 2; }
+.xp__dot { fill: var(--surface); stroke: var(--slab-line); stroke-width: 2; }
 .xp__layer[aria-pressed="true"] .xp__dot { fill: var(--red); stroke: var(--red); }
 .xp__lead { stroke: var(--line); stroke-width: 1; }
 .xp__anchor { fill: none; }
 .xp__slab { transition: transform .45s cubic-bezier(.3, .7, .3, 1); }
-.xp__slab polygon { stroke: var(--blue); stroke-width: 1.5; stroke-linejoin: round; }
-.xp__t { fill: var(--surface); }
-.xp__l { fill: var(--blue-tint); }
-.xp__r { fill: color-mix(in srgb, var(--blue-tint) 70%, var(--blue)); }
-.xp__layer:hover:not([aria-pressed="true"]) .xp__t { fill: var(--blue-tint); }
+.xp__slab polygon { stroke: var(--slab-line); stroke-width: 1.5; stroke-linejoin: round; }
+.xp__t { fill: var(--slab-top); }
+.xp__l { fill: var(--slab-l); }
+.xp__r { fill: var(--slab-r); }
+.xp__layer:hover:not([aria-pressed="true"]) .xp__t { fill: var(--slab-l); }
 .xp__layer[data-kind="rail"] polygon { stroke-dasharray: 5 4; }
 .xp__layer[data-kind="base"] .xp__t { fill: var(--ink); }
 .xp__layer[data-kind="base"] .xp__l, .xp__layer[data-kind="base"] .xp__r { fill: #1a2b3e; }
-.xp__layer[aria-pressed="true"] .xp__slab { filter: drop-shadow(-10px 14px 10px rgba(13, 27, 42, .18)); }
-.xp__layer[aria-pressed="true"] .xp__t { fill: var(--blue); }
-.xp__layer[aria-pressed="true"] .xp__l { fill: color-mix(in srgb, var(--blue) 75%, #000); }
-.xp__layer[aria-pressed="true"] .xp__r { fill: color-mix(in srgb, var(--blue) 55%, #000); }
+.xp__layer[aria-pressed="true"] .xp__slab { filter: drop-shadow(-10px 14px 10px rgba(13, 27, 42, .14)); }
+.xp__layer[aria-pressed="true"] polygon { stroke: var(--pick-r); }
+.xp__layer[aria-pressed="true"] .xp__t { fill: var(--pick-top); }
+.xp__layer[aria-pressed="true"] .xp__l { fill: var(--pick-l); }
+.xp__layer[aria-pressed="true"] .xp__r { fill: var(--pick-r); }
 .xp__layer.is-flash .xp__t { animation: xp-flash .9s; }
 @keyframes xp-flash { 0%, 35% { fill: var(--red); } }
 
