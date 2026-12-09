@@ -5,8 +5,8 @@
 .xp__h { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 
 /* scope: slabs drawn in SVG, labels on the left so the picked slab can slide toward the stack */
-/* slab palette: a soft grey-blue, lighter than the site blue so the stack stays calm */
-.xp { --slab-line: #7f95c4; --slab-top: #ffffff; --slab-l: #e6ebf4; --slab-r: #cdd6e8; --pick-top: var(--blue); --pick-l: color-mix(in srgb, var(--blue) 75%, #000); --pick-r: color-mix(in srgb, var(--blue) 55%, #000); }
+/* slab palette: soft tones from the theme (--slab-*), lighter than the structure colour so the stack stays calm */
+.xp { --pick-top: var(--blue); --pick-l: color-mix(in srgb, var(--blue) 75%, #000); --pick-r: color-mix(in srgb, var(--blue) 55%, #000); }
 .xp__iso { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; overflow: visible; }
 .xp__layer { cursor: pointer; }
 .xp__layer:focus { outline: none; }
@@ -25,9 +25,9 @@
 .xp__r { fill: var(--slab-r); }
 .xp__layer:hover:not([aria-pressed="true"]) .xp__t { fill: var(--slab-l); }
 .xp__layer[data-kind="rail"] polygon { stroke-dasharray: 5 4; }
-.xp__layer[data-kind="base"] .xp__t { fill: var(--ink); }
-.xp__layer[data-kind="base"] .xp__l, .xp__layer[data-kind="base"] .xp__r { fill: #1a2b3e; }
-.xp__layer[aria-pressed="true"] .xp__slab { filter: drop-shadow(-10px 14px 10px rgba(13, 27, 42, .14)); }
+.xp__layer[data-kind="base"] .xp__t { fill: var(--base-top); }
+.xp__layer[data-kind="base"] .xp__l, .xp__layer[data-kind="base"] .xp__r { fill: var(--base-side); }
+.xp__layer[aria-pressed="true"] .xp__slab { filter: drop-shadow(-10px 14px 10px var(--shadow)); }
 .xp__layer[aria-pressed="true"] polygon { stroke: var(--pick-r); }
 .xp__layer[aria-pressed="true"] .xp__t { fill: var(--pick-top); }
 .xp__layer[aria-pressed="true"] .xp__l { fill: var(--pick-l); }
@@ -37,11 +37,11 @@
 
 /* AI marks: a red spark to the left of the label, unpicked AI slabs get a faint red top, and the panel gains a "With AI" note */
 .xp__aitoggle { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
-.xp__aitoggle[aria-pressed="true"] { background: var(--red); color: #fff; }
+.xp__aitoggle[aria-pressed="true"] { background: var(--red); color: var(--on-red); }
 .xp__aitoggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .xp__spark { fill: var(--red); opacity: 0; transition: opacity .3s; }
 .xp.ai-on .xp__spark { opacity: 1; }
-.xp.ai-on .xp__layer[data-ai]:not([aria-pressed="true"]) .xp__t { fill: #fbe3e5; }
+.xp.ai-on .xp__layer[data-ai]:not([aria-pressed="true"]) .xp__t { fill: var(--red-tint); }
 .xp__withai { display: none; margin-top: 14px !important; padding-top: 12px; border-top: 1.5px dashed var(--red); }
 .xp.ai-on .xp__withai { display: block; }
 .xp__withai b { color: var(--red); font-weight: 600; }
@@ -74,7 +74,7 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
 /* after a pick: tools light up one by one, then the explanation lands */
 .xp.is-go .xp__chips li { animation: xp-chip .5s calc(var(--k) * 60ms + .3s) both; }
 .xp.is-go .xp__ex { animation: xp-rise .45s .75s both; }
-@keyframes xp-chip { 0% { opacity: 0; transform: translateY(6px); border-color: var(--red); background: #fbe3e5; } 55% { opacity: 1; transform: none; border-color: var(--red); background: #fbe3e5; } 100% { border-color: var(--line); } }
+@keyframes xp-chip { 0% { opacity: 0; transform: translateY(6px); border-color: var(--red); background: var(--red-tint); } 55% { opacity: 1; transform: none; border-color: var(--red); background: var(--red-tint); } 100% { border-color: var(--line); } }
 @keyframes xp-rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {

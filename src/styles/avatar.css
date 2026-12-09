@@ -20,7 +20,7 @@
 .av__sl { fill: color-mix(in srgb, var(--blue) 75%, #000); }
 .av__sr { fill: color-mix(in srgb, var(--blue) 55%, #000); }
 .av__st, .av__sl, .av__sr { stroke: color-mix(in srgb, var(--blue) 55%, #000); stroke-width: 1.5; stroke-linejoin: round; }
-.av__head { fill: var(--surface); stroke: #7f95c4; stroke-width: 2; }
+.av__head { fill: var(--surface); stroke: var(--slab-line); stroke-width: 2; }
 .av__spark { fill: var(--red); animation: av-twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes av-twinkle { 0%, 100% { transform: scale(.85) rotate(0deg); } 50% { transform: scale(1.1) rotate(45deg); } }
 

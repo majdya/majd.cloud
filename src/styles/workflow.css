@@ -7,6 +7,6 @@
 @media (min-width: 1100px) { .ai ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .ai li { background: var(--surface); border-radius: 12px; padding: 24px; }
 .ai__step { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--red); }
-.ai__step .icon { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: #fbe4e7; }
+.ai__step .icon { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: var(--red-tint); }
 .ai h3 { margin: 8px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .ai p { margin: 0; color: var(--muted); }

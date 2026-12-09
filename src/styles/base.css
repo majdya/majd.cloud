@@ -1,13 +1,69 @@
 /* Design tokens and base elements. Mobile first: base rules target small screens; min-width queries add layout for larger ones. */
-:root {
-  --bg: #f3f5f7;
+/* Themes. Every colour on the site comes from these tokens.
+   Two roles carry meaning: --blue is structure (nodes, selected items, panels), --red is live and actionable (packets, buttons, current roles).
+   The names stay "blue" and "red" for history; in each theme they hold that theme's structure and accent colours.
+   With no saved choice the site follows the browser: Ink (light) or Midnight (dark). Brass and Copper are extra light themes. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f3ef;
   --surface: #ffffff;
-  --ink: #0d1b2a;
-  --muted: #52606d;
-  --line: #c9d2db;
-  --blue: #1f4fff;   /* structure: nodes, selected items, panels */
-  --blue-tint: #e3e9ff;
-  --red: #d62839;    /* live and actionable: packets, buttons, current roles */
+  --ink: #121417;
+  --muted: #5c6066;
+  --line: #d8d6cf;
+  --blue: #26355e;
+  --blue-tint: #e6e9f1;
+  --red: #c93b25;
+  --red-hover: #a82f1c;
+  --red-tint: #f8e4df;
+  --on-blue: #ffffff;
+  --on-red: #ffffff;
+  --nav-bg: rgba(244, 243, 239, 0.9);
+  --lay: #ebe9e3;
+  --slab-line: #8c93a6;
+  --slab-top: #ffffff;
+  --slab-l: #eceae5;
+  --slab-r: #d9d7d0;
+  --base-top: var(--ink);
+  --base-side: #2a2d33;
+  --code-bg: var(--ink);
+  --code-fg: #d3d1ca;
+  --code-dim: #8c93a6;
+  --shadow: rgba(18, 20, 23, 0.16);
+}
+[data-theme="brass"] {
+  color-scheme: light;
+  --bg: #f4f1ea; --surface: #fffdf8; --ink: #0f1724; --muted: #5d6370; --line: #dcd4c6;
+  --blue: #1c3355; --blue-tint: #e4e8ef; --red: #96651a; --red-hover: #7a5214; --red-tint: #f3e9d6;
+  --nav-bg: rgba(244, 241, 234, 0.9); --lay: #ece7dc;
+  --slab-line: #8f97a6; --slab-top: #fffdf8; --slab-l: #ede8de; --slab-r: #dbd3c4; --base-side: #1f2a3b;
+  --code-fg: #d9d2c2; --shadow: rgba(15, 23, 36, 0.16);
+}
+[data-theme="copper"] {
+  color-scheme: light;
+  --bg: #f1f2ee; --surface: #ffffff; --ink: #0f1a16; --muted: #56605a; --line: #d2d7cf;
+  --blue: #1f4a3c; --blue-tint: #e2ebe6; --red: #b04a2a; --red-hover: #913b20; --red-tint: #f6e5de;
+  --nav-bg: rgba(241, 242, 238, 0.9); --lay: #e7eae3;
+  --slab-line: #86a094; --slab-l: #e7ece8; --slab-r: #cfd9d3; --base-side: #1d2b25;
+  --code-fg: #cfd9d3; --code-dim: #86a094; --shadow: rgba(15, 26, 22, 0.16);
+}
+/* Midnight: the dark theme, used when the browser prefers dark and nothing else was picked */
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+  color-scheme: dark;
+  --bg: #0b0f15; --surface: #121823; --ink: #e7ebf1; --muted: #8f99a8; --line: #263042;
+  --blue: #7d93ff; --blue-tint: #1a2340; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
+  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(11, 15, 21, 0.85); --lay: #161d2a;
+  --slab-line: #4a5878; --slab-top: #1a2232; --slab-l: #141b28; --slab-r: #0f1520; --base-top: #2a3550; --base-side: #1c2538;
+  --code-bg: #070a0f; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
+} }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f15; --surface: #121823; --ink: #e7ebf1; --muted: #8f99a8; --line: #263042;
+  --blue: #7d93ff; --blue-tint: #1a2340; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
+  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(11, 15, 21, 0.85); --lay: #161d2a;
+  --slab-line: #4a5878; --slab-top: #1a2232; --slab-l: #141b28; --slab-r: #0f1520; --base-top: #2a3550; --base-side: #1c2538;
+  --code-bg: #070a0f; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
+}
+:root {
   --font: "Geologica", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
   --pad: 20px;
@@ -44,8 +100,8 @@ img, svg { max-width: 100%; }
 /* Buttons */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { font: inherit; font-size: 15px; font-weight: 600; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 8px; text-decoration: none; }
-.btn--primary { background: var(--red); color: #fff; }
-.btn--primary:hover { background: #b51f2f; color: #fff; }
+.btn--primary { background: var(--red); color: var(--on-red); }
+.btn--primary:hover { background: var(--red-hover); color: var(--on-red); }
 .btn--ghost { color: var(--ink); border: 1.5px solid var(--line); }
 .btn--ghost:hover { border-color: var(--ink); }
 

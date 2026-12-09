@@ -456,6 +456,13 @@
       "merged": "2026-12-09",
       "ai": "Three generated photo placeholders and the type pass",
       "decided": "Draw a placeholder in the site's own language instead of a stock or generated face."
+    },
+    {
+      "pr": 23,
+      "title": "Colour themes",
+      "merged": "2026-12-09",
+      "ai": "Four palettes previewed on the real site, then every colour moved into theme tokens",
+      "decided": "Follow the browser: Ink when light, Midnight when dark. Keep Navy & Brass and Forest & Copper as extras in a picker."
     }
   ],
   "triage": [

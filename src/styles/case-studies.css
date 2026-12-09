@@ -5,7 +5,7 @@
 .card:hover { box-shadow: 0 0 0 1.5px var(--blue); color: var(--ink); }
 .card__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-tint); color: var(--blue); }
 .card__icon .icon { width: 26px; height: 26px; }
-.card:hover .card__icon { background: var(--blue); color: #fff; }
+.card:hover .card__icon { background: var(--blue); color: var(--on-blue); }
 .card__meta { font-size: 13px; color: var(--blue); font-weight: 400; }
 .card__title { font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .card__summary { color: var(--muted); }
