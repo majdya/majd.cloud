@@ -1,0 +1,43 @@
+---
+// Floating dock, bottom right: a back-to-top arrow above a Contact button, in one vertical bar.
+// It shows once the visitor has scrolled past about one screen. While the contact form is on screen,
+// the Contact button folds away and only the arrow stays. Without JavaScript it stays hidden.
+import "../styles/dock.css";
+const onHome = Astro.url.pathname === "/";
+---
+<div class="dock" data-dock>
+  <a class="dock__top" href="#" aria-label="Back to top" title="Back to top" tabindex="-1">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </a>
+  <i class="dock__sep" aria-hidden="true"></i>
+  <a class="dock__contact" href={onHome ? "#contact" : "/#contact"} aria-label="Contact" title="Contact" tabindex="-1">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+  </a>
+</div>
+<script>
+  const dock = document.querySelector<HTMLElement>("[data-dock]");
+  if (dock) {
+    const contact = dock.querySelector<HTMLAnchorElement>(".dock__contact")!;
+    const top = dock.querySelector<HTMLAnchorElement>(".dock__top")!;
+    const form = document.querySelector(".contact__form");
+    let shown = false;
+    let formVisible = false;
+    const render = () => {
+      const show = window.scrollY > window.innerHeight * 0.9;
+      shown = show;
+      dock.classList.toggle("is-on", show);
+      dock.classList.toggle("is-compact", formVisible);
+      top.tabIndex = show ? 0 : -1;
+      contact.tabIndex = show && !formVisible ? 0 : -1;
+    };
+    render();
+    window.addEventListener("scroll", () => { if ((window.scrollY > window.innerHeight * 0.9) !== shown) render(); }, { passive: true });
+    if (form && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; render(); }).observe(form);
+    }
+    top.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+</script>
