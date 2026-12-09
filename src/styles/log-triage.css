@@ -1,27 +1,27 @@
 /* Log triage demo: sample incident picker, raw logs on a dark panel, grouped findings beside them */
-.lt { margin-top: 24px; background: var(--surface); border-radius: 16px; padding: 24px 20px; }
+.lt { margin-top: 24px; background: var(--surface); border: 1px solid var(--edge); border-radius: 22px; box-shadow: var(--hi), var(--elev-1); padding: 24px 20px; }
 @media (min-width: 720px) { .lt { padding: 40px 48px; } }
 .lt h3 { margin: 0 0 8px; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .lt__lede { margin: 0 0 20px; color: var(--muted); max-width: 44em; }
 .lt__bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 16px; }
-.lt__pick { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.lt__pick { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); border: 1px solid var(--edge); }
 .lt__pick button, .lt__go { font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 14px; border-radius: 7px; border: 0; background: none; color: var(--ink); cursor: pointer; }
-.lt__pick button[aria-pressed="true"] { background: var(--blue); color: #fff; font-weight: 600; }
-.lt__go { background: var(--red); color: #fff; font-weight: 600; border-radius: 10px; padding: 0 22px; }
-.lt__go:hover { background: var(--ink); }
+.lt__pick button[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 10px -4px color-mix(in srgb, var(--blue) 60%, transparent); }
+.lt__go { background: linear-gradient(180deg, color-mix(in srgb, var(--red) 88%, #fff), var(--red)); color: var(--on-red); font-weight: 600; border-radius: 12px; padding: 0 22px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px -8px color-mix(in srgb, var(--red) 70%, transparent); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.lt__go:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 28px -10px color-mix(in srgb, var(--red) 75%, transparent); }
 .lt button:focus-visible, .lt__raw:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .lt__grid { display: grid; gap: 16px; }
 @media (min-width: 900px) { .lt__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; } }
-.lt__raw { margin: 0; font: 12px/1.75 var(--mono); background: var(--ink); color: #c9d6e3; border-radius: 12px; padding: 14px 16px; overflow-x: auto; min-height: 300px; }
+.lt__raw { margin: 0; font: 12px/1.75 var(--mono); background: var(--code-bg); color: var(--code-fg); border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); padding: 14px 16px; overflow-x: auto; min-height: 300px; }
 .lt__raw span { display: block; width: max-content; min-width: 100%; padding-left: 8px; border-left: 3px solid transparent; transition: background .3s, border-color .3s; }
-.lt__raw span.g0 { border-color: #ff5a68; background: rgba(255, 90, 104, .14); }
-.lt__raw span.g1 { border-color: #6f8eff; background: rgba(111, 142, 255, .14); }
-.lt__raw span.g2 { border-color: #7f95c4; }
+.lt__raw span.g0 { border-color: color-mix(in srgb, var(--red) 70%, #fff); background: color-mix(in srgb, var(--red) 16%, transparent); }
+.lt__raw span.g1 { border-color: color-mix(in srgb, var(--blue) 55%, #fff); background: color-mix(in srgb, var(--blue) 18%, transparent); }
+.lt__raw span.g2 { border-color: var(--code-dim); }
 .lt__out { display: grid; gap: 10px; align-content: start; }
 .lt__empty { margin: 0; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px; }
-.lt__grp { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg); animation: lt-rise .4s both; }
-.lt__grp.g0 { border-color: var(--red); }
-.lt__grp.g1 { border-color: var(--blue); }
+.lt__grp { border: 1px solid var(--edge); border-left: 3px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg); animation: lt-rise .4s both; }
+.lt__grp.g0 { border-left-color: var(--red); }
+.lt__grp.g1 { border-left-color: var(--blue); }
 .lt__grp h4 { margin: 0 0 4px; font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
 .lt__grp h4 span { font: 12px var(--mono); color: var(--muted); white-space: nowrap; padding-top: 3px; }
 .lt__grp p { margin: 0; font-size: 15px; }

@@ -1,6 +1,13 @@
 ---
 interface Props { name: string }
 const { name } = Astro.props;
+// Colour themes. Ink is the default for everyone; picking another one saves it in this browser.
+const themes = [
+  { id: "light", name: "Ink", note: "Default", sw: ["#f4f3ef", "#26355e", "#c93b25"] },
+  { id: "dark", name: "Midnight", note: "Dark", sw: ["#121822", "#7d93ff", "#ff6a5c"] },
+  { id: "brass", name: "Navy & Brass", note: "Light", sw: ["#f4f1ea", "#1c3355", "#96651a"] },
+  { id: "copper", name: "Forest & Copper", note: "Light", sw: ["#f1f2ee", "#1f4a3c", "#b04a2a"] },
+];
 ---
 <nav class="nav wrap" aria-label="Main">
   <a class="nav__name" href="/">{name}</a>
@@ -11,6 +18,17 @@ const { name } = Astro.props;
     <a href="/#workflow">Workflow</a>
     <a class="is-cta" href="/#contact">Contact</a>
   </div>
+  <details class="theme">
+    <summary aria-label="Colour theme"><span class="theme__sw" aria-hidden="true"></span></summary>
+    <div class="theme__menu" role="group" aria-label="Colour theme">
+      {themes.map((t) => (
+        <button type="button" data-theme-pick={t.id} aria-pressed="false">
+          <i aria-hidden="true">{t.sw.map((c) => <b style={`background:${c}`}></b>)}</i>
+          <span>{t.name}<small>{t.note}</small></span>
+        </button>
+      ))}
+    </div>
+  </details>
 </nav>
 <script>
   // Show a hairline under the bar once the page has scrolled.
@@ -18,4 +36,22 @@ const { name } = Astro.props;
   const onScroll = () => nav?.classList.toggle("is-stuck", window.scrollY > 4);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Theme picker: the choice is saved in this browser; picking Ink clears it, since Ink is the default.
+  const picker = document.querySelector<HTMLDetailsElement>(".theme");
+  const picks = document.querySelectorAll<HTMLButtonElement>("[data-theme-pick]");
+  const current = () => document.documentElement.dataset.theme || "light";
+  const mark = () => picks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themePick === current())));
+  picks.forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.themePick!;
+    if (id === "light") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = id;
+    try { id === "light" ? localStorage.removeItem("theme") : localStorage.setItem("theme", id); } catch {}
+    mark();
+    if (picker) picker.open = false;
+  }));
+  mark();
+  // close the menu on outside click or Escape
+  document.addEventListener("click", (e) => { if (picker?.open && !picker.contains(e.target as Node)) picker.open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && picker?.open) { picker.open = false; picker.querySelector("summary")?.focus(); } });
 </script>

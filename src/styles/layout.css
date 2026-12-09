@@ -1,5 +1,5 @@
 /* Sticky top bar. On phones the links sit in one row that can scroll sideways. */
-.nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; padding-block: 10px; background: rgba(243, 245, 247, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
+.nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; padding-block: 10px; background: var(--nav-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
 @media (min-width: 720px) { .nav { padding-block: 16px; } }
 .nav.is-stuck { border-bottom-color: var(--line); }
 .nav__name { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
@@ -8,6 +8,25 @@
 .nav__links::-webkit-scrollbar { display: none; }
 .nav__links a { color: var(--ink); text-decoration: none; padding-block: 8px; white-space: nowrap; }
 .nav__links a.is-cta { color: var(--red); font-weight: 600; }
+
+/* Theme picker: a swatch button beside the name on phones, after the links on wider screens */
+.nav__name { flex: 1; }
+.nav__links { order: 2; }
+.theme { position: relative; order: 1; }
+@media (max-width: 719px) { .nav__links { flex-basis: 100%; } }
+@media (min-width: 720px) { .nav__name { flex: 0 1 auto; } .nav__links { order: 1; margin-left: auto; } .theme { order: 2; } }
+.theme summary { list-style: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--hi), var(--elev-1); cursor: pointer; }
+.theme summary::-webkit-details-marker { display: none; }
+.theme summary:hover, .theme[open] summary { border-color: var(--ink); }
+.theme__sw { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--blue) 0 50%, var(--red) 0 75%, var(--bg) 0); box-shadow: 0 0 0 1px var(--line); }
+.theme__menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; display: grid; gap: 2px; width: 236px; padding: 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); }
+.theme__menu button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer; }
+.theme__menu button:hover { background: var(--bg); }
+.theme__menu button[aria-pressed="true"] { background: var(--blue-tint); font-weight: 600; }
+.theme__menu i { display: inline-flex; flex: none; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.theme__menu i b { width: 10px; height: 24px; }
+.theme__menu span { display: grid; line-height: 1.25; }
+.theme__menu small { font-size: 12px; font-weight: 300; color: var(--muted); }
 
 /* Hero text */
 .hero__id { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }

@@ -166,7 +166,7 @@ import "../styles/hero-animation.css";
     // On call: logs collect errors, and an AI triage step groups them into one summary.
     const lg = L.logs, ai = L.ai;
     s.line(lg, ai, "ln ai");
-    s.node(lg, "", "Logs: every service writes here. In this view only errors show, in red.", { r: 9 });
+    s.node(lg, "", "Logs: every service writes here. In this view only errors show.", { r: 9 });
     const ain = s.node(ai, "", "AI triage: reads a burst of errors, groups them and writes one summary for whoever is on call. A person confirms before acting.", { r: 11, cls: "aicore" });
     lab.logs = T(lg.x, lg.y + 26, "logs", "lbl", s.mid);
     lab.ai = T(ai.x, ai.y + 28, "AI triage", "lbl", s.mid);

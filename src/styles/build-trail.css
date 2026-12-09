@@ -1,5 +1,5 @@
 /* Build trail: this site's merged pull requests on a line, with what AI drafted and what I decided */
-.bt { margin-top: 24px; background: var(--surface); border-radius: 16px; padding: 24px 20px; }
+.bt { margin-top: 24px; background: var(--surface); border: 1px solid var(--edge); border-radius: 22px; box-shadow: var(--hi), var(--elev-1); padding: 24px 20px; }
 @media (min-width: 720px) { .bt { padding: 40px 48px; } }
 .bt__head { display: grid; gap: 16px 48px; }
 @media (min-width: 900px) { .bt__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
@@ -25,7 +25,7 @@
 .bt__card h4 a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 4px; }
 .bt__card h4 a:hover { color: var(--red); }
 .bt__k { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
-.bt__box { background: var(--bg); border-radius: 12px; padding: 14px 16px; }
+.bt__box { background: var(--bg); border: 1px solid var(--edge); border-radius: 14px; padding: 14px 16px; }
 .bt__box--me { background: var(--blue-tint); }
 .bt__box p { margin: 0; }
 .bt__box a, .bt__foot a { color: var(--red); font-weight: 600; }
