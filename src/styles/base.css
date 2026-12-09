@@ -49,19 +49,19 @@
 /* Midnight: the dark theme, used when the browser prefers dark and nothing else was picked */
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) {
   color-scheme: dark;
-  --bg: #0b0f15; --surface: #121823; --ink: #e7ebf1; --muted: #8f99a8; --line: #263042;
-  --blue: #7d93ff; --blue-tint: #1a2340; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
-  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(11, 15, 21, 0.85); --lay: #161d2a;
-  --slab-line: #4a5878; --slab-top: #1a2232; --slab-l: #141b28; --slab-r: #0f1520; --base-top: #2a3550; --base-side: #1c2538;
-  --code-bg: #070a0f; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
+  --bg: #121822; --surface: #19202d; --ink: #e7ebf1; --muted: #8f99a8; --line: #2c374b;
+  --blue: #7d93ff; --blue-tint: #1f2947; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
+  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(18, 24, 34, 0.85); --lay: #1c2433;
+  --slab-line: #4a5878; --slab-top: #212a3c; --slab-l: #1a2232; --slab-r: #141b28; --base-top: #2a3550; --base-side: #1c2538;
+  --code-bg: #0c1018; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
 } }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b0f15; --surface: #121823; --ink: #e7ebf1; --muted: #8f99a8; --line: #263042;
-  --blue: #7d93ff; --blue-tint: #1a2340; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
-  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(11, 15, 21, 0.85); --lay: #161d2a;
-  --slab-line: #4a5878; --slab-top: #1a2232; --slab-l: #141b28; --slab-r: #0f1520; --base-top: #2a3550; --base-side: #1c2538;
-  --code-bg: #070a0f; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
+  --bg: #121822; --surface: #19202d; --ink: #e7ebf1; --muted: #8f99a8; --line: #2c374b;
+  --blue: #7d93ff; --blue-tint: #1f2947; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
+  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(18, 24, 34, 0.85); --lay: #1c2433;
+  --slab-line: #4a5878; --slab-top: #212a3c; --slab-l: #1a2232; --slab-r: #141b28; --base-top: #2a3550; --base-side: #1c2538;
+  --code-bg: #0c1018; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
 }
 :root {
   --font: "Geologica", system-ui, sans-serif;
