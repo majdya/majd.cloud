@@ -2,8 +2,9 @@
 import "../styles/base.css";
 import "../styles/layout.css";
 import "../styles/reveal.css";
-interface Props { title: string; description?: string }
-const { title, description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud." } = Astro.props;
+import geologica from "../assets/fonts/geologica-latin.woff2?url";
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, noindex = false, description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud." } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -14,6 +15,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -21,18 +23,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
     <meta name="color-scheme" content="light" />
     <script is:inline>
-      // Apply a saved colour theme before the first paint. With none, the site uses Ink.
+      // Before the first paint: apply a saved colour theme (Ink when none), and turn on scroll reveals
+      // only when JavaScript runs and the visitor hasn't asked for less motion.
       try { const t = localStorage.getItem("theme"); if (["dark", "brass", "copper"].includes(t)) document.documentElement.dataset.theme = t; } catch (e) {}
-    </script>
-    <script is:inline>
-      // Scroll reveals only run with JavaScript and when the visitor hasn't asked for less motion.
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal");
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;800&family=Martian+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <slot />
     <script>
       // Reveal each [data-reveal] group as it scrolls into view. Items inside (.rv) stagger by --i.

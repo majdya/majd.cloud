@@ -1,0 +1,163 @@
+---
+// The editor form and its script. admin.astro renders this only under `npm run dev`,
+// so the production build ships neither the form nor its JavaScript.
+---
+<div id="editor"></div>
+
+<script>
+  type Field = { key: string; label: string; kind: "text" | "textarea" | "check" | "lines" | "tags"; hint?: string; wide?: boolean };
+  type Section = { key: string; title: string; single?: boolean; text?: boolean; fields: Field[]; blank?: Record<string, unknown> };
+
+  const SECTIONS: Section[] = [
+    { key: "seo", title: "Search and sharing", single: true, fields: [
+      { key: "title", label: "Page title", kind: "text", wide: true },
+      { key: "description", label: "Description", kind: "textarea", hint: "Shown by Google and link previews; about 155 characters", wide: true },
+    ]},
+    { key: "profile", title: "Profile", single: true, fields: [
+      { key: "name", label: "Name", kind: "text" },
+      { key: "headline", label: "Headline", kind: "text" },
+      { key: "subheadline", label: "Focus line", kind: "text", wide: true },
+      { key: "intro", label: "Intro", kind: "textarea", wide: true },
+      { key: "featuredTech", label: "Core technologies", kind: "tags", hint: "Comma separated, shown under the intro", wide: true },
+      { key: "cvUrl", label: "CV link", kind: "text", hint: "Empty hides the Download CV button" },
+      { key: "email", label: "Email", kind: "text", hint: "Empty hides the Email button" },
+      { key: "githubUrl", label: "GitHub URL", kind: "text" },
+      { key: "linkedinUrl", label: "LinkedIn URL", kind: "text" },
+      { key: "photo", label: "Photo URL", kind: "text", hint: "Empty shows the placeholder below" },
+      { key: "avatar", label: "Photo placeholder", kind: "text", hint: "monogram, slab or contour" },
+    ]},
+    { key: "caseStudies", title: "Case studies", fields: [
+      { key: "name", label: "Company", kind: "text" },
+      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
+      { key: "title", label: "Title", kind: "text" },
+      { key: "role", label: "Your role", kind: "text" },
+      { key: "period", label: "Period", kind: "text", hint: "e.g. Aug 2019 – Nov 2023" },
+      { key: "slug", label: "Address", kind: "text", hint: "lowercase-with-dashes, used in /work/…" },
+      { key: "published", label: "Published", kind: "check" },
+      { key: "summary", label: "Card summary", kind: "textarea", wide: true },
+      { key: "context", label: "Context", kind: "textarea", wide: true },
+      { key: "problem", label: "Problem", kind: "textarea", wide: true },
+      { key: "decisions", label: "Decisions", kind: "lines", hint: "One per line", wide: true },
+      { key: "impact", label: "Results", kind: "lines", hint: "One per line, only what you can back up. Empty hides the section.", wide: true },
+      { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated", wide: true },
+      { key: "confirm", label: "Evidence still missing (never shown on the site)", kind: "lines", hint: "Delete a line once you've added it above", wide: true },
+    ], blank: { name: "", title: "", role: "", period: "", slug: "", published: false, summary: "", context: "", problem: "", decisions: [], impact: [], technologies: [], confirm: [], icon: "" } },
+    { key: "expertise", title: "Expertise (top layer first)", fields: [
+      { key: "category", label: "Area", kind: "text" },
+      { key: "short", label: "Short label on the 3D stack", kind: "text", hint: "About 14 characters, e.g. Backend" },
+      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
+      { key: "technologies", label: "Technologies", kind: "tags", hint: "Comma separated" },
+      { key: "proof", label: "Where you used it", kind: "text", wide: true },
+      { key: "ai", label: "With AI", kind: "text", hint: "How AI is part of your work on this layer. Empty leaves the layer unmarked.", wide: true },
+      { key: "crossCutting", label: "Spans every layer (drawn dashed, on top of the stack)", kind: "check" },
+      { key: "foundation", label: "Foundation (drawn dark, at the base of the stack)", kind: "check" },
+    ], blank: { category: "", short: "", technologies: [], proof: "", ai: "", crossCutting: false, foundation: false, icon: "" } },
+    { key: "experience", title: "Experience", fields: [
+      { key: "title", label: "Role", kind: "text" },
+      { key: "company", label: "Company", kind: "text" },
+      { key: "start", label: "Start", kind: "text", hint: "YYYY-MM" },
+      { key: "end", label: "End", kind: "text", hint: "YYYY-MM, empty if current" },
+      { key: "companyUrl", label: "Company URL", kind: "text", wide: true },
+      { key: "highlights", label: "Highlights", kind: "lines", hint: "One per line", wide: true },
+      { key: "featured", label: "Selected first on the timeline", kind: "check" },
+    ], blank: { title: "", company: "", start: "", end: "", companyUrl: "", highlights: [], featured: false } },
+    { key: "earlier", title: "Earlier roles", text: true, fields: [], },
+    { key: "education", title: "Education and courses", fields: [
+      { key: "name", label: "Where", kind: "text" },
+      { key: "period", label: "When", kind: "text" },
+      { key: "detail", label: "What", kind: "text", wide: true },
+    ], blank: { name: "", period: "", detail: "" } },
+    { key: "buildNotes", title: "Build trail notes (the PR list itself comes from GitHub)", fields: [
+      { key: "pr", label: "PR number", kind: "text" },
+      { key: "title", label: "Short title", kind: "text" },
+      { key: "merged", label: "Merged", kind: "text", hint: "YYYY-MM-DD, used only if GitHub can't be reached" },
+      { key: "ai", label: "AI drafted", kind: "text", wide: true },
+      { key: "decided", label: "I decided", kind: "text", wide: true },
+    ], blank: { pr: "", title: "", merged: "", ai: "", decided: "" } },
+    { key: "workflow", title: "How I work with AI", fields: [
+      { key: "title", label: "Step", kind: "text" },
+      { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
+      { key: "body", label: "Description", kind: "textarea", wide: true },
+    ], blank: { title: "", body: "", icon: "" } },
+  ];
+
+  const status = document.getElementById("status")!;
+  const saveBtn = document.getElementById("save") as HTMLButtonElement;
+  const root = document.getElementById("editor")!;
+  let data: Record<string, any>;
+
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, any> = {}, ...kids: (Node | string)[]) => {
+    const n = document.createElement(tag);
+    Object.assign(n, props);
+    n.append(...kids);
+    return n;
+  };
+  const dirty = () => { saveBtn.disabled = false; status.textContent = "Unsaved changes"; };
+
+  function fieldInput(obj: Record<string, any>, f: Field) {
+    const v = obj[f.key];
+    let input: HTMLInputElement | HTMLTextAreaElement;
+    if (f.kind === "check") {
+      input = el("input", { type: "checkbox", checked: !!v });
+      input.addEventListener("change", () => { obj[f.key] = (input as HTMLInputElement).checked; dirty(); });
+      return el("label", { className: "check" + (f.wide ? " wide" : "") }, input, f.label);
+    }
+    input = f.kind === "text" || f.kind === "tags"
+      ? el("input", { type: "text", value: f.kind === "tags" ? (v || []).join(", ") : v ?? "" })
+      : el("textarea", { value: f.kind === "lines" ? (v || []).join("\n") : v ?? "" });
+    input.addEventListener("input", () => {
+      const raw = input.value;
+      obj[f.key] = f.kind === "tags" ? raw.split(",").map((s) => s.trim()).filter(Boolean)
+        : f.kind === "lines" ? raw.split("\n").map((s) => s.trim()).filter(Boolean) : raw;
+      dirty();
+    });
+    const label = el("label", { className: f.wide ? "wide" : "" }, f.label, input);
+    if (f.hint) label.append(el("span", { className: "hint" }, f.hint));
+    return label;
+  }
+
+  function render() {
+    root.replaceChildren();
+    for (const s of SECTIONS) {
+      const fs = el("fieldset", {}, el("legend", {}, s.title));
+      if (s.text) {
+        fs.append(el("div", { className: "item" }, fieldInput(data, { key: s.key, label: "One line under the timeline", kind: "textarea", wide: true })));
+      } else if (s.single) {
+        fs.append(el("div", { className: "item" }, ...s.fields.map((f) => fieldInput(data[s.key], f))));
+      } else {
+        const list: any[] = (data[s.key] ??= []);
+        list.forEach((item, i) => {
+          const move = (d: number) => { const j = i + d; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; dirty(); render(); };
+          const tools = el("div", { className: "tools" },
+            el("button", { type: "button", textContent: "Move up", disabled: i === 0, onclick: () => move(-1) }),
+            el("button", { type: "button", textContent: "Move down", disabled: i === list.length - 1, onclick: () => move(1) }),
+            el("button", { type: "button", className: "remove", textContent: "Remove", onclick: () => { if (confirm("Remove this item?")) { list.splice(i, 1); dirty(); render(); } } }),
+          );
+          fs.append(el("div", { className: "item" }, ...s.fields.map((f) => fieldInput(item, f)), tools));
+        });
+        fs.append(el("button", { type: "button", className: "add", textContent: `Add to ${s.title.toLowerCase()}`, onclick: () => { list.push(structuredClone(s.blank)); dirty(); render(); } }));
+      }
+      root.append(fs);
+    }
+  }
+
+  async function load() {
+    const res = await fetch("/api/content");
+    if (!res.ok) { status.textContent = "Couldn't load content. Is `npm run dev` running?"; return; }
+    data = await res.json();
+    render();
+    status.textContent = "All changes saved";
+  }
+
+  saveBtn?.addEventListener("click", async () => {
+    saveBtn.disabled = true;
+    status.textContent = "Saving…";
+    const res = await fetch("/api/content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok) status.textContent = "Saved. Refresh the site to see it.";
+    else { status.textContent = out.error || "Couldn't save. Try again."; saveBtn.disabled = false; }
+  });
+
+  if (root) load();
+  window.addEventListener("beforeunload", (e) => { if (saveBtn && !saveBtn.disabled) e.preventDefault(); });
+</script>

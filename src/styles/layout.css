@@ -1,3 +1,6 @@
+/* Skip link: hidden until focused with the keyboard. */
+.skip { position: absolute; left: 12px; top: -64px; z-index: 20; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
 /* Sticky top bar. On phones the links sit in one row that can scroll sideways. */
 .nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; padding-block: 10px; background: var(--nav-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
 @media (min-width: 720px) { .nav { padding-block: 16px; } }
