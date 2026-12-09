@@ -1,67 +1,21 @@
 ---
 import "../styles/hero-animation.css";
-// Interactive sketch of a distributed real-time pipeline. Devices send events through ingest
-// nodes to a pool of workers, which write to a store that feeds a live dashboard.
-// People can change the traffic, fail a worker, and tap a node to read what it does.
-// Red is traffic and anything live; blue is infrastructure. Everything here is simulated.
-const W = 600, H = 470;
-const devices = Array.from({ length: 9 }, (_, i) => ({ x: 24, y: 40 + i * 46 }));
-const ingest = [{ x: 200, y: 150 }, { x: 200, y: 310 }];
-const workers = [90, 180, 270, 360].map((y) => ({ x: 370, y }));
-const store = { x: 540, y: 150 };
-const dash = { x: 540, y: 320 };
-const layout = { devices, ingest, workers, store, dash };
-const NOTES: Record<string, string> = {
-  devices: "Devices: sensors, phones and courier apps sending events all the time.",
-  ingest: "Ingest: accepts events fast and puts them on a queue, so a slow worker never blocks a device.",
-  workers: "Workers: a pool that processes the queue. It grows when the queue backs up and shrinks when it drains.",
-  store: "Store: durable storage for every processed event, from time-series to relational.",
-  dash: "Dashboard: the live view people act on, updated as events land.",
-};
+// Hero: one request moving left to right through the layers of a system (UI, APIs, distributed systems, cloud).
+// A guided request stops at each part with a caption, alternating a read (cache miss, then fill) and a write
+// (queue, worker, database, live update). Background traffic flows around it. Visitors can change the traffic,
+// fail a worker, flush the cache and tap any part. Blue is infrastructure and background traffic; red is the one request being tracked.
+// Everything is simulated, pauses when off screen, and stops under reduced motion.
 ---
-<figure class="sim" data-layout={JSON.stringify(layout)} data-notes={JSON.stringify(NOTES)}>
-  <svg class="mesh" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Interactive simulation of a real-time pipeline">
-    <g stroke="#c9d2db" stroke-width="1.5">
-      {devices.map((d, i) => { const g = ingest[i < 5 ? 0 : 1]; return <line x1={d.x} y1={d.y} x2={g.x} y2={g.y} />; })}
-      {ingest.flatMap((g) => workers.map((w, wi) => <line x1={g.x} y1={g.y} x2={w.x} y2={w.y} data-w={wi} />))}
-      {workers.map((w, wi) => <line x1={w.x} y1={w.y} x2={store.x} y2={store.y} data-w={wi} />)}
-      <line x1={store.x} y1={store.y} x2={dash.x} y2={dash.y} />
-    </g>
-    <g class="sim__packets" fill="#d62839"></g>
-    <g class="sim__node" data-note="devices" role="button" tabindex="0" aria-label="Devices">
-      <rect x="4" y="20" width="40" height={devices.at(-1)!.y - 0} fill="transparent" />
-      {devices.map((d) => <circle cx={d.x} cy={d.y} r="4" fill="#0d1b2a" />)}
-    </g>
-    {ingest.map((g) => (
-      <g class="sim__node" data-note="ingest" role="button" tabindex="0" aria-label="Ingest node">
-        <circle cx={g.x} cy={g.y} r="22" fill="transparent" />
-        <circle cx={g.x} cy={g.y} r="9" fill="#1f4fff" />
-      </g>
-    ))}
-    {workers.map((w, wi) => (
-      <g class="sim__node sim__worker" data-note="workers" data-w={wi} role="button" tabindex="0" aria-label={`Worker ${wi + 1}`}>
-        <circle cx={w.x} cy={w.y} r="24" fill="transparent" />
-        <circle class="sim__load" cx={w.x} cy={w.y} r="9" fill="none" stroke="#d62839" stroke-width="2" opacity="0" />
-        <circle class="sim__core" cx={w.x} cy={w.y} r="9" />
-        <text class="mesh__label sim__tag" x={w.x + 18} y={w.y + 5}></text>
-      </g>
-    ))}
-    <g class="sim__node" data-note="store" role="button" tabindex="0" aria-label="Store">
-      <circle cx={store.x} cy={store.y} r="24" fill="transparent" />
-      <circle cx={store.x} cy={store.y} r="9" fill="#1f4fff" />
-      <text x={store.x} y={store.y - 20} text-anchor="middle" class="mesh__label">store</text>
-    </g>
-    <g class="sim__node" data-note="dash" role="button" tabindex="0" aria-label="Dashboard">
-      <circle cx={dash.x} cy={dash.y} r="24" fill="transparent" />
-      <circle cx={dash.x} cy={dash.y} r="9" fill="#1f4fff" />
-      <text x={dash.x} y={dash.y + 32} text-anchor="middle" class="mesh__label">dashboard</text>
-    </g>
-    <g class="mesh__label" aria-hidden="true">
-      <text x="0" y={H - 6}>devices</text>
-      <text x="200" y={H - 6} text-anchor="middle">ingest</text>
-      <text x="370" y={H - 6} text-anchor="middle">workers</text>
-    </g>
-  </svg>
+<figure class="sim">
+  <div class="sim__track">
+    <p class="sim__cap" aria-live="polite"><span class="n"></span><span class="t"></span></p>
+    <div class="sim__steps" role="group" aria-label="Steps">
+      <button type="button" data-step="prev" aria-label="Previous step">◀&#xFE0E;</button>
+      <button type="button" data-step="play" aria-label="Pause the steps">❚❚</button>
+      <button type="button" data-step="next" aria-label="Next step">▶&#xFE0E;</button>
+    </div>
+  </div>
+  <svg class="mesh" viewBox="0 0 680 440" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud"></svg>
   <div class="sim__controls">
     <div class="sim__seg" role="group" aria-label="Traffic">
       <span class="sim__seglabel">Traffic</span>
@@ -69,177 +23,250 @@ const NOTES: Record<string, string> = {
       <button type="button" data-load="normal" aria-pressed="true">Normal</button>
       <button type="button" data-load="spike" aria-pressed="false">Spike</button>
     </div>
-    <button type="button" class="sim__fail">Fail a worker</button>
+    <button type="button" class="sim__fail" data-act="fail">Fail a worker</button>
+    <button type="button" class="sim__fail" data-act="flush">Flush the cache</button>
   </div>
-  <figcaption class="sim__note" aria-live="polite">Simulated pipeline. Change the traffic, fail a worker, or tap any node.</figcaption>
+  <p class="sim__note" aria-live="polite">Faint dots are background traffic. The big dot is one request, explained step by step. Tap any part.</p>
 </figure>
 
 <script>
-  type P = { x: number; y: number };
-  type Packet = { el: SVGCircleElement; from: P; to: P; t: number; len: number; stage: "in" | "work" | "queued" | "out" | "dash"; ingest: number; worker: number; wait: number };
-  const RATE = { low: 4, normal: 10, spike: 24 } as const; // events per second, simulated
-  const SERVICE = 0.19;   // seconds a worker spends per event, so one worker handles about 5 a second
-  const SPEED = 260;      // pixels per second
+  // @ts-nocheck
+
   const NS = "http://www.w3.org/2000/svg";
-
-  for (const fig of document.querySelectorAll<HTMLElement>(".sim")) {
-    const L = JSON.parse(fig.dataset.layout!);
-    const NOTES = JSON.parse(fig.dataset.notes!);
-    const svg = fig.querySelector("svg")!;
-    const layer = fig.querySelector(".sim__packets")!;
-    const note = fig.querySelector(".sim__note")!;
-    const failBtn = fig.querySelector<HTMLButtonElement>(".sim__fail")!;
-    const loadBtns = fig.querySelectorAll<HTMLButtonElement>("[data-load]");
-    const workerEls = [...fig.querySelectorAll<SVGGElement>(".sim__worker")];
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    // Worker state: "up", "standby" (the spare the pool can scale into), "booting", "down".
-    const W = L.workers.map((_: P, i: number) => ({ state: i === 3 ? "standby" : "up", queue: [] as Packet[], busyUntil: 0, inbound: 0 }));
-    let load: keyof typeof RATE = "normal";
-    let packets: Packet[] = [];
-    let now = 0, spawnAcc = 0, stored = 0, calmFor = 0, last = 0, visible = true;
-    const say = (s: string) => (note.textContent = s);
-
-    function paint() {
-      W.forEach((w: any, i: number) => {
-        const g = workerEls[i];
-        const core = g.querySelector<SVGCircleElement>(".sim__core")!;
-        const ring = g.querySelector<SVGCircleElement>(".sim__load")!;
-        const tag = g.querySelector("text")!;
-        const on = w.state === "up";
-        core.setAttribute("fill", on ? "#1f4fff" : "#f3f5f7");
-        core.setAttribute("stroke", w.state === "down" ? "#d62839" : "#1f4fff");
-        core.setAttribute("stroke-width", on ? "0" : "2");
-        core.setAttribute("stroke-dasharray", w.state === "standby" || w.state === "booting" ? "4 3" : "");
-        tag.textContent = w.state === "down" ? "failed" : w.state === "booting" ? "starting" : w.state === "standby" ? "spare" : "";
-        const q = Math.min(w.queue.length, 10);
-        ring.setAttribute("r", String(11 + q * 1.6));
-        ring.setAttribute("opacity", q > 1 ? String(Math.min(0.25 + q * 0.07, 0.9)) : "0");
-        svg.querySelectorAll<SVGLineElement>(`line[data-w="${i}"]`).forEach((l) => l.setAttribute("stroke-dasharray", on ? "" : "3 5"));
-      });
-      failBtn.disabled = W.some((w: any) => w.state === "down");
-    }
-
-    function pickWorker() {
-      const up = W.map((w: any, i: number) => ({ w, i })).filter(({ w }: any) => w.state === "up");
-      up.sort((a: any, b: any) => a.w.queue.length + a.w.inbound - (b.w.queue.length + b.w.inbound));
-      return up[0]?.i ?? 0;
-    }
-
-    function hop(p: Packet, to: P, stage: Packet["stage"]) {
-      p.from = { x: Number(p.el.getAttribute("cx")), y: Number(p.el.getAttribute("cy")) };
-      p.to = to; p.t = 0; p.stage = stage;
-      p.len = Math.hypot(to.x - p.from.x, to.y - p.from.y) || 1;
-    }
-
-    function spawn(from: P, to: P, stage: Packet["stage"], ingestIdx = 0) {
-      const el = document.createElementNS(NS, "circle") as SVGCircleElement;
-      el.setAttribute("r", "4"); el.setAttribute("cx", String(from.x)); el.setAttribute("cy", String(from.y));
-      layer.append(el);
-      const p: Packet = { el, from, to, t: 0, len: Math.hypot(to.x - from.x, to.y - from.y) || 1, stage, ingest: ingestIdx, worker: -1, wait: 0 };
-      packets.push(p);
-    }
-
-    function step(dt: number) {
-      now += dt;
-      spawnAcc += dt * RATE[load];
-      while (spawnAcc >= 1 && packets.length < 140) {
-        spawnAcc -= 1;
-        const d = Math.floor(Math.random() * L.devices.length);
-        const gi = d < 5 ? 0 : 1;
-        spawn(L.devices[d], L.ingest[gi], "in", gi);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const E = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+  const T = (x, y, s, cls, p, anchor = "middle") => { const t = E("text", { x, y, class: cls || "lbl", "text-anchor": anchor }, p); t.textContent = s; return t; };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const near = (list, p) => list.reduce((b, c) => (!b || Math.hypot(c.x - p.x, c.y - p.y) < Math.hypot(b.x - p.x, b.y - p.y) ? c : b), null);
+  
+  function makeSim(fig) {
+    const svg = fig.querySelector("svg");
+    const bg = E("g", {}, svg), mid = E("g", {}, svg), top = E("g", {}, svg);
+    const note = fig.querySelector(".sim__note");
+    const s = { fig, svg, bg, mid, top, t: 0, movers: new Set(), timers: [], ticks: [], visible: true };
+    s.say = (x) => (note.textContent = x);
+    s.after = (sec, fn) => s.timers.push({ at: s.t + sec, fn });
+    s.place = (m, p) => { m.x = p.x; m.y = p.y; m.el.setAttribute("cx", p.x.toFixed(1)); m.el.setAttribute("cy", p.y.toFixed(1)); };
+    s.dot = (p, cls = "pk", r = 4) => ({ el: E("circle", { cx: p.x, cy: p.y, r, class: cls }, top), x: p.x, y: p.y });
+    s.move = (m, to, done, speed = 240) => { m.hold = false; m.from = { x: m.x, y: m.y }; m.to = to; m.k = 0; m.len = Math.hypot(to.x - m.x, to.y - m.y) || 1; m.speed = speed; m.done = done; s.movers.add(m); return m; };
+    s.path = (m, pts, done, speed) => { const [h, ...r] = pts; s.move(m, h, r.length ? () => s.path(m, r, done, speed) : done, speed); };
+    s.fly = (from, to, cls, done, speed, r) => s.move(s.dot(from, cls, r), to, done, speed);
+    s.kill = (m) => { m.el.remove(); s.movers.delete(m); m.dead = true; };
+    s.line = (a, b, cls = "ln") => E("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls }, bg);
+    s.tap = (g, txt) => { const f = () => s.say(typeof txt === "function" ? txt() : txt); g.addEventListener("click", f); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); };
+    s.node = (p, label, txt, { r = 9, cls = "hub", ly = -18 } = {}) => {
+      const g = E("g", { class: "nd", tabindex: 0, role: "button", "aria-label": label }, mid);
+      E("circle", { cx: p.x, cy: p.y, r: 22, fill: "transparent" }, g);
+      const c = E("circle", { cx: p.x, cy: p.y, r, class: cls }, g);
+      const t = label ? T(p.x, p.y + ly, label, "lbl", g) : null;
+      s.tap(g, txt); return { g, c, t };
+    };
+    s.btn = (name) => fig.querySelector(`[data-act="${name}"]`);
+    s.step = (dt) => {
+      s.t += dt;
+      for (const m of [...s.movers]) {
+        m.k += (m.speed * dt) / m.len; const k = Math.min(m.k, 1);
+        s.place(m, { x: m.from.x + (m.to.x - m.from.x) * k, y: m.from.y + (m.to.y - m.from.y) * k });
+        if (m.k >= 1) { s.movers.delete(m); const d = m.done; m.done = null; if (d) d(m); if (!s.movers.has(m) && !m.hold && !m.dead) s.kill(m); }
       }
-      const done: Packet[] = [];
-      for (const p of packets) {
-        if (p.stage === "queued") continue;
-        p.t += (SPEED * dt) / p.len;
-        const k = Math.min(p.t, 1);
-        p.el.setAttribute("cx", String(p.from.x + (p.to.x - p.from.x) * k));
-        p.el.setAttribute("cy", String(p.from.y + (p.to.y - p.from.y) * k));
-        if (p.t < 1) continue;
-        if (p.stage === "in") { p.worker = pickWorker(); W[p.worker].inbound++; hop(p, L.workers[p.worker], "work"); }
-        else if (p.stage === "work") {
-          const w = W[p.worker]; w.inbound--;
-          if (w.state !== "up") { p.worker = pickWorker(); W[p.worker].inbound++; hop(p, L.workers[p.worker], "work"); continue; }
-          p.stage = "queued"; w.queue.push(p);
-          const qi = w.queue.length - 1;
-          p.el.setAttribute("cx", String(L.workers[p.worker].x - 6 - (qi % 5) * 3));
-          p.el.setAttribute("cy", String(L.workers[p.worker].y + ((qi % 3) - 1) * 4));
-        }
-        else if (p.stage === "out") { stored++; if (stored % 3 === 0) hop(p, L.dash, "dash"); else done.push(p); }
-        else done.push(p);
-      }
-      // Each worker finishes one queued event per SERVICE seconds.
-      W.forEach((w: any, i: number) => {
-        if (w.state !== "up" || !w.queue.length || now < w.busyUntil) return;
-        const p = w.queue.shift()!;
-        w.busyUntil = now + SERVICE;
-        p.el.setAttribute("cx", String(L.workers[i].x)); p.el.setAttribute("cy", String(L.workers[i].y));
-        hop(p, L.store, "out");
-      });
-      for (const p of done) p.el.remove();
-      if (done.length) packets = packets.filter((p) => !done.includes(p));
-      autoscale(dt);
-      paint();
-    }
-
-    // Scale out when the queue backs up; scale back in after it has been calm for a while.
-    function autoscale(dt: number) {
-      const spare = W[3];
-      const backlog = W.reduce((n: number, w: any) => n + w.queue.length, 0);
-      if (spare.state === "standby" && backlog > 9) {
-        spare.state = "booting";
-        say("The queue is backing up, so the pool is starting a fourth worker.");
-        setTimeout(() => { if (spare.state === "booting") { spare.state = "up"; say("Fourth worker is up. The backlog spreads across four workers and drains."); } }, 900);
-      }
-      calmFor = backlog < 2 && load !== "spike" ? calmFor + dt : 0;
-      if (spare.state === "up" && calmFor > 3 && W.every((w: any) => w.state !== "down")) {
-        spare.state = "standby";
-        for (const p of spare.queue.splice(0)) { p.worker = pickWorker(); W[p.worker].inbound++; hop(p, L.workers[p.worker], "work"); }
-        say("Traffic is back to normal, so the extra worker scales back in.");
-      }
-    }
-
-    function frame(t: number) {
-      const dt = Math.min((t - (last || t)) / 1000, 0.05);
-      last = t;
-      if (visible && !reduce.matches) step(dt);
-      requestAnimationFrame(frame);
-    }
-
-    loadBtns.forEach((b) => b.addEventListener("click", () => {
-      load = b.dataset.load as keyof typeof RATE;
-      loadBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      say(load === "spike" ? "Traffic spike. Watch the queues grow at the workers." : load === "low" ? "Quiet period. Workers sit mostly idle." : "Normal traffic. Three workers keep up.");
-    }));
-
-    failBtn.addEventListener("click", () => {
-      const i = W.findIndex((w: any) => w.state === "up");
-      if (i < 0) return;
-      const w = W[i];
-      w.state = "down";
-      for (const p of w.queue.splice(0)) { p.worker = pickWorker(); W[p.worker].inbound++; hop(p, L.workers[p.worker], "work"); }
-      say(`Worker ${i + 1} failed. Its queued events are re-routed to the healthy workers, so nothing is lost.`);
-      paint();
-      setTimeout(() => {
-        w.state = "booting"; paint();
-        say(`Worker ${i + 1} is restarting.`);
-        setTimeout(() => { w.state = "up"; paint(); say(`Worker ${i + 1} is healthy again and takes new work.`); }, 1200);
-      }, 3500);
+      const due = s.timers.filter((x) => x.at <= s.t); s.timers = s.timers.filter((x) => x.at > s.t); due.forEach((x) => x.fn());
+      s.ticks.forEach((f) => f(dt));
+    };
+    new IntersectionObserver(([e]) => (s.visible = e.isIntersecting)).observe(svg);
+    return s;
+  }
+  
+  // A shared queue (topic, hub or checkout queue) feeding a pool of workers, one of them a spare.
+  function pool(s, o) {
+    const { q, ws, spare = 3, service, done, busy = () => false, msg } = o;
+    const qg = E("g", { class: "nd", tabindex: 0, role: "button", "aria-label": o.qlabel }, s.mid);
+    E("rect", { x: q.x - 30, y: q.y - 50, width: 60, height: 100, rx: 8, class: "qbox" }, qg);
+    const qlab = T(q.x, q.y - 60, o.qlabel, "lbl", qg);
+    const lag = T(q.x, q.y + 68, "0 waiting", "lbl sm", qg);
+    const Q = [];
+    s.tap(qg, () => `${o.qnote} ${Q.length} waiting right now.`);
+    const W = ws.map((p, i) => {
+      const g = E("g", { class: "nd", tabindex: 0, role: "button", "aria-label": `${o.wlabel} ${i + 1}` }, s.mid);
+      const w = { p, i, state: i === spare ? "standby" : "up", job: null, ln: s.line(q, p) };
+      E("circle", { cx: p.x, cy: p.y, r: 22, fill: "transparent" }, g);
+      w.c = E("circle", { cx: p.x, cy: p.y, r: 11 }, g);
+      w.tag = T(p.x + 19, p.y + 4, "", "lbl sm", g, "start");
+      s.tap(g, () => `${o.wnote} This one is ${w.state === "up" ? (w.job ? "busy" : "idle") : w.state === "standby" ? "a spare" : w.state}.`);
+      return w;
     });
-
-    fig.querySelectorAll<SVGGElement>(".sim__node").forEach((n) => {
-      const show = () => {
-        const i = n.dataset.w;
-        const extra = i !== undefined ? ` This one is ${W[+i].state === "up" ? "running" : W[+i].state === "standby" ? "a spare" : W[+i].state}, with ${W[+i].queue.length} queued.` : "";
-        say(NOTES[n.dataset.note!] + extra);
-      };
-      n.addEventListener("click", show);
-      n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
+    const slot = (i) => ({ x: q.x - 20 + (i % 5) * 10, y: q.y + 38 - Math.floor(i / 5) * 10 });
+    const P = { W, Q, calm: 0, qlab };
+    P.add = (m) => s.move(m, q, () => { m.hold = true; Q.push(m); });
+    P.requeue = (m) => s.move(m, q, () => { m.hold = true; Q.unshift(m); });
+    const free = (w) => { if (w.job) { const m = w.job; w.job = null; P.requeue(m); } };
+    P.fail = () => {
+      const w = W.find((x) => x.state === "up"); if (!w) return;
+      w.state = "down"; free(w); s.say(msg.fail(w.i + 1));
+      s.after(3.5, () => { w.state = "booting"; s.say(msg.boot(w.i + 1)); s.after(1.2, () => { w.state = "up"; s.say(msg.back(w.i + 1)); }); });
+    };
+    P.anyDown = () => W.some((w) => w.state === "down" || (w.state === "booting" && w.i !== spare));
+    s.ticks.push((dt) => {
+      for (const w of W) {
+        if (w.state !== "up" || w.job || !Q.length) continue;
+        const m = Q.shift(); w.job = m;
+        s.move(m, w.p, () => { if (w.job !== m) return; m.hold = true; s.after(service * rnd(0.7, 1.3), () => { if (w.job !== m) return; w.job = null; done(m, w); }); });
+      }
+      Q.forEach((m, i) => { s.place(m, slot(Math.min(i, 24))); m.el.style.opacity = i < 25 ? 1 : 0; });
+      lag.textContent = `${Q.length} waiting`;
+      const sp = W[spare];
+      if (sp.state === "standby" && Q.length > (o.scaleAt || 8)) {
+        sp.state = "booting"; s.say(msg.scale);
+        s.after(1, () => { if (sp.state === "booting") { sp.state = "up"; s.say(msg.up); } });
+      }
+      P.calm = Q.length < 2 && !busy() ? P.calm + dt : 0;
+      if (sp.state === "up" && P.calm > 4 && !P.anyDown()) { sp.state = "standby"; free(sp); s.say(msg.down); }
+      for (const w of W) {
+        w.c.setAttribute("class", "core " + w.state);
+        w.tag.textContent = { down: "failed", booting: "starting", standby: "spare", up: "" }[w.state];
+        w.ln.setAttribute("class", w.state === "up" ? "ln" : "ln off");
+      }
     });
+    return P;
+  }
+  
+  // Loads come in at a steady average rate with a little jitter.
+  function emitter(s, rate, fn) { let acc = 0; s.ticks.push((dt) => { acc += dt * rate() * rnd(0.6, 1.4); while (acc >= 1) { acc -= 1; fn(); } }); }
+  
+  function seg(s, set) {
+    const bs = s.fig.querySelectorAll("[data-load]");
+    bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); set(b.dataset.load); }));
+  }
+  
+  // A generic request flow: clients, API gateway, service, cache (Redis), a queue with workers, and a database.
+  // Reads try the cache first; writes go through the queue and come back as a live update the cache broadcasts.
+  function flow(s, L) {
+    if (L.bands) L.bands.forEach((b, i) => { b.cls = i % 2 ? "lay alt" : "lay"; b.r = E("rect", { x: b.x0 ?? 4, y: b.y0, width: b.w ?? 592, height: b.h, rx: 10, class: b.cls }, s.bg); b.t = T((b.x0 ?? 4) + (b.w ?? 592) / 2, b.y0 + 22, b.name, "lbl ink", s.bg, b.w ? "middle" : "start"); if (b.w) E("line", { x1: b.x0 + 10, y1: b.y0 + 34, x2: b.x0 + b.w - 10, y2: b.y0 + 34, class: "ln" }, s.bg); if (!b.w) b.t.setAttribute("x", 16); });
+    const C = L.clients, gw = L.gw, sv = L.sv, rd = L.redis, db = L.db, q = L.q;
+    C.forEach((c) => s.line(c, gw));
+    s.line(gw, sv); s.line(sv, rd); s.line(rd, db); s.line(sv, q);
+    const lab = {};
+    C.forEach((c) => {
+      const g = E("g", { class: "nd", tabindex: 0, role: "button", "aria-label": c.name }, s.mid);
+      E("rect", c.phone ? { x: c.x - 9, y: c.y - 15, width: 18, height: 30, rx: 4, class: "dev" } : { x: c.x - 17, y: c.y - 12, width: 34, height: 24, rx: 4, class: "dev" }, g);
+      lab[c.k] = T(c.x + (c.lx || 0), c.y + (c.ly || 32), c.name, "lbl", g);
+      s.tap(g, `${c.name}: the screens people use. They send requests and receive live updates.`);
+    });
+    let load = "normal", hit = 0.8, rejected = 0;
+    const gwn = s.node(gw, "API gateway", () => `API gateway: one front door. It checks tokens, rate-limits and routes each call.${rejected ? ` It has turned away ${rejected} calls over the limit.` : ""}`, { r: 12, ly: L.gwly || -20 });
+    const svn = s.node(sv, "service", "Service: the business logic. It answers reads, and hands slow work to the queue so the caller never waits for it.", { ly: L.svly || -18 });
+    const rdn = s.node(rd, "cache", () => `Cache: an in-memory store in front of the database. It also broadcasts changes for live updates. Hit rate now about ${Math.round(hit * 100)}%.`, { r: 12, cls: "redis", ly: L.rdly || -20 });
+    const hitT = T(rd.x, rd.y + (L.rdhy || 32), "", "lbl sm", s.mid);
+    const dbn = s.node(db, "database", "Database: the durable source of truth, managed in the cloud.", { r: 12, ly: L.dbly || -20 });
+    lab.gw = gwn.t; lab.sv = svn.t; lab.redis = rdn.t; lab.db = dbn.t;
+    const P = pool(s, {
+      q, ws: L.ws, service: 0.5, busy: () => load === "spike",
+      qlabel: "queue", wlabel: "Worker",
+      qnote: "Queue: writes and slow jobs wait here, so a spike never overwhelms the database or the user.",
+      wnote: "Worker: takes a job from the queue, does the work and saves the result.",
+      msg: {
+        scale: "The queue is backing up, so the pool starts a fourth worker.",
+        up: "Fourth worker is up. The backlog drains.",
+        down: "Traffic is back to normal, so the extra worker scales in.",
+        fail: (i) => `Worker ${i} failed. Its job goes back on the queue and another worker takes it. Nothing is lost.`,
+        boot: (i) => `Worker ${i} is restarting.`,
+        back: (i) => `Worker ${i} is healthy again.`,
+      },
+      done(m) { s.move(m, db, () => s.move(m, rd, () => reply(m, true))); },
+    });
+    lab.q = P.qlab; lab.w = L.wlab ? T(L.wlab.x, L.wlab.y, "workers", "lbl", s.mid) : null;
+    P.W.forEach((w) => s.line(w.p, db));
+    const reply = (m) => { m.el.setAttribute("class", m.hero ? "pk hero" : "pk dim"); s.path(m, [sv, gw, m.c], null, 300); };
+    const RATE = { low: 2, normal: 4.5, spike: 11 };
+    emitter(s, () => RATE[load], () => {
+      const c = pick(C), m = s.dot(c, "pk dim", 3.5); m.c = c;
+      s.move(m, gw, () => {
+        if (load === "spike" && Math.random() < 0.12) { rejected++; m.el.setAttribute("class", "pk g"); s.move(m, c, null, 200); return; }
+        s.move(m, sv, () => {
+          if (Math.random() < 0.65) s.move(m, rd, () => {
+            if (Math.random() < hit) return reply(m);
+            s.path(m, [db, rd], () => { hit = Math.min(0.85, hit + 0.04); reply(m); });
+          });
+          else P.add(m);
+        });
+      });
+    });
+    s.ticks.push(() => (hitT.textContent = `cache hits ${Math.round(hit * 100)}%`));
+    // The guided request: a larger dot that stops at each part while the caption explains it.
+    const cap = s.fig.querySelector(".sim__cap .t"), num = s.fig.querySelector(".sim__cap .n");
+    const W0 = () => (P.W.find((w) => w.state === "up") || P.W[0]).p;
+    const acts = [
+      [["web", C[0], "The app asks for some data."], ["gw", gw, "The API gateway checks the token, applies rate limits and routes the call."], ["sv", sv, "The service handles the request."], ["redis", rd, "It checks the cache first. Not cached yet, so this is a miss."], ["db", db, "It reads from the database."], ["redis", rd, "It stores the answer in the cache, so the next read is a fast hit."], ["web", C[0], "The response comes back through the gateway.", [sv, gw]]],
+      [["mobile", C[1], "Now the app saves something."], ["sv", sv, "The gateway routes it, and the service validates it and answers \"accepted\" straight away.", [gw]], ["q", q, "The work goes onto a queue, so spikes never overwhelm the system."], ["w", W0, "A worker picks it up. The pool grows when the queue backs up."], ["db", db, "The result is saved in the database."], ["redis", rd, "The cache drops the stale entry and broadcasts the change."], ["mobile", C[1], "The app gets a live update. No refresh needed.", [sv, gw]]],
+    ];
+    let act = 0;
+    const hl = (k) => {
+      for (const key in lab) lab[key] && lab[key].setAttribute("class", key === k ? "lbl hl" : "lbl");
+      if (L.bands) L.bands.forEach((b) => { const on = b.keys.includes(k); b.r.setAttribute("class", on ? "lay on" : b.cls); b.t.setAttribute("class", on ? "lbl hl" : "lbl ink"); });
+    };
+    // Tour state: which act (0 read, 1 write) and step, whether it plays on its own, and a generation
+    // counter so a click cancels any pending move or pause.
+    const at = (st) => (typeof st[1] === "function" ? st[1]() : st[1]);
+    let i = 0, playing = true, gen = 0, m = null, shownAct = 0, shownI = 0;
+    const playBtn = s.fig.querySelector("[data-step=play]");
+    function show() {
+      const steps = acts[act], st = steps[i];
+      if (!m) { m = s.dot(at(st), "pk hero", 7); m.hero = true; }
+      m.hold = true; shownAct = act; shownI = i;
+      cap.textContent = st[2]; num.textContent = `${act === 0 ? "Read" : "Write"} ${i + 1}/${steps.length}`; hl(st[0]);
+      const g = gen;
+      if (playing) s.after(1.7, () => g === gen && advance());
+    }
+    function advance() {
+      const g = ++gen;
+      if (i + 1 < acts[act].length) {
+        i++; const nx = acts[act][i];
+        s.path(m, [...(nx[3] || []), at(nx)], () => g === gen && show(), 170);
+      } else {
+        s.kill(m); m = null; hl(null);
+        act = (act + 1) % acts.length; i = 0;
+        s.after(0.8, () => g === gen && show());
+      }
+    }
+    function jump(d) {
+      gen++;
+      act = shownAct; i = shownI + d;
+      if (i < 0) { act = (act + acts.length - 1) % acts.length; i = acts[act].length - 1; }
+      if (i >= acts[act].length) { act = (act + 1) % acts.length; i = 0; }
+      if (!m) { m = s.dot(at(acts[act][i]), "pk hero", 7); m.hero = true; }
+      s.movers.delete(m); s.place(m, at(acts[act][i]));
+      show();
+    }
+    function setPlaying(v) {
+      playing = v; gen++;
+      playBtn.setAttribute("aria-label", v ? "Pause the steps" : "Play the steps");
+      playBtn.textContent = v ? "❚❚" : "▶\uFE0E";
+      if (v) { if (!m) show(); else if (!s.movers.has(m)) advance(); }
+    }
+    s.fig.querySelector("[data-step=prev]").addEventListener("click", () => { setPlaying(false); jump(-1); });
+    s.fig.querySelector("[data-step=next]").addEventListener("click", () => { setPlaying(false); jump(1); });
+    playBtn.addEventListener("click", () => setPlaying(!playing));
+    show();
+    seg(s, (v) => { load = v; s.say({ low: "Quiet traffic. Most reads come straight from the cache.", normal: "Normal traffic. Reads hit the cache; writes flow through the queue.", spike: "Traffic spike. The gateway rate-limits the excess (grey), and the queue absorbs the rest." }[v]); });
+    s.btn("fail").addEventListener("click", () => P.fail());
+    s.btn("flush").addEventListener("click", () => { hit = 0.05; s.say("Cache flushed. Every read misses and goes to the database until the cache warms up again."); });
+    s.ticks.push(() => (s.btn("fail").disabled = P.W.some((w) => w.state === "down")));
+  }
 
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(svg);
-    paint();
+  const L = {
+    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }],
+    clients: [{ k: "web", name: "web", x: 46, y: 150 }, { k: "mobile", name: "mobile", x: 46, y: 290, phone: true }],
+    gw: { x: 160, y: 220 }, sv: { x: 255, y: 220 }, redis: { x: 380, y: 100 }, db: { x: 627, y: 100 }, q: { x: 380, y: 330 },
+    ws: [235, 290, 345, 400].map((y) => ({ x: 485, y })), wlab: { x: 485, y: 208 },
+    gwly: 34, svly: 30,
+  };
+  const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); return s; });
+  if (reduce.matches) sims.forEach((s) => s.say("Motion is reduced on this device, so the simulation is paused."));
+  let last = 0;
+  function frame(t) {
+    const dt = Math.min((t - (last || t)) / 1000, 0.05); last = t;
+    if (!reduce.matches) for (const s of sims) if (s.visible) s.step(dt);
     requestAnimationFrame(frame);
   }
+  requestAnimationFrame(frame);
 </script>
