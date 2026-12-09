@@ -23,6 +23,19 @@
   .sim__cap .t { grid-row: 2; grid-column: 1 / -1; height: 4.5em; overflow: hidden; line-height: 1.5; font-size: 15px; }
 }
 .sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+/* On wider screens the controls sit in the drawing, under the UI and APIs columns and beside the On call lane.
+   The script sets their top, width and height from the drawing's scale. */
+.sim__stage { position: relative; }
+@media (min-width: 601px) {
+  .sim__stage .sim__controls { position: absolute; left: 0; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: space-between; gap: 8px; }
+  .sim__stage .sim__seg { display: flex; }
+  .sim__stage .sim__seg button { flex: 1; padding: 0 6px; }
+  .sim__stage .sim__seglabel { padding: 0 4px 0 6px; }
+  .sim__acts { display: flex; gap: 8px; }
+  .sim__acts .sim__fail { flex: 1; padding: 0 6px; }
+}
+.sim__acts { display: contents; }
+@media (min-width: 601px) { .sim__acts { display: flex; } }
 .sim__seg { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
 .sim__seglabel { font-size: 14px; color: var(--muted); padding: 0 8px 0 6px; }
 .sim__seg button, .sim__fail { font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 14px; border-radius: 7px; border: 0; background: none; color: var(--ink); cursor: pointer; }
@@ -62,3 +75,11 @@
 .mesh .aicore.hot { fill: var(--red); }
 .mesh .nd { cursor: pointer; outline: none; }
 .mesh .nd:focus-visible circle:not([fill="transparent"]), .mesh .nd:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
+@media (max-width: 600px) { .sim__stage .sim__controls { margin-top: 12px; } }
+/* When the drawing is small, the space beside the lane is narrow: drop the "Traffic" label and stack the actions. */
+.sim__stage .sim__controls { container-type: inline-size; }
+.sim__fail { white-space: nowrap; }
+@container (max-width: 250px) {
+  .sim__seglabel { display: none; }
+  .sim__acts { flex-direction: column; }
+}
