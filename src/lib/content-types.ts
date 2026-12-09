@@ -4,6 +4,10 @@ export interface Seo { title: string; description: string }
 export interface Profile {
   name: string; headline: string; subheadline: string; intro: string; featuredTech: string[];
   cvUrl: string; email: string; githubUrl: string; linkedinUrl: string;
+  /** Image URL for the hero photo. Empty shows the placeholder picked by `avatar`. */
+  photo?: string;
+  /** Placeholder drawn while there is no photo: "monogram", "slab" or "contour". */
+  avatar?: "monogram" | "slab" | "contour";
 }
 /** A layer of the stack. `short` is its label on the 3D stack (falls back to category). crossCutting draws it dashed on top (e.g. observability); foundation draws it dark at the base.
  *  `ai` says how AI is part of the work on this layer; empty or missing leaves the layer unmarked. */

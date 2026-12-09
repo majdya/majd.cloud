@@ -1,7 +1,7 @@
 /* Log triage demo: sample incident picker, raw logs on a dark panel, grouped findings beside them */
 .lt { margin-top: 24px; background: var(--surface); border-radius: 16px; padding: 24px 20px; }
 @media (min-width: 720px) { .lt { padding: 40px 48px; } }
-.lt h3 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.lt h3 { margin: 0 0 8px; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .lt__lede { margin: 0 0 20px; color: var(--muted); max-width: 44em; }
 .lt__bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 16px; }
 .lt__pick { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }

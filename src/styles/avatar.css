@@ -1,0 +1,37 @@
+/* Photo slot: a real photo, or one of three placeholders drawn in the site palette. */
+.av { display: block; flex: none; border-radius: 22%; }
+.av--photo { object-fit: cover; background: var(--blue-tint); }
+.av__bg { fill: var(--surface); }
+.av__frame { fill: none; stroke: var(--line); stroke-width: 1.5; }
+
+/* monogram: initials as a node graph, a red packet runs along the first letter */
+.av__grid circle { fill: var(--line); }
+.av__edge { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; }
+.av__node { fill: var(--surface); stroke: var(--blue); stroke-width: 2; }
+.av__node--hub { fill: var(--red); stroke: var(--red); animation: av-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.av__packet { fill: var(--red); offset-rotate: 0deg; animation: av-run 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+.av__initials { font: 600 34px var(--font); letter-spacing: -0.04em; fill: var(--ink); }
+@keyframes av-run { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes av-pulse { 50% { transform: scale(1.3); } }
+
+/* slab: an abstract bust from the Expertise slabs, nobody's likeness */
+.av--slab .av__bg { fill: var(--blue-tint); }
+.av__st { fill: var(--blue); }
+.av__sl { fill: color-mix(in srgb, var(--blue) 75%, #000); }
+.av__sr { fill: color-mix(in srgb, var(--blue) 55%, #000); }
+.av__st, .av__sl, .av__sr { stroke: color-mix(in srgb, var(--blue) 55%, #000); stroke-width: 1.5; stroke-linejoin: round; }
+.av__head { fill: var(--surface); stroke: #7f95c4; stroke-width: 2; }
+.av__spark { fill: var(--red); animation: av-twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes av-twinkle { 0%, 100% { transform: scale(.85) rotate(0deg); } 50% { transform: scale(1.1) rotate(45deg); } }
+
+/* contour: generated topographic rings, one in red */
+.av__ring { fill: none; stroke: var(--blue); stroke-width: 1.2; opacity: calc(0.85 - var(--i) * 0.08); }
+.av__ring--red { stroke: var(--red); stroke-width: 1.8; opacity: 1; stroke-dasharray: 6 4; animation: av-flow 6s linear infinite; }
+.av__peak { fill: var(--ink); }
+.av__tag { font: 400 9px var(--mono); fill: var(--muted); }
+@keyframes av-flow { to { stroke-dashoffset: -100; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .av__packet { animation: none; offset-distance: 50%; }
+  .av__node--hub, .av__spark, .av__ring--red { animation: none; }
+}

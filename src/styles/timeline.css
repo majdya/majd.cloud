@@ -8,7 +8,7 @@
 .tl__item.is-current .tl__dot { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px rgba(214, 40, 57, 0.15); }
 .tl__dates { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .tl__item.is-current .tl__dates { color: var(--red); }
-.tl__body h3 { margin: 2px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.tl__body h3 { margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 .tl__company { margin: 0 0 8px; color: var(--muted); }
 .tl__body ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 4px; }
 @media (min-width: 800px) {
@@ -20,9 +20,9 @@
 }
 
 /* Earlier roles and education, under the timeline */
-.earlier { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
+.earlier { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
 .edu { margin-top: 36px; }
-.edu h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.edu h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
 .edu h3 .icon { color: var(--blue); }
 .edu ul { list-style: none; margin: 0; padding: 0; }
 .edu li { display: grid; gap: 2px; padding-block: 14px; border-top: 1px solid var(--line); }
