@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22.23.5"
+
+# Files under /_astro (scripts, styles and fonts) never change at the same URL (Astro puts a hash of the content in each file name), so browsers can keep them for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+

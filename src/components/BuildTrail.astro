@@ -1,7 +1,7 @@
 ---
 // The build trail: this site's own merged pull requests, as evidence of how I work with AI.
-// The list comes from GitHub twice: once at build time (so the page is complete without JavaScript)
-// and again on page load in the visitor's browser, so a PR merged since the last deploy shows up too.
+// The list comes from GitHub at build time, so the page is complete without JavaScript. Every merge to main
+// redeploys the site, so the list stays current without a call from the visitor's browser.
 // buildNotes add the story to a PR (what AI drafted, what I decided); PRs without a note show title and link only.
 // If GitHub can't be reached, the notes themselves are the list.
 import type { BuildNote } from "../lib/content";
@@ -34,12 +34,12 @@ const span = (list: PR[]) => {
 const last = prs[prs.length - 1];
 const note = last ? byPR.get(last.n) : undefined;
 ---
-<div class="bt" data-repo={repo} data-reveal>
+<div class="bt" data-reveal>
   <script type="application/json" class="bt__notes" set:html={JSON.stringify(notes).replace(/</g, "\\u003c")} />
   <div class="bt__head">
     <div>
       <h3>This site is the evidence</h3>
-      <p>I built it with AI, one small pull request at a time, and reviewed and merged every one myself. The list loads from GitHub, so it's always current. Step through it to see what AI drafted and what I decided.</p>
+      <p>I built it with AI, one small pull request at a time, and reviewed and merged every one myself. The list comes from GitHub each time the site deploys, so it's always current. Step through it to see what AI drafted and what I decided.</p>
     </div>
     <dl class="bt__stats">
       <div><dt>Merged pull requests</dt><dd class="bt__count">{prs.length}</dd></div>
@@ -61,75 +61,37 @@ const note = last ? byPR.get(last.n) : undefined;
   <p class="bt__foot"><a href={`https://github.com/${repo}/pulls?q=is%3Apr+is%3Amerged`} rel="noopener">All pull requests on GitHub</a></p>
 </div>
 <script>
-  // Refresh the trail from GitHub on page load. One anonymous call per visitor, cached for the session.
+  // Step through the trail. The list itself is rendered at build time, and every merge to main redeploys the site.
   for (const root of document.querySelectorAll<HTMLElement>(".bt")) {
-    const repo = root.dataset.repo!;
-    const notes: { pr: number | string; title: string; merged: string; ai: string; decided: string }[] = JSON.parse(root.querySelector(".bt__notes")!.textContent || "[]");
+    const notes: { pr: number | string; title: string; ai: string; decided: string }[] = JSON.parse(root.querySelector(".bt__notes")!.textContent || "[]");
     const byPR = new Map(notes.map((x) => [Number(x.pr), x]));
     const trail = root.querySelector<HTMLElement>(".bt__trail")!, card = root.querySelector<HTMLElement>(".bt__card")!;
-    type PR = { n: number; title: string; merged: string; url: string };
-    let prs: PR[] = [...trail.querySelectorAll<HTMLElement>(".bt__pr")].map((b) => ({ n: +b.dataset.n!, title: b.dataset.title!, merged: b.dataset.merged!, url: b.dataset.url! }));
-    let touched = false; // once the visitor picks a PR, a refresh keeps it selected
 
     const day = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
     const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     const link = (href: string, text: string) => { const a = el("a", "", text) as HTMLAnchorElement; a.href = href; a.rel = "noopener"; return a; };
     const box = (k: string, text: string, me = false) => { const b = el("div", me ? "bt__box bt__box--me" : "bt__box"); b.append(el("p", "bt__k", k), el("p", "", text)); return b; };
 
-    function show(n: number, animate = true) {
-      trail.querySelectorAll(".bt__pr").forEach((b) => b.setAttribute("aria-pressed", String(+(b as HTMLElement).dataset.n! === n)));
-      const p = prs.find((q) => q.n === n)!, x = byPR.get(n);
+    function show(b: HTMLElement) {
+      trail.querySelectorAll(".bt__pr").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const n = +b.dataset.n!, { title, merged, url } = b.dataset, x = byPR.get(n);
       const head = el("div");
-      head.append(el("p", "bt__k", `Pull request #${n}${p.merged ? `, merged ${day(p.merged)}` : ""}`));
-      const h = el("h4"); h.append(link(p.url, x?.title || p.title)); head.append(h);
+      head.append(el("p", "bt__k", `Pull request #${n}${merged ? `, merged ${day(merged)}` : ""}`));
+      const h = el("h4"); h.append(link(url!, x?.title || title!)); head.append(h);
       const parts: Node[] = [head];
       if (x) parts.push(box("AI drafted", x.ai), box("I decided", x.decided, true));
-      else { const b = el("div", "bt__box"), t = el("p", "", "No notes on this one yet. "); t.append(link(p.url, "Read it on GitHub"), "."); b.append(t); parts.push(b); }
+      else { const d = el("div", "bt__box"), t = el("p", "", "No notes on this one yet. "); t.append(link(url!, "Read it on GitHub"), "."); d.append(t); parts.push(d); }
       card.replaceChildren(...parts);
-      if (animate) { card.classList.remove("is-go"); void card.offsetWidth; card.classList.add("is-go"); }
+      card.classList.remove("is-go"); void card.offsetWidth; card.classList.add("is-go");
     }
 
-    function render(list: PR[]) {
-      prs = list;
-      const cur = Number(trail.querySelector('[aria-pressed="true"]')?.getAttribute("data-n"));
-      trail.replaceChildren(...list.map((p) => {
-        const b = el("button", "bt__pr") as HTMLButtonElement;
-        b.type = "button"; b.dataset.n = String(p.n); b.setAttribute("aria-label", `Pull request ${p.n}: ${p.title}`);
-        b.append(el("i"), `#${p.n}`); return b;
-      }));
-      root.querySelector(".bt__count")!.textContent = String(list.length);
-      if (list.length) {
-        const ds = list.map((p) => p.merged).sort(), a = day(ds[0]), z = day(ds[ds.length - 1]);
-        root.querySelector(".bt__span")!.textContent = a === z ? a : a.slice(a.indexOf(" ")) === z.slice(z.indexOf(" ")) ? `${a.split(" ")[0]} to ${z}` : `${a} to ${z}`;
-        const keep = touched && list.some((p) => p.n === cur) ? cur : list[list.length - 1].n;
-        show(keep, false);
-      }
-    }
-
-    trail.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".bt__pr"); if (b) { touched = true; show(+b.dataset.n!); } });
+    trail.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".bt__pr"); if (b) show(b); });
     trail.addEventListener("keydown", (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>(".bt__pr"); if (!b) return;
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
       e.preventDefault();
-      const all = [...trail.querySelectorAll<HTMLElement>(".bt__pr")], i = all.indexOf(b), next = all[i + d];
-      if (next) { touched = true; show(+next.dataset.n!); next.focus(); next.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      const all = [...trail.querySelectorAll<HTMLElement>(".bt__pr")], next = all[all.indexOf(b) + d];
+      if (next) { show(next); next.focus(); next.scrollIntoView({ block: "nearest", inline: "nearest" }); }
     });
-
-    const KEY = `bt:${repo}`;
-    const fresh = (() => { try { const c = JSON.parse(sessionStorage.getItem(KEY) || "null"); return c && Date.now() - c.at < 10 * 60e3 ? c.list : null; } catch { return null; } })();
-    if (fresh) render(fresh);
-    else fetch(`https://api.github.com/repos/${repo}/pulls?state=closed&per_page=100`, { headers: { Accept: "application/vnd.github+json" } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((list: { number: number; title: string; merged_at: string | null; html_url: string }[]) => {
-        const out = list.filter((p) => p.merged_at).map((p) => ({ n: p.number, title: p.title.replace(/^\d+\/\d+\s+/, ""), merged: p.merged_at!.slice(0, 10), url: p.html_url })).sort((a, b) => a.n - b.n);
-        if (!out.length) return;
-        // merge with the build's list, so a short or odd answer never hides PRs the page already showed
-        const all = new Map(prs.map((p) => [p.n, p]));
-        out.forEach((p) => all.set(p.n, p));
-        const merged = [...all.values()].sort((a, b) => a.n - b.n);
-        try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list: merged })); } catch {}
-        render(merged);
-      })
-      .catch(() => {}); // keep the list from the last build
   }
 </script>

@@ -11,7 +11,7 @@
 .card__meta { font-size: 13px; color: var(--blue); font-weight: 400; }
 .card__title { font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 .card__summary { color: var(--muted); }
-.card__tags { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.card__tags { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
 /* Case study page: context, problem, what I did, results, technologies */
 .study__icon { margin-top: 24px; width: 56px; height: 56px; }

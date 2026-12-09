@@ -79,7 +79,7 @@ import "../styles/hero-animation.css";
       const due = s.timers.filter((x) => x.at <= s.t); s.timers = s.timers.filter((x) => x.at > s.t); due.forEach((x) => x.fn());
       s.ticks.forEach((f) => f(dt));
     };
-    new IntersectionObserver(([e]) => (s.visible = e.isIntersecting)).observe(svg);
+    new IntersectionObserver(([e]) => { s.visible = e.isIntersecting; wake(); }).observe(svg);
     return s;
   }
   
@@ -312,11 +312,16 @@ import "../styles/hero-animation.css";
     new ResizeObserver(apply).observe(svg);
   }
   if (reduce.matches) sims.forEach((s) => s.say("Motion is reduced on this device, so the simulation is paused."));
-  let last = 0;
+  // The frame loop only runs while a simulation is on screen and motion is allowed, so an idle page costs nothing.
+  let last = 0, running = false;
+  const live = () => !reduce.matches && sims.some((s) => s.visible);
   function frame(t) {
+    if (!live()) { running = false; last = 0; return; }
     const dt = Math.min((t - (last || t)) / 1000, 0.05); last = t;
-    if (!reduce.matches) for (const s of sims) if (s.visible) s.step(dt);
+    for (const s of sims) if (s.visible) s.step(dt);
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  function wake() { if (!running && live()) { running = true; requestAnimationFrame(frame); } }
+  reduce.addEventListener("change", wake);
+  wake();
 </script>

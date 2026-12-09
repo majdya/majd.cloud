@@ -1,4 +1,8 @@
 /* Design tokens and base elements. Mobile first: base rules target small screens; min-width queries add layout for larger ones. */
+/* Fonts are self-hosted (latin subset, SIL Open Font License) so text never waits on a third-party origin.
+   Geologica is one variable file that covers every weight the site uses. */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/geologica-latin.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/martian-mono-400-latin.woff2") format("woff2"); }
 /* Themes. Every colour on the site comes from these tokens.
    Two roles carry meaning: --blue is structure (nodes, selected items, panels), --red is live and actionable (packets, buttons, current roles).
    The names stay "blue" and "red" for history; in each theme they hold that theme's structure and accent colours.
@@ -115,7 +119,7 @@ img, svg { max-width: 100%; }
 
 /* Technology chips */
 .chips { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi); }
+.chips li { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi); }
 
 /* Sections */
 .section { padding-block: 40px; }

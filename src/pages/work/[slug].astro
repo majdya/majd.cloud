@@ -13,7 +13,7 @@ const { profile } = await loadContent();
 ---
 <Base title={`${study.title} at ${study.name} | ${profile.name}`} description={study.summary}>
   <Nav name={profile.name} />
-  <main class="wrap">
+  <main id="main" class="wrap">
     <article class="prose study">
       <a href="/#work">All case studies</a>
       <span class="card__icon study__icon"><Icon name={study.icon} size={28} /></span>
