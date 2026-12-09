@@ -5,10 +5,11 @@ import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
+import BuildTrail from "../components/BuildTrail.astro";
 import { loadContent } from "../lib/content";
 import "../styles/case-studies.css";
 import "../styles/workflow.css";
-const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow } = await loadContent();
+const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [] } = await loadContent();
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 const links = [
@@ -87,6 +88,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies" }, ...lin
           ))}
         </ol>
       </div>
+      {siteRepo && <BuildTrail repo={siteRepo} notes={buildNotes} />}
     </section>
   </main>
   <footer id="contact" class="footer wrap">

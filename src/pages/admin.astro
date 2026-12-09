@@ -102,6 +102,13 @@ const isDev = import.meta.env.DEV;
       { key: "period", label: "When", kind: "text" },
       { key: "detail", label: "What", kind: "text", wide: true },
     ], blank: { name: "", period: "", detail: "" } },
+    { key: "buildNotes", title: "Build trail notes (the PR list itself comes from GitHub)", fields: [
+      { key: "pr", label: "PR number", kind: "text" },
+      { key: "title", label: "Short title", kind: "text" },
+      { key: "merged", label: "Merged", kind: "text", hint: "YYYY-MM-DD, used only if GitHub can't be reached" },
+      { key: "ai", label: "AI drafted", kind: "text", wide: true },
+      { key: "decided", label: "I decided", kind: "text", wide: true },
+    ], blank: { pr: "", title: "", merged: "", ai: "", decided: "" } },
     { key: "workflow", title: "How I work with AI", fields: [
       { key: "title", label: "Step", kind: "text" },
       { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
@@ -153,7 +160,7 @@ const isDev = import.meta.env.DEV;
       } else if (s.single) {
         fs.append(el("div", { className: "item" }, ...s.fields.map((f) => fieldInput(data[s.key], f))));
       } else {
-        const list: any[] = data[s.key];
+        const list: any[] = (data[s.key] ??= []);
         list.forEach((item, i) => {
           const move = (d: number) => { const j = i + d; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; dirty(); render(); };
           const tools = el("div", { className: "tools" },

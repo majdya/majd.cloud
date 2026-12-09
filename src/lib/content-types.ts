@@ -18,7 +18,12 @@ export interface CaseStudy {
 export interface Job { company: string; companyUrl: string; title: string; start: string; end: string; featured: boolean; highlights: string[] }
 export interface Education { name: string; detail: string; period: string }
 export interface Step { title: string; body: string; icon: string }
+/** What AI drafted and what I decided in one pull request of this site. The PR list itself comes from GitHub; a note adds the story. */
+export interface BuildNote { pr: number; title: string; merged: string; ai: string; decided: string }
 export interface Content {
   seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
   experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
+  /** owner/name of this site's repository; its merged PRs make the build trail. Empty hides the trail. */
+  siteRepo?: string;
+  buildNotes?: BuildNote[];
 }
