@@ -82,3 +82,35 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
   .xp__layer.is-flash .xp__t, .xp.is-go .xp__chips li, .xp.is-go .xp__ex, .xp__wire path.go { animation: none; }
   .xp__wire path.go { stroke: var(--blue); opacity: .5; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
+
+/* Narrow screens (below 900px): the tall stack gives way to one horizontal row of small slab tabs,
+   which scrolls sideways when it doesn't fit. Stack and explanation sit side by side from 600px. */
+.xp__tabs { display: none; }
+.xp > * { min-width: 0; }
+@media (max-width: 899px) {
+  .xp__iso { display: none; }
+  .xp__tabs { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px 4px; }
+  .xp__tabs::-webkit-scrollbar { display: none; }
+  .xp__tab { flex: 1 0 86px; scroll-snap-align: start; display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 8px 6px 9px; font: inherit; font-size: 12.5px; line-height: 1.2; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; cursor: pointer; white-space: nowrap; }
+  .xp__tab > span { display: inline-flex; align-items: center; gap: 4px; }
+  .xp__tab[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); font-weight: 600; }
+  .xp__tab:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .xp__tabslab { width: 46px; height: auto; display: block; transition: transform .3s cubic-bezier(.3, .7, .3, 1); }
+  .xp__tabslab polygon { stroke: var(--slab-line); stroke-width: 1.5; stroke-linejoin: round; }
+  .xp__tab[data-kind="rail"] polygon { stroke-dasharray: 4 3; }
+  .xp__tab[data-kind="base"] .xp__t { fill: var(--base-top); }
+  .xp__tab[data-kind="base"] .xp__l, .xp__tab[data-kind="base"] .xp__r { fill: var(--base-side); }
+  .xp.ai-on .xp__tab[data-ai]:not([aria-pressed="true"]) .xp__t { fill: var(--red-tint); }
+  .xp__tab[aria-pressed="true"] .xp__tabslab { transform: translateY(-3px); }
+  .xp__tab[aria-pressed="true"] polygon { stroke: var(--pick-r); }
+  .xp__tab[aria-pressed="true"] .xp__t { fill: var(--pick-top); }
+  .xp__tab[aria-pressed="true"] .xp__l { fill: var(--pick-l); }
+  .xp__tab[aria-pressed="true"] .xp__r { fill: var(--pick-r); }
+  .xp__tabspark { width: 10px; height: 10px; fill: var(--red); flex: none; display: none; }
+  .xp.ai-on .xp__tabspark { display: block; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .xp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 32px; align-items: start; }
+  .xp > .xp__band:first-of-type, .xp__aitoggle { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .xp__tabslab { transition: none; } }
