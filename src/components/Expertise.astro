@@ -3,6 +3,8 @@
 // The scope band is an isometric stack of slabs, cross-cutting layers dashed on top and
 // foundations dark at the base. Picking a slab slides it out toward the stack, and a signal
 // wire runs from it through the stack to the explanation, like a request through the hero.
+// The slabs above lift to open a gap, so the picked one slides straight out like a drawer
+// without passing through its neighbours.
 import type { Expertise, CaseStudy } from "../lib/content";
 import Icon from "./Icon.astro";
 import "../styles/expertise.css";
@@ -16,9 +18,11 @@ const order = [...all.filter((l) => l.crossCutting), ...all.filter((l) => !l.cro
 const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
 
 // geometry of the drawing, in viewBox units
-const CX = 240, W = 78, H = 39, T = 18, GAP = 44, DX = 54, DY = -27;
-const Y0 = 48 - DY;
-const VW = 382, VH = Y0 + GAP * (order.length - 1) + H + T + 16;
+// DX/DY: the drawer slide along the slab's right edge; LIFT: how far the slabs above rise
+const CX = 240, W = 78, H = 39, T = 18, GAP = 44, DX = 56, DY = 28, LIFT = 26;
+const Y0 = 48 + LIFT;
+const VW = 390, VH = Y0 + GAP * (order.length - 1) + H + T + DY + 12;
+const startK = order.findIndex((l) => l.i === start);
 const slabs = order.map((l, k) => {
   const y = Y0 + GAP * k, ly = y + T / 2;
   return {
@@ -30,9 +34,10 @@ const slabs = order.map((l, k) => {
     anchorY: y + T / 2 + DY,
   };
 });
-// paint bottom slab first so upper ones overlap it; the script moves the picked one last
+// paint bottom slab first so upper ones overlap it, as they would in 3D
 const painted = [...slabs].reverse();
-const OUT = `translate(${DX}px, ${DY}px)`;
+const OUT = `translate(${DX}px, ${DY}px)`, UP = `translate(0px, ${-LIFT}px)`;
+const pose = (k: number, pk: number) => (k === pk ? OUT : k < pk ? UP : "none");
 ---
 <div class="xp" data-reveal>
   <div class="xp__band">
@@ -44,8 +49,8 @@ const OUT = `translate(${DX}px, ${DY}px)`;
           data-kind={s.crossCutting ? "rail" : s.foundation ? "base" : "layer"}>
           <text x={CX - W - 46} y={s.ly + 5} text-anchor="end">{s.label}</text>
           <circle class="xp__dot" cx={CX - W - 34} cy={s.ly} r="5" />
-          <line class="xp__lead" x1={CX - W - 28} y1={s.ly} x2={CX - W - 6} y2={s.ly} />
-          <g class="xp__slab" style={s.i === start ? `transform:${OUT}` : undefined}>
+          <line class="xp__lead" x1={CX - W - 28} y1={s.ly} x2={CX - W - 14} y2={s.ly} />
+          <g class="xp__slab" style={`transform:${pose(s.k, startK)}`}>
             <polygon class="xp__l" points={s.left} />
             <polygon class="xp__r" points={s.right} />
             <polygon class="xp__t" points={s.top} />
@@ -80,18 +85,11 @@ const OUT = `translate(${DX}px, ${DY}px)`;
   </div>
   <svg class="xp__wire" aria-hidden="true"></svg>
 </div>
-<script define:vars={{ OUT }}>
+<script define:vars={{ OUT, UP }}>
   for (const root of document.querySelectorAll(".xp")) {
-    const svg = root.querySelector(".xp__iso");
     const wireEl = root.querySelector(".xp__wire");
     const layers = [...root.querySelectorAll(".xp__layer")];
     let cur = layers.find((g) => g.getAttribute("aria-pressed") === "true");
-
-    // paint order: bottom slab first, the picked one last so it lifts over its neighbours
-    const restack = () => {
-      [...layers].sort((a, b) => b.dataset.k - a.dataset.k).forEach((g) => svg.appendChild(g));
-      if (cur) svg.appendChild(cur);
-    };
 
     const drawWire = (animate) => {
       if (!cur || getComputedStyle(wireEl).display === "none") return;
@@ -115,12 +113,11 @@ const OUT = `translate(${DX}px, ${DY}px)`;
     const pick = (g) => {
       if (g === cur) return;
       cur = g;
-      restack();
-      void root.offsetWidth; // let the re-ordered slabs settle before they move, so the slide animates
+      const pk = +g.dataset.k;
       layers.forEach((x) => {
-        const on = x === g;
+        const on = x === g, k = +x.dataset.k;
         x.setAttribute("aria-pressed", String(on));
-        x.querySelector(".xp__slab").style.transform = on ? OUT : "none";
+        x.querySelector(".xp__slab").style.transform = on ? OUT : k < pk ? UP : "none";
         x.classList.remove("is-flash");
       });
       root.querySelectorAll("[data-xp]").forEach((p) => (p.hidden = p.dataset.xp !== g.dataset.i));
@@ -145,7 +142,6 @@ const OUT = `translate(${DX}px, ${DY}px)`;
       }
     });
 
-    restack();
     // the reveal moves the slabs into place; redraw once they land
     root.addEventListener("transitionend", (e) => { if (e.target.classList?.contains("rv")) drawWire(false); });
     const ro = new ResizeObserver(() => drawWire(false));
