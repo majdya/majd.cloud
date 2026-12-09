@@ -8,6 +8,13 @@
 .sim__cap { display: flex; gap: 12px; align-items: flex-start; margin: 0; font-size: 17px; line-height: 1.5; height: 3em; overflow: hidden; }
 .sim__cap .n { font: 13px/1.95 var(--mono); color: var(--red); flex: none; width: 6.5em; }
 @media (max-width: 600px) { .sim__cap { font-size: 16px; height: 4.5em; } }
+.sim__track { display: flex; gap: 12px; align-items: flex-start; }
+.sim__track .sim__cap { flex: 1; }
+.sim__steps { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.sim__steps button { font: 12px var(--mono); width: 40px; height: 38px; border: 0; border-radius: 7px; background: none; color: var(--ink); cursor: pointer; }
+.sim__steps button:hover { background: var(--blue-tint); }
+.sim__steps [data-step="play"] { color: var(--red); }
+@media (max-width: 600px) { .sim__track { flex-direction: column-reverse; gap: 8px; } }
 .sim__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .sim__seg { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
 .sim__seglabel { font-size: 14px; color: var(--muted); padding: 0 8px 0 6px; }
