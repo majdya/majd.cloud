@@ -6,7 +6,7 @@
 
 /* scope: slabs drawn in SVG, labels on the left so the picked slab can slide toward the stack */
 /* slab palette: a soft grey-blue, lighter than the site blue so the stack stays calm */
-.xp { --slab-line: #7f95c4; --slab-top: #ffffff; --slab-l: #e6ebf4; --slab-r: #cdd6e8; --pick-top: #7c97d6; --pick-l: #6580c2; --pick-r: #5069a8; }
+.xp { --slab-line: #7f95c4; --slab-top: #ffffff; --slab-l: #e6ebf4; --slab-r: #cdd6e8; --pick-top: var(--blue); --pick-l: color-mix(in srgb, var(--blue) 75%, #000); --pick-r: color-mix(in srgb, var(--blue) 55%, #000); }
 .xp__iso { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; overflow: visible; }
 .xp__layer { cursor: pointer; }
 .xp__layer:focus { outline: none; }
