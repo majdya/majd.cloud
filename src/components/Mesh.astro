@@ -3,7 +3,7 @@ import "../styles/hero-animation.css";
 // Hero: one request moving left to right through the layers of a system (UI, APIs, distributed systems, cloud).
 // A guided request stops at each part with a caption, alternating a read (cache miss, then fill) and a write
 // (queue, worker, database, live update). Background traffic flows around it. Visitors can change the traffic,
-// fail a worker, flush the cache and tap any part. Red is traffic and anything live; blue is infrastructure.
+// fail a worker, flush the cache and tap any part. Blue is infrastructure and background traffic; red is the one request being tracked.
 // Everything is simulated, pauses when off screen, and stops under reduced motion.
 ---
 <figure class="sim">
@@ -169,7 +169,7 @@ import "../styles/hero-animation.css";
     });
     lab.q = P.qlab; lab.w = L.wlab ? T(L.wlab.x, L.wlab.y, "workers", "lbl", s.mid) : null;
     P.W.forEach((w) => s.line(w.p, db));
-    const reply = (m) => { m.el.setAttribute("class", m.hero ? "pk hero b" : "pk b dim"); s.path(m, [sv, gw, m.c], null, 300); };
+    const reply = (m) => { m.el.setAttribute("class", m.hero ? "pk hero" : "pk dim"); s.path(m, [sv, gw, m.c], null, 300); };
     const RATE = { low: 2, normal: 4.5, spike: 11 };
     emitter(s, () => RATE[load], () => {
       const c = pick(C), m = s.dot(c, "pk dim", 3.5); m.c = c;
