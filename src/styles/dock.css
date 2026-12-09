@@ -1,0 +1,15 @@
+/* Floating dock: a vertical bar, bottom right, with Contact (red, the action) above back-to-top. Clear of the iPhone home bar. Theme tokens only. */
+.dock { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9; display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s; }
+.dock.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s; }
+@media (min-width: 720px) { .dock { right: 24px; bottom: 24px; } }
+.dock a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; }
+.dock__contact { max-height: 44px; overflow: hidden; color: var(--on-red); background: linear-gradient(180deg, color-mix(in srgb, var(--red) 88%, #fff), var(--red)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -8px color-mix(in srgb, var(--red) 70%, transparent); transition: max-height .3s var(--ease), opacity .2s, transform .2s var(--ease); }
+.dock__contact:hover { color: var(--on-red); background: linear-gradient(180deg, color-mix(in srgb, var(--red-hover) 88%, #fff), var(--red-hover)); transform: scale(1.05); }
+.dock__sep { width: 24px; height: 1px; margin: 4px 0; background: var(--line); transition: margin .3s var(--ease), opacity .2s; }
+.dock__top { color: var(--ink); transition: color .2s, background-color .2s; }
+.dock__top:hover { color: var(--red); background: var(--bg); }
+.dock a:focus-visible { outline-offset: 2px; border-radius: 50%; }
+/* contact form on screen: fold the Contact button away, keep the arrow */
+.dock.is-compact .dock__contact { max-height: 0; opacity: 0; pointer-events: none; }
+.dock.is-compact .dock__sep { margin: 0; opacity: 0; height: 0; }
+@media (prefers-reduced-motion: reduce) { .dock, .dock.is-on, .dock a, .dock__sep { transition: none; transform: none; } }
