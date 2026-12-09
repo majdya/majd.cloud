@@ -280,11 +280,11 @@ import "../styles/hero-animation.css";
   }
 
   const L = {
-    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }, { name: "On call", x0: 304, w: 374, y0: 446, h: 98, keys: ["logs", "ai"] }],
+    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }, { name: "On call", x0: 2, w: 676, y0: 448, h: 98, keys: ["logs", "ai"] }],
     clients: [{ k: "web", name: "web", x: 46, y: 150 }, { k: "mobile", name: "mobile", x: 46, y: 290, phone: true }],
     gw: { x: 160, y: 220 }, sv: { x: 255, y: 220 }, redis: { x: 380, y: 100 }, db: { x: 627, y: 100 }, q: { x: 380, y: 330 },
     ws: [235, 290, 345, 400].map((y) => ({ x: 485, y })), wlab: { x: 485, y: 208 },
-    logs: { x: 400, y: 502 }, ai: { x: 580, y: 502 },
+    logs: { x: 250, y: 506 }, ai: { x: 430, y: 506 },
     gwly: 34, svly: 30,
   };
   const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); return s; });
