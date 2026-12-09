@@ -35,6 +35,18 @@
 .xp__layer.is-flash .xp__t { animation: xp-flash .9s; }
 @keyframes xp-flash { 0%, 35% { fill: var(--red); } }
 
+/* AI marks: a red spark replaces the lead line, unpicked AI slabs get a faint red top, and the panel gains a "With AI" note */
+.xp__aitoggle { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 15px; font-weight: 400; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
+.xp__aitoggle[aria-pressed="true"] { background: var(--red); color: #fff; }
+.xp__aitoggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.xp__spark { fill: var(--red); opacity: 0; transition: opacity .3s; }
+.xp.ai-on .xp__spark { opacity: 1; }
+.xp.ai-on .xp__layer[data-ai] .xp__lead { opacity: 0; }
+.xp.ai-on .xp__layer[data-ai]:not([aria-pressed="true"]) .xp__t { fill: #fbe3e5; }
+.xp__withai { display: none; margin-top: 14px !important; padding-top: 12px; border-top: 1.5px dashed var(--red); }
+.xp.ai-on .xp__withai { display: block; }
+.xp__withai b { color: var(--red); font-weight: 600; }
+
 /* stack: the tools for the picked layer */
 .xp__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .xp__chips[hidden], .xp__ex[hidden] { display: none; }
@@ -67,7 +79,7 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
 @keyframes xp-rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp__slab { transition: none; }
+  .xp__slab, .xp__spark { transition: none; }
   .xp__layer.is-flash .xp__t, .xp.is-go .xp__chips li, .xp.is-go .xp__ex, .xp__wire path.go { animation: none; }
   .xp__wire path.go { stroke: var(--blue); opacity: .5; stroke-dasharray: none; stroke-dashoffset: 0; }
 }

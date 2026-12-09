@@ -31,6 +31,7 @@
         "Flutter"
       ],
       "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
+      "ai": "AI drafts components and tests from a written spec, and I review every diff.",
       "crossCutting": false,
       "icon": "screen",
       "foundation": false
@@ -48,6 +49,7 @@
         "REST"
       ],
       "proof": "Services behind real-time fleet management and routing at HAAT; Python microservices at Lynxight",
+      "ai": "AI scaffolds endpoints and test cases. I own the design and the review.",
       "crossCutting": false,
       "icon": "server",
       "foundation": false
@@ -63,6 +65,7 @@
         "Redis"
       ],
       "proof": "Event-driven pipelines from IoT gateways and delivery operations to live dashboards",
+      "ai": "",
       "crossCutting": false,
       "icon": "stream",
       "foundation": false
@@ -78,6 +81,7 @@
         "InfluxDB"
       ],
       "proof": "Time-series sensor data at Feelit; SQL tuned for near real-time analytics at Lynxight",
+      "ai": "",
       "crossCutting": false,
       "icon": "database",
       "foundation": false
@@ -93,6 +97,7 @@
         "Azure Functions"
       ],
       "proof": "The platform everything else runs on: services on Azure and Kubernetes at HAAT, defined as code in Terraform, and serverless ingestion on Azure Functions at Feelit.",
+      "ai": "I built the AI infrastructure an analytics team runs its workloads on.",
       "crossCutting": false,
       "icon": "cloud",
       "foundation": false
@@ -107,6 +112,7 @@
         "CI/CD"
       ],
       "proof": "Monitoring, pipelines and performance work on every platform I've run",
+      "ai": "I analyse production logs with AI to group errors and speed up triage, then confirm the cause in metrics and traces.",
       "crossCutting": true,
       "icon": "pulse",
       "foundation": false

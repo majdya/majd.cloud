@@ -4,6 +4,7 @@
 // foundations dark at the base. Picking a slab slides it out toward the stack, and a signal
 // wire runs from it through the stack to the explanation, like a request through the hero.
 // The picked slab slides straight out along its right edge, like a drawer; the rest stay put.
+// Layers with an `ai` line get a red spark beside their label and a "With AI" note; a switch hides both.
 import type { Expertise, CaseStudy } from "../lib/content";
 import Icon from "./Icon.astro";
 import "../styles/expertise.css";
@@ -36,18 +37,23 @@ const slabs = order.map((l, k) => {
 // paint bottom slab first so upper ones overlap it, as they would in 3D
 const painted = [...slabs].reverse();
 const OUT = `translate(${DX}px, ${DY}px)`;
+const anyAI = layers.some((l) => l.ai?.trim());
+// a four-point spark, centred on the label's lead line
+const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 7} ${y}L${x + 2} ${y + 2}L${x} ${y + 7}L${x - 2} ${y + 2}L${x - 7} ${y}L${x - 2} ${y - 2}Z`;
 ---
-<div class="xp" data-reveal>
+<div class={anyAI ? "xp ai-on" : "xp"} data-reveal>
+  {anyAI && <button type="button" class="xp__aitoggle" aria-pressed="true">Showing where AI helps</button>}
   <div class="xp__band">
     <p class="xp__h">Scope</p>
     <svg class="xp__iso" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="Areas of expertise, drawn as the layers of a platform">
       {painted.map((s) => (
         <g class="xp__layer rv rv--drop" role="button" tabindex="0" style={`--i:${order.length - s.k}`}
           data-i={s.i} data-k={s.k} aria-pressed={s.i === start ? "true" : "false"} aria-controls="xp-stack xp-detail" aria-label={s.category}
-          data-kind={s.crossCutting ? "rail" : s.foundation ? "base" : "layer"}>
+          data-kind={s.crossCutting ? "rail" : s.foundation ? "base" : "layer"} data-ai={s.ai?.trim() ? "" : undefined}>
           <text x={CX - W - 46} y={s.ly + 5} text-anchor="end">{s.label}</text>
           <circle class="xp__dot" cx={CX - W - 34} cy={s.ly} r="5" />
           <line class="xp__lead" x1={CX - W - 28} y1={s.ly} x2={CX - W - 14} y2={s.ly} />
+          {s.ai?.trim() && <path class="xp__spark" d={spark(CX - W - 20, s.ly)} />}
           <g class="xp__slab" style={s.k === startK ? `transform:${OUT}` : undefined}>
             <polygon class="xp__l" points={s.left} />
             <polygon class="xp__r" points={s.right} />
@@ -74,6 +80,7 @@ const OUT = `translate(${DX}px, ${DY}px)`;
         <div class="xp__ex" data-xp={i} hidden={i !== start}>
           <h3><Icon name={l.icon} size={22} />{l.category}</h3>
           <p>{l.proof}</p>
+          {l.ai?.trim() && <p class="xp__withai"><b>With AI.</b> {l.ai}</p>}
           {used.length > 0 && (
             <p class="xp__used">See it in {used.map((c, k) => <>{k > 0 && (k === used.length - 1 ? " and " : ", ")}<a href={`/work/${c.slug}`}>{c.name}</a></>)}</p>
           )}
@@ -88,6 +95,14 @@ const OUT = `translate(${DX}px, ${DY}px)`;
     const wireEl = root.querySelector(".xp__wire");
     const layers = [...root.querySelectorAll(".xp__layer")];
     let cur = layers.find((g) => g.getAttribute("aria-pressed") === "true");
+    const aiBtn = root.querySelector(".xp__aitoggle");
+    aiBtn?.addEventListener("click", () => {
+      const on = !root.classList.contains("ai-on");
+      root.classList.toggle("ai-on", on);
+      aiBtn.setAttribute("aria-pressed", String(on));
+      aiBtn.textContent = on ? "Showing where AI helps" : "Show where AI helps";
+      drawWire(false);
+    });
 
     const drawWire = (animate) => {
       if (!cur || getComputedStyle(wireEl).display === "none") return;
