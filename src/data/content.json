@@ -419,6 +419,34 @@
       "merged": "2026-12-09",
       "ai": "Three concepts, a combined one, then the build",
       "decided": "Combine two of the concepts. The picked slab slides out like a drawer, with no overlap."
+    },
+    {
+      "pr": 15,
+      "title": "AI in the expertise stack",
+      "merged": "2026-12-09",
+      "ai": "Two ways to show AI in the stack, then the build",
+      "decided": "Mark only the layers where AI is really part of the work. Messaging and Data stay unmarked."
+    },
+    {
+      "pr": 16,
+      "title": "This build trail",
+      "merged": "2026-12-09",
+      "ai": "Eight prototypes across four AI ideas, then this trail",
+      "decided": "Load the PR list from GitHub on page load, so it's always current."
+    },
+    {
+      "pr": 17,
+      "title": "Log triage demo",
+      "merged": "2026-12-09",
+      "ai": "Sample incidents and a triage write-up for each",
+      "decided": "A recorded demo instead of a live chat: no running cost and nothing to abuse."
+    },
+    {
+      "pr": 18,
+      "title": "AI on call in the hero",
+      "merged": "2026-12-09",
+      "ai": "The on-call lane and its error flow",
+      "decided": "Show AI where I use it in production, reading logs when something breaks. A person still confirms."
     }
   ],
   "triage": [
