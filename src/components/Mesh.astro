@@ -7,7 +7,7 @@ import "../styles/hero-animation.css";
 // Everything is simulated, pauses when off screen, and stops under reduced motion.
 ---
 <figure class="sim">
-  <svg class="mesh" viewBox="0 0 600 440" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud"></svg>
+  <svg class="mesh" viewBox="0 0 680 440" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud"></svg>
   <p class="sim__cap" aria-live="polite"><span class="n"></span><span class="t"></span></p>
   <div class="sim__controls">
     <div class="sim__seg" role="group" aria-label="Traffic">
@@ -221,10 +221,10 @@ import "../styles/hero-animation.css";
   }
 
   const L = {
-    bands: [{ name: "UI", x0: 2, w: 84, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 96, w: 186, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 292, w: 214, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 516, w: 82, y0: 2, h: 436, keys: ["db"] }],
-    clients: [{ k: "web", name: "web", x: 45, y: 150 }, { k: "mobile", name: "mobile", x: 45, y: 290, phone: true }],
-    gw: { x: 150, y: 220 }, sv: { x: 245, y: 220 }, redis: { x: 352, y: 100 }, db: { x: 554, y: 100 }, q: { x: 352, y: 330 },
-    ws: [235, 290, 345, 400].map((y) => ({ x: 450, y })), wlab: { x: 450, y: 208 },
+    bands: [{ name: "UI", x0: 2, w: 88, y0: 2, h: 436, keys: ["web", "mobile"] }, { name: "APIs", x0: 100, w: 194, y0: 2, h: 436, keys: ["gw", "sv"] }, { name: "Distributed systems", x0: 304, w: 262, y0: 2, h: 436, keys: ["redis", "q", "w"] }, { name: "Cloud", x0: 576, w: 102, y0: 2, h: 436, keys: ["db"] }],
+    clients: [{ k: "web", name: "web", x: 46, y: 150 }, { k: "mobile", name: "mobile", x: 46, y: 290, phone: true }],
+    gw: { x: 160, y: 220 }, sv: { x: 255, y: 220 }, redis: { x: 380, y: 100 }, db: { x: 627, y: 100 }, q: { x: 380, y: 330 },
+    ws: [235, 290, 345, 400].map((y) => ({ x: 485, y })), wlab: { x: 485, y: 208 },
     gwly: 34, svly: 30,
   };
   const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); return s; });
