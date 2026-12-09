@@ -1,0 +1,68 @@
+---
+// Log triage demo: pick a sample incident, press Triage, and the raw lines are grouped, a likely cause
+// is named and the next check suggested. The logs are synthetic and the triage was written ahead of
+// time, so nothing is sent to a model from the page and it costs nothing to run.
+import type { TriageIncident } from "../lib/content";
+import "../styles/log-triage.css";
+interface Props { incidents: TriageIncident[] }
+const { incidents } = Astro.props;
+const first = incidents[0];
+---
+<div class="lt" data-reveal>
+  <script type="application/json" class="lt__data" set:html={JSON.stringify(incidents).replace(/</g, "\\u003c")} />
+  <h3>How I read logs with AI</h3>
+  <p class="lt__lede">Pick an incident and press Triage. The lines are grouped, a likely cause is named and the next check is suggested. Then a person confirms it before anyone acts.</p>
+  <div class="lt__bar">
+    <div class="lt__pick" role="group" aria-label="Sample incident">
+      {incidents.map((x, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? "true" : "false"}>{x.name}</button>)}
+    </div>
+    <button type="button" class="lt__go">Triage</button>
+  </div>
+  <div class="lt__grid">
+    <pre class="lt__raw" tabindex="0" aria-label="Raw log lines">{first.lines.map((l) => <span>{l.text}</span>)}</pre>
+    <div class="lt__out" aria-live="polite"><p class="lt__empty">Raw logs on the left. Press Triage to group them.</p></div>
+  </div>
+  <p class="lt__foot">Synthetic sample logs, triaged ahead of time to show the workflow. Nothing is sent to a model from this page.</p>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".lt")) {
+    type Inc = { name: string; lines: { text: string; group: number }[]; groups: { title: string; body: string }[]; cause: string; next: string; confirm: string };
+    const data: Inc[] = JSON.parse(root.querySelector(".lt__data")!.textContent || "[]");
+    const raw = root.querySelector<HTMLElement>(".lt__raw")!, out = root.querySelector<HTMLElement>(".lt__out")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    let cur = 0, timers: number[] = [];
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    const at = (ms: number, f: () => void) => timers.push(window.setTimeout(f, reduce ? 0 : ms));
+    const empty = (t: string) => out.replaceChildren(el("p", "lt__empty", t));
+
+    function load(i: number) {
+      stop(); cur = i;
+      root.querySelectorAll(".lt__pick button").forEach((b) => b.setAttribute("aria-pressed", String(+(b as HTMLElement).dataset.i! === i)));
+      raw.replaceChildren(...data[i].lines.map((l) => el("span", "", l.text)));
+      empty("Raw logs on the left. Press Triage to group them.");
+    }
+    function triage() {
+      stop();
+      const x = data[cur], spans = [...raw.children];
+      spans.forEach((s) => (s.className = ""));
+      empty(`Reading ${x.lines.length} lines…`);
+      x.lines.forEach((l, k) => at(150 + k * 90, () => (spans[k].className = `g${Math.min(l.group, 2)}`)));
+      const t0 = 300 + x.lines.length * 90;
+      at(t0, () => out.replaceChildren());
+      x.groups.forEach((g, k) => at(t0 + k * 350, () => {
+        const n = x.lines.filter((l) => l.group === k).length;
+        const box = el("div", `lt__grp g${Math.min(k, 2)}`), h = el("h4", "", g.title);
+        h.append(el("span", "", `${n} line${n === 1 ? "" : "s"}`));
+        box.append(h, el("p", "", g.body)); out.append(box);
+      }));
+      at(t0 + x.groups.length * 350, () => {
+        const v = el("div", "lt__verdict");
+        for (const [k, t] of [["Likely cause:", x.cause], ["Check next:", x.next], ["Then confirm", x.confirm]]) { v.append(el("b", "", k), ` ${t} `); }
+        out.append(v);
+      });
+    }
+    root.querySelector(".lt__pick")!.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button"); if (b) load(+b.dataset.i!); });
+    root.querySelector(".lt__go")!.addEventListener("click", triage);
+  }
+</script>

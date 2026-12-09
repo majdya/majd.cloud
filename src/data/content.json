@@ -420,5 +420,193 @@
       "ai": "Three concepts, a combined one, then the build",
       "decided": "Combine two of the concepts. The picked slab slides out like a drawer, with no overlap."
     }
+  ],
+  "triage": [
+    {
+      "name": "Queue backing up",
+      "lines": [
+        {
+          "text": "14:02:11 WARN  worker-2  job 8812 exceeded 30s, retrying",
+          "group": 0
+        },
+        {
+          "text": "14:02:11 INFO  gateway   POST /orders 202 41ms",
+          "group": 2
+        },
+        {
+          "text": "14:02:12 WARN  worker-2  job 8815 exceeded 30s, retrying",
+          "group": 0
+        },
+        {
+          "text": "14:02:13 INFO  gateway   GET /orders/8790 200 12ms",
+          "group": 2
+        },
+        {
+          "text": "14:02:14 ERROR worker-2  db timeout after 5000ms (pool 20/20 in use)",
+          "group": 0
+        },
+        {
+          "text": "14:02:14 WARN  queue     orders depth 340 (was 12)",
+          "group": 1
+        },
+        {
+          "text": "14:02:15 INFO  worker-1  job 8816 done 210ms",
+          "group": 2
+        },
+        {
+          "text": "14:02:16 ERROR worker-2  db timeout after 5000ms (pool 20/20 in use)",
+          "group": 0
+        },
+        {
+          "text": "14:02:17 WARN  queue     orders depth 512",
+          "group": 1
+        },
+        {
+          "text": "14:02:18 INFO  scaler    starting spare worker-4",
+          "group": 1
+        }
+      ],
+      "groups": [
+        {
+          "title": "worker-2 can't get a database connection",
+          "body": "Timeouts and retries all come from one worker. Its connection pool is full."
+        },
+        {
+          "title": "The queue is growing",
+          "body": "Depth went from 12 to 512 in a few seconds, and a spare worker is starting."
+        },
+        {
+          "title": "Normal traffic",
+          "body": "The gateway and worker-1 look healthy."
+        }
+      ],
+      "cause": "worker-2 is holding database connections, so its jobs time out and retry.",
+      "next": "long-running queries from worker-2, and its last deploy.",
+      "confirm": "in the database metrics before restarting it."
+    },
+    {
+      "name": "Cache flushed",
+      "lines": [
+        {
+          "text": "09:40:00 INFO  ops       cache flush requested",
+          "group": 1
+        },
+        {
+          "text": "09:40:01 INFO  api       GET /menu/41 cache miss",
+          "group": 1
+        },
+        {
+          "text": "09:40:01 INFO  api       GET /menu/41 cache miss",
+          "group": 1
+        },
+        {
+          "text": "09:40:01 INFO  api       GET /menu/41 cache miss",
+          "group": 1
+        },
+        {
+          "text": "09:40:02 WARN  db        42 concurrent reads on menu_items",
+          "group": 0
+        },
+        {
+          "text": "09:40:02 INFO  gateway   GET /menu/41 200 880ms",
+          "group": 2
+        },
+        {
+          "text": "09:40:03 WARN  db        57 concurrent reads on menu_items",
+          "group": 0
+        },
+        {
+          "text": "09:40:03 WARN  api       p95 latency 1.2s",
+          "group": 0
+        },
+        {
+          "text": "09:40:05 INFO  api       GET /menu/41 cache hit",
+          "group": 2
+        },
+        {
+          "text": "09:40:05 INFO  gateway   GET /menu/41 200 9ms",
+          "group": 2
+        }
+      ],
+      "groups": [
+        {
+          "title": "The database is hit with identical reads",
+          "body": "Many requests for the same menu reach the database at once."
+        },
+        {
+          "title": "The cache was emptied",
+          "body": "A manual flush, then a wave of misses on one hot key."
+        },
+        {
+          "title": "Recovering",
+          "body": "Hits return about 5 seconds later and latency drops."
+        }
+      ],
+      "cause": "a cache stampede after the manual flush.",
+      "next": "whether hot keys refill behind a lock or refresh early.",
+      "confirm": "it was a one-off by looking at the flush history."
+    },
+    {
+      "name": "Bad deploy",
+      "lines": [
+        {
+          "text": "17:15:30 INFO  deploy    api v2.14.0 rolling out (1/3)",
+          "group": 1
+        },
+        {
+          "text": "17:15:42 ERROR api-a     NullReferenceException in CourierMapper.Map",
+          "group": 0
+        },
+        {
+          "text": "17:15:42 INFO  gateway   POST /assign 500 18ms",
+          "group": 0
+        },
+        {
+          "text": "17:15:43 INFO  gateway   POST /assign 200 35ms",
+          "group": 2
+        },
+        {
+          "text": "17:15:44 ERROR api-a     NullReferenceException in CourierMapper.Map",
+          "group": 0
+        },
+        {
+          "text": "17:15:45 INFO  deploy    api v2.14.0 rolling out (2/3)",
+          "group": 1
+        },
+        {
+          "text": "17:15:51 ERROR api-b     NullReferenceException in CourierMapper.Map",
+          "group": 0
+        },
+        {
+          "text": "17:15:51 INFO  gateway   POST /assign 500 21ms",
+          "group": 0
+        },
+        {
+          "text": "17:15:52 INFO  gateway   POST /assign 200 33ms",
+          "group": 2
+        },
+        {
+          "text": "17:15:53 WARN  deploy    error rate 31% on new pods",
+          "group": 1
+        }
+      ],
+      "groups": [
+        {
+          "title": "One exception, only on new pods",
+          "body": "Every 500 is the same NullReferenceException in CourierMapper.Map, on pods running v2.14.0."
+        },
+        {
+          "title": "The rollout is still going",
+          "body": "Two of three pods are updated, and the error rate is climbing."
+        },
+        {
+          "title": "Old pods are fine",
+          "body": "Requests to the old version still succeed."
+        }
+      ],
+      "cause": "v2.14.0 breaks courier assignment when a field is missing.",
+      "next": "pause the rollout and diff CourierMapper.",
+      "confirm": "with a trace of a failing request before rolling back."
+    }
   ]
 }
