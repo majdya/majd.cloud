@@ -1,10 +1,9 @@
 ---
 interface Props { name: string }
 const { name } = Astro.props;
-// Colour themes. "auto" follows the browser (Ink when light, Midnight when dark); the others are a saved override.
+// Colour themes. Ink is the default for everyone; picking another one saves it in this browser.
 const themes = [
-  { id: "auto", name: "Auto", note: "Follows your browser", sw: ["#f4f3ef", "#26355e", "#121822", "#7d93ff"] },
-  { id: "light", name: "Ink", note: "Light", sw: ["#f4f3ef", "#26355e", "#c93b25"] },
+  { id: "light", name: "Ink", note: "Default", sw: ["#f4f3ef", "#26355e", "#c93b25"] },
   { id: "dark", name: "Midnight", note: "Dark", sw: ["#121822", "#7d93ff", "#ff6a5c"] },
   { id: "brass", name: "Navy & Brass", note: "Light", sw: ["#f4f1ea", "#1c3355", "#96651a"] },
   { id: "copper", name: "Forest & Copper", note: "Light", sw: ["#f1f2ee", "#1f4a3c", "#b04a2a"] },
@@ -38,16 +37,16 @@ const themes = [
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Theme picker: the choice is saved in this browser; "auto" clears it so the browser's setting applies again.
+  // Theme picker: the choice is saved in this browser; picking Ink clears it, since Ink is the default.
   const picker = document.querySelector<HTMLDetailsElement>(".theme");
   const picks = document.querySelectorAll<HTMLButtonElement>("[data-theme-pick]");
-  const current = () => document.documentElement.dataset.theme || "auto";
+  const current = () => document.documentElement.dataset.theme || "light";
   const mark = () => picks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themePick === current())));
   picks.forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.themePick!;
-    if (id === "auto") delete document.documentElement.dataset.theme;
+    if (id === "light") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = id;
-    try { id === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", id); } catch {}
+    try { id === "light" ? localStorage.removeItem("theme") : localStorage.setItem("theme", id); } catch {}
     mark();
     if (picker) picker.open = false;
   }));

@@ -462,7 +462,7 @@
       "title": "Colour themes",
       "merged": "2026-12-09",
       "ai": "Four palettes previewed on the real site, then every colour moved into theme tokens",
-      "decided": "Follow the browser: Ink when light, Midnight when dark. Keep Navy & Brass and Forest & Copper as extras in a picker."
+      "decided": "Ink for every visitor. Midnight, Navy & Brass and Forest & Copper as options in a picker."
     }
   ],
   "triage": [

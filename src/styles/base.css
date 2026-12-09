@@ -2,7 +2,7 @@
 /* Themes. Every colour on the site comes from these tokens.
    Two roles carry meaning: --blue is structure (nodes, selected items, panels), --red is live and actionable (packets, buttons, current roles).
    The names stay "blue" and "red" for history; in each theme they hold that theme's structure and accent colours.
-   With no saved choice the site follows the browser: Ink (light) or Midnight (dark). Brass and Copper are extra light themes. */
+   Ink is the default for every visitor. Midnight (dark), Navy & Brass and Forest & Copper are picked in the nav. */
 :root, [data-theme="light"] {
   color-scheme: light;
   --bg: #f4f3ef;
@@ -52,18 +52,7 @@
   --slab-line: #86a094; --slab-l: #e7ece8; --slab-r: #cfd9d3; --base-side: #1d2b25;
   --code-fg: #cfd9d3; --code-dim: #86a094; --shadow: rgba(15, 26, 22, 0.16);
 }
-/* Midnight: the dark theme, used when the browser prefers dark and nothing else was picked */
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
-  color-scheme: dark;
-  --bg: #121822; --surface: #19202d; --ink: #e7ebf1; --muted: #8f99a8; --line: #2c374b;
-  --blue: #7d93ff; --blue-tint: #1f2947; --red: #ff6a5c; --red-hover: #ff8a7f; --red-tint: #3a1d1f;
-  --on-blue: #0b0f15; --on-red: #0b0f15; --nav-bg: rgba(18, 24, 34, 0.85); --lay: #1c2433;
-  --slab-line: #4a5878; --slab-top: #212a3c; --slab-l: #1a2232; --slab-r: #141b28; --base-top: #2a3550; --base-side: #1c2538;
-  --code-bg: #0c1018; --code-fg: #b8c2d3; --code-dim: #4a5878; --shadow: rgba(0, 0, 0, 0.5);
-  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --elev-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 24px 48px -18px rgba(0, 0, 0, 0.75);
-  --hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-} }
+/* Midnight: the dark theme, only when picked */
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #121822; --surface: #19202d; --ink: #e7ebf1; --muted: #8f99a8; --line: #2c374b;
