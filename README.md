@@ -87,6 +87,6 @@ To read it, open Supabase > Table editor:
 | `visit_log` | every view, newest first, Israel time |
 | `visitor_orgs` | one line per network: views, IPs, cities, tags, last seen (bots left out) |
 
-Row level security lets the site's publishable key insert rows only, never read them. Rows older than 12 months are deleted nightly (pg_cron job `visits-retention`). Deploy previews and `npm run dev` log nothing. Settings are at the top of the edge function. The [privacy page](src/pages/privacy.astro) describes all of this; keep it in step.
+It needs one setting: in Netlify > Site configuration > Environment variables, add `VISITS_SUPABASE_KEY` (a Supabase publishable key, from Project Settings > API Keys) and redeploy. Row level security lets that key insert rows only, never read them, and it stays out of the repo so nobody can post fake visits. Rows older than 12 months are deleted nightly (pg_cron job `visits-retention`). Deploy previews and `npm run dev` log nothing. Settings are at the top of the edge function. The [privacy page](src/pages/privacy.astro) describes all of this; keep it in step.
 
 **Tagged links are the reliable signal.** An IP usually shows only an internet provider, so send a different link to each company or recruiter, such as `https://www.majd.cloud/?ref=acme`, and look for `acme` in the `tag` column.

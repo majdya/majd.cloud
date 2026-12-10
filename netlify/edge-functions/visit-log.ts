@@ -4,10 +4,11 @@
 // and the IP's network owner and reverse-DNS host from IPinfo. Nothing is added to the page, so the
 // browser makes no extra request. See /privacy for what visitors are told.
 //
-// Settings (Netlify > Site configuration > Environment variables, optional):
+// Settings (Netlify > Site configuration > Environment variables, scope Functions):
+//   VISITS_SUPABASE_KEY  required: a Supabase publishable key. Row level security lets it only INSERT
+//                        into public.visits, never read. Kept out of the repo so strangers can't post
+//                        fake visits. Without it nothing is logged.
 //   VISITS_SUPABASE_URL  defaults to the majd-cloud project
-//   VISITS_SUPABASE_KEY  publishable key; defaults to the one below. It can only INSERT into
-//                        public.visits (row level security), never read, so it is safe in a public repo.
 //   IPINFO_TOKEN         free IPinfo token for higher limits; without one the public API is used.
 //   VISITS_HOSTS         comma-separated hosts to log, defaults to www.majd.cloud,majd.cloud.
 
@@ -16,7 +17,6 @@ interface Geo { city?: string; country?: { code?: string; name?: string }; subdi
 interface Context { ip: string; geo: Geo; waitUntil(p: Promise<unknown>): void }
 
 const SUPABASE_URL = "https://yneacvfafqeqoriosidr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Sl4GXI-OZJfz-n3si542qw_U6vSnCXm";
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|skype|curl|wget|python|go-http|java\/|node-fetch|axios|headless|lighthouse|pingdom|uptime|monitor|scan/i;
 
 const env = (k: string) => { try { return Netlify.env.get(k) || undefined; } catch { return undefined; } };
@@ -37,6 +37,7 @@ async function log(request: Request, context: Context) {
   const h = request.headers;
   const q = url.searchParams;
   const ua = h.get("user-agent");
+  if (!env("VISITS_SUPABASE_KEY")) return console.error("visit-log: VISITS_SUPABASE_KEY is not set");
   const info = await ipinfo(context.ip);
   const row = {
     path: cut(url.pathname, 512),
@@ -66,7 +67,7 @@ async function log(request: Request, context: Context) {
     hostname: cut(typeof info?.hostname === "string" ? info.hostname : null, 256),
     ipinfo: info,
   };
-  const key = env("VISITS_SUPABASE_KEY") ?? SUPABASE_KEY;
+  const key = env("VISITS_SUPABASE_KEY")!;
   const res = await fetch(`${env("VISITS_SUPABASE_URL") ?? SUPABASE_URL}/rest/v1/visits`, {
     method: "POST",
     headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json", prefer: "return=minimal" },
