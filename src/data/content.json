@@ -28,9 +28,11 @@
       "category": "Frontend and mobile",
       "short": "Frontend",
       "technologies": [
+        "TypeScript",
         "React",
         "React Native",
-        "Flutter"
+        "Optimistic UI",
+        "Performance"
       ],
       "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
       "ai": "AI drafts components and tests from a written spec, and I review every diff.",
@@ -470,6 +472,13 @@
       "merged": "2026-12-09",
       "ai": "A phone layout for the log demo: one row of incident picks, a full-width Triage button and wrapped log lines",
       "decided": "Phones only. Desktop keeps the side-by-side panels and the scrolling log."
+    },
+    {
+      "pr": 34,
+      "title": "Scope on phones",
+      "merged": "2026-12-10",
+      "ai": "Four phone layouts for the Expertise scope mocked up side by side, then built and tried on a deploy preview",
+      "decided": "A grid of slab tiles with every layer visible, a fixed-height tools band so nothing jumps, and no animation delay on phones. Desktop is unchanged."
     }
   ],
   "triage": [

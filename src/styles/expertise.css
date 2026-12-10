@@ -48,7 +48,11 @@
 
 /* stack: the tools for the picked layer */
 .xp__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.xp__chips[hidden], .xp__ex[hidden] { display: none; }
+/* every tool list sits in the same cell, the hidden ones invisible, so the band is as tall as the longest list */
+.xp__stk { display: grid; align-content: start; }
+.xp__stk > .xp__chips { grid-row: 2; grid-column: 1; }
+.xp__chips[hidden] { display: flex; visibility: hidden; }
+.xp__ex[hidden] { display: none; }
 .xp__chips li { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); }
 
 /* in practice */
@@ -83,20 +87,18 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
   .xp__wire path.go { stroke: var(--blue); opacity: .5; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
 
-/* Narrow screens (below 900px): the tall stack gives way to one horizontal row of small slab tabs,
-   which scrolls sideways when it doesn't fit. Stack and explanation sit side by side from 600px. */
+/* Narrow screens (below 900px): the tall stack gives way to a 3-column grid of small slab tiles, all visible at once.
+   With no wire to wait for, picks animate at once. Stack and explanation sit side by side from 600px. */
 .xp__tabs { display: none; }
 .xp > * { min-width: 0; }
 @media (max-width: 899px) {
   .xp__iso { display: none; }
-  .xp__tabs { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px 4px; }
-  .xp__tabs::-webkit-scrollbar { display: none; }
-  .xp__tab { flex: 1 0 86px; scroll-snap-align: start; display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 8px 6px 9px; font: inherit; font-size: 12.5px; line-height: 1.2; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; cursor: pointer; white-space: nowrap; }
-  .xp__tab > span { display: inline-flex; align-items: center; gap: 4px; }
+  .xp__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .xp__tab { position: relative; min-width: 0; display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 10px 4px 9px; font: inherit; font-size: 12.5px; line-height: 1.2; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); border-radius: 14px; cursor: pointer; text-align: center; transition: border-color .2s, box-shadow .2s; }
   .xp__tab[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); font-weight: 600; }
   .xp__tab:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .xp__tabslab { width: 46px; height: auto; display: block; transition: transform .3s cubic-bezier(.3, .7, .3, 1); }
-  .xp__tabslab polygon { stroke: var(--slab-line); stroke-width: 1.5; stroke-linejoin: round; }
+  .xp__tabslab { width: 46px; height: auto; display: block; transition: transform .2s cubic-bezier(.3, .7, .3, 1); }
+  .xp__tabslab polygon { stroke: var(--slab-line); stroke-width: 1.5; stroke-linejoin: round; transition: fill .2s; }
   .xp__tab[data-kind="rail"] polygon { stroke-dasharray: 4 3; }
   .xp__tab[data-kind="base"] .xp__t { fill: var(--base-top); }
   .xp__tab[data-kind="base"] .xp__l, .xp__tab[data-kind="base"] .xp__r { fill: var(--base-side); }
@@ -106,8 +108,11 @@ html.reveal .xp[data-reveal]:not(.is-in) .xp__wire { opacity: 0; }
   .xp__tab[aria-pressed="true"] .xp__t { fill: var(--pick-top); }
   .xp__tab[aria-pressed="true"] .xp__l { fill: var(--pick-l); }
   .xp__tab[aria-pressed="true"] .xp__r { fill: var(--pick-r); }
-  .xp__tabspark { width: 10px; height: 10px; fill: var(--red); flex: none; display: none; }
+  .xp__tabspark { position: absolute; top: 9px; right: 9px; width: 10px; height: 10px; fill: var(--red); display: none; }
   .xp.ai-on .xp__tabspark { display: block; }
+  /* no wire here, so the tools and the explanation follow the tap straight away */
+  .xp.is-go .xp__chips li { animation-duration: .35s; animation-delay: calc(var(--k) * 30ms); }
+  .xp.is-go .xp__ex { animation-duration: .3s; animation-delay: .05s; }
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .xp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 32px; align-items: start; }

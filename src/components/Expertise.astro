@@ -4,8 +4,9 @@
 // foundations dark at the base. Picking a slab slides it out toward the stack, and a signal
 // wire runs from it through the stack to the explanation, like a request through the hero.
 // The picked slab slides straight out along its right edge, like a drawer; the rest stay put.
-// Below 900px the drawing is too tall, so the scope becomes a horizontal row of small slab tabs instead
-// (one row, scrolling sideways on phones); the tall stack and the wire are for wide screens only.
+// Below 900px the drawing is too tall, so the scope becomes a 3-column grid of small slab tiles instead,
+// every layer visible at once; the tall stack and the wire are for wide screens only.
+// All the tool lists share one grid cell, so the Stack band keeps the height of the longest and nothing below it jumps.
 // Layers with an `ai` line get a red spark to the left of their label and a "With AI" note; a switch hides both.
 import type { Expertise, CaseStudy } from "../lib/content";
 import Icon from "./Icon.astro";
@@ -44,7 +45,7 @@ const anyAI = layers.some((l) => l.ai?.trim());
 // The server places it from an estimated label width; the script below moves it to the measured width.
 const LX = CX - W - 46, SPARK_GAP = 12;
 const estW = (t: string) => t.length * 7.6;
-// a small slab for the row of tabs on narrow screens
+// a small slab for the grid of tiles on narrow screens
 const TAB = { top: "30,4 56,17 30,30 4,17", left: "4,17 30,30 30,38 4,25", right: "30,30 56,17 56,25 30,38" };
 const SPARK12 = "M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z";
 const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 7} ${y}L${x + 2} ${y + 2}L${x} ${y + 7}L${x - 2} ${y + 2}L${x - 7} ${y}L${x - 2} ${y - 2}Z`;
@@ -78,7 +79,8 @@ const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 
           <svg class="xp__tabslab" viewBox="0 0 60 42" aria-hidden="true">
             <polygon class="xp__l" points={TAB.left} /><polygon class="xp__r" points={TAB.right} /><polygon class="xp__t" points={TAB.top} />
           </svg>
-          <span>{l.ai?.trim() && <svg class="xp__tabspark" viewBox="0 0 12 12" aria-hidden="true"><path d={SPARK12} /></svg>}{l.short?.trim() || l.category}</span>
+          {l.ai?.trim() && <svg class="xp__tabspark" viewBox="0 0 12 12" aria-hidden="true"><path d={SPARK12} /></svg>}
+          <span>{l.short?.trim() || l.category}</span>
         </button>
       ))}
     </div>
@@ -164,7 +166,7 @@ const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 
       void root.offsetWidth; // restart the chip and panel animations
       root.classList.add("is-go");
       g.classList.add("is-flash");
-      if (fromTab) { fromTab.focus({ preventScroll: true }); fromTab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); }
+      if (fromTab) fromTab.focus({ preventScroll: true });
       else g.focus({ preventScroll: true });
       drawWire(true);
     };
@@ -174,10 +176,10 @@ const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 
       const g = e.target.closest(".xp__layer"); if (g) return pick(g);
       const t = e.target.closest(".xp__tab"); if (t) pick(layerFor(t), t);
     });
-    // the row of tabs: left and right arrows move along it
+    // the grid of tiles (3 across): left and right step along it, up and down move a row
     root.querySelector(".xp__tabs")?.addEventListener("keydown", (e) => {
       const t = e.target.closest(".xp__tab");
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      const step = { ArrowRight: 1, ArrowDown: 3, ArrowLeft: -1, ArrowUp: -3 }[e.key];
       if (!t || !step) return;
       e.preventDefault();
       const next = tabs[tabs.indexOf(t) + step];
