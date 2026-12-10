@@ -4,8 +4,9 @@
 // foundations dark at the base. Picking a slab slides it out toward the stack, and a signal
 // wire runs from it through the stack to the explanation, like a request through the hero.
 // The picked slab slides straight out along its right edge, like a drawer; the rest stay put.
-// Below 900px a mini copy of the stack takes over: same slabs and drawer slide, about a third of the height,
-// so every layer shows at once on a phone. The wire is for wide screens only.
+// Below 900px the drawing is too tall, so the scope becomes a 3-column grid of small slab tiles instead,
+// every layer visible at once; the tall stack and the wire are for wide screens only.
+// All the tool lists share one grid cell, so the Stack band keeps the height of the longest and nothing below it jumps.
 // Layers with an `ai` line get a red spark to the left of their label and a "With AI" note; a switch hides both.
 import type { Expertise, CaseStudy } from "../lib/content";
 import Icon from "./Icon.astro";
@@ -19,59 +20,70 @@ const all = layers.map((l, i) => ({ ...l, i }));
 const order = [...all.filter((l) => l.crossCutting), ...all.filter((l) => !l.crossCutting && !l.foundation), ...all.filter((l) => l.foundation && !l.crossCutting)];
 const start = Math.max(0, layers.findIndex((l) => /backend/i.test(l.category)));
 
-// geometry of a drawing, in viewBox units: CX slab centre, W/H half width/height of the top face, T thickness,
-// GAP between slabs, DX/DY the drawer slide along the slab's right edge, LX right edge of the labels
+// geometry of the drawing, in viewBox units
+// DX/DY: the drawer slide along the slab's right edge
+const CX = 256, W = 78, H = 39, T = 18, GAP = 44, DX = 56, DY = 28;
+const Y0 = 48;
+const VW = 406, VH = Y0 + GAP * (order.length - 1) + H + T + DY + 12;
 const startK = order.findIndex((l) => l.i === start);
-const draw = ({ CX, W, H, T, GAP, DX, DY, Y0, VW, LX }: Record<string, number>) => {
-  const VH = Y0 + GAP * (order.length - 1) + H + T + DY + 12;
-  const slabs = order.map((l, k) => {
-    const y = Y0 + GAP * k, ly = y + T / 2;
-    return {
-      ...l, k, ly,
-      top: `${CX},${y - H} ${CX + W},${y} ${CX},${y + H} ${CX - W},${y}`,
-      left: `${CX - W},${y} ${CX},${y + H} ${CX},${y + H + T} ${CX - W},${y + T}`,
-      right: `${CX},${y + H} ${CX + W},${y} ${CX + W},${y + T} ${CX},${y + H + T}`,
-      label: l.short?.trim() || l.category,
-      anchorY: y + T / 2 + DY,
-    };
-  });
-  // paint bottom slab first so upper ones overlap it, as they would in 3D
-  return { CX, W, VW, VH, LX, DX, out: `translate(${DX}px, ${DY}px)`, painted: [...slabs].reverse() };
-};
-const wide = draw({ CX: 256, W: 78, H: 39, T: 18, GAP: 44, DX: 56, DY: 28, Y0: 48, VW: 406, LX: 256 - 78 - 46 });
-// phones: about 350 units wide so it draws near 1:1 on most of them
-const mini = draw({ CX: 262, W: 50, H: 25, T: 12, GAP: 31, DX: 30, DY: 15, Y0: 30, VW: 350, LX: 262 - 50 - 42 });
+const slabs = order.map((l, k) => {
+  const y = Y0 + GAP * k, ly = y + T / 2;
+  return {
+    ...l, k, ly,
+    top: `${CX},${y - H} ${CX + W},${y} ${CX},${y + H} ${CX - W},${y}`,
+    left: `${CX - W},${y} ${CX},${y + H} ${CX},${y + H + T} ${CX - W},${y + T}`,
+    right: `${CX},${y + H} ${CX + W},${y} ${CX + W},${y + T} ${CX},${y + H + T}`,
+    label: l.short?.trim() || l.category,
+    anchorY: y + T / 2 + DY,
+  };
+});
+// paint bottom slab first so upper ones overlap it, as they would in 3D
+const painted = [...slabs].reverse();
+const OUT = `translate(${DX}px, ${DY}px)`;
 const anyAI = layers.some((l) => l.ai?.trim());
 // a four-point spark drawn around 0,0; it sits just left of the label text.
 // The server places it from an estimated label width; the script below moves it to the measured width.
-const SPARK_GAP = 12;
+const LX = CX - W - 46, SPARK_GAP = 12;
 const estW = (t: string) => t.length * 7.6;
+// a small slab for the grid of tiles on narrow screens
+const TAB = { top: "30,4 56,17 30,30 4,17", left: "4,17 30,30 30,38 4,25", right: "30,30 56,17 56,25 30,38" };
+const SPARK12 = "M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z";
 const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 7} ${y}L${x + 2} ${y + 2}L${x} ${y + 7}L${x - 2} ${y + 2}L${x - 7} ${y}L${x - 2} ${y - 2}Z`;
 ---
 <div class={anyAI ? "xp ai-on" : "xp"} data-reveal>
   {anyAI && <button type="button" class="xp__aitoggle" aria-pressed="true">Showing where AI helps</button>}
   <div class="xp__band">
     <p class="xp__h">Scope</p>
-    {[["wide", wide], ["mini", mini]].map(([size, d]) => (
-      <svg class={`xp__iso xp__iso--${size}`} viewBox={`0 0 ${d.VW} ${d.VH}`} role="group" aria-label="Areas of expertise, drawn as the layers of a platform">
-        {d.painted.map((s) => (
-          <g class="xp__layer rv rv--drop" role="button" tabindex="0" style={`--i:${order.length - s.k}`}
-            data-i={s.i} data-k={s.k} data-out={d.out} aria-pressed={s.i === start ? "true" : "false"} aria-controls="xp-stack xp-detail" aria-label={s.category}
-            data-kind={s.crossCutting ? "rail" : s.foundation ? "base" : "layer"} data-ai={s.ai?.trim() ? "" : undefined}>
-            <text x={d.LX} y={s.ly + 5} text-anchor="end">{s.label}</text>
-            <circle class="xp__dot" cx={d.CX - d.W - 34 * d.W / 78} cy={s.ly} r={size === "mini" ? 4.5 : 5} />
-            <line class="xp__lead" x1={d.CX - d.W - 28 * d.W / 78} y1={s.ly} x2={d.CX - d.W - 14 * d.W / 78} y2={s.ly} />
-            {s.ai?.trim() && <path class="xp__spark" d={spark(0, 0)} data-y={s.ly} data-lx={d.LX} transform={`translate(${d.LX - estW(s.label) - SPARK_GAP} ${s.ly})`} />}
-            <g class="xp__slab" style={s.k === startK ? `transform:${d.out}` : undefined}>
-              <polygon class="xp__l" points={s.left} />
-              <polygon class="xp__r" points={s.right} />
-              <polygon class="xp__t" points={s.top} />
-            </g>
-            <circle class="xp__anchor" cx={d.CX + d.W + d.DX} cy={s.anchorY} r="1" />
+    <svg class="xp__iso" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="Areas of expertise, drawn as the layers of a platform">
+      {painted.map((s) => (
+        <g class="xp__layer rv rv--drop" role="button" tabindex="0" style={`--i:${order.length - s.k}`}
+          data-i={s.i} data-k={s.k} aria-pressed={s.i === start ? "true" : "false"} aria-controls="xp-stack xp-detail" aria-label={s.category}
+          data-kind={s.crossCutting ? "rail" : s.foundation ? "base" : "layer"} data-ai={s.ai?.trim() ? "" : undefined}>
+          <text x={LX} y={s.ly + 5} text-anchor="end">{s.label}</text>
+          <circle class="xp__dot" cx={CX - W - 34} cy={s.ly} r="5" />
+          <line class="xp__lead" x1={CX - W - 28} y1={s.ly} x2={CX - W - 14} y2={s.ly} />
+          {s.ai?.trim() && <path class="xp__spark" d={spark(0, 0)} data-y={s.ly} transform={`translate(${LX - estW(s.label) - SPARK_GAP} ${s.ly})`} />}
+          <g class="xp__slab" style={s.k === startK ? `transform:${OUT}` : undefined}>
+            <polygon class="xp__l" points={s.left} />
+            <polygon class="xp__r" points={s.right} />
+            <polygon class="xp__t" points={s.top} />
           </g>
-        ))}
-      </svg>
-    ))}
+          <circle class="xp__anchor" cx={CX + W + DX} cy={s.anchorY} r="1" />
+        </g>
+      ))}
+    </svg>
+    <div class="xp__tabs" role="group" aria-label="Areas of expertise">
+      {order.map((l) => (
+        <button type="button" class="xp__tab" data-i={l.i} aria-pressed={l.i === start ? "true" : "false"} aria-controls="xp-stack xp-detail"
+          data-kind={l.crossCutting ? "rail" : l.foundation ? "base" : "layer"} data-ai={l.ai?.trim() ? "" : undefined}>
+          <svg class="xp__tabslab" viewBox="0 0 60 42" aria-hidden="true">
+            <polygon class="xp__l" points={TAB.left} /><polygon class="xp__r" points={TAB.right} /><polygon class="xp__t" points={TAB.top} />
+          </svg>
+          {l.ai?.trim() && <svg class="xp__tabspark" viewBox="0 0 12 12" aria-hidden="true"><path d={SPARK12} /></svg>}
+          <span>{l.short?.trim() || l.category}</span>
+        </button>
+      ))}
+    </div>
   </div>
   <div class="xp__band xp__stk" id="xp-stack">
     <p class="xp__h">Stack</p>
@@ -99,21 +111,16 @@ const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 
   </div>
   <svg class="xp__wire" aria-hidden="true"></svg>
 </div>
-<script define:vars={{ SPARK_GAP }}>
+<script define:vars={{ OUT, LX, SPARK_GAP }}>
   for (const root of document.querySelectorAll(".xp")) {
     const wireEl = root.querySelector(".xp__wire");
-    // every layer group, in both drawings; the wire starts from the wide one
     const layers = [...root.querySelectorAll(".xp__layer")];
-    const wideOf = (i) => root.querySelector(`.xp__iso--wide .xp__layer[data-i="${i}"]`);
     let cur = layers.find((g) => g.getAttribute("aria-pressed") === "true");
-    if (cur) cur = wideOf(cur.dataset.i);
     const aiBtn = root.querySelector(".xp__aitoggle");
     // put each spark just left of its label, using the real text width (it changes with the font and the bold pick)
     const placeSparks = () => layers.forEach((g) => {
       const sp = g.querySelector(".xp__spark"), t = g.querySelector("text");
-      // a hidden drawing measures 0; keep its estimate until it shows
-      const w = t?.getComputedTextLength();
-      if (sp && w) sp.setAttribute("transform", `translate(${sp.dataset.lx - w - SPARK_GAP} ${sp.dataset.y})`);
+      if (sp && t) sp.setAttribute("transform", `translate(${LX - t.getComputedTextLength() - SPARK_GAP} ${sp.dataset.y})`);
     });
     aiBtn?.addEventListener("click", () => {
       const on = !root.classList.contains("ai-on");
@@ -142,45 +149,57 @@ const spark = (x: number, y: number) => `M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 
       wireEl.querySelectorAll("path").forEach((p) => p.style.setProperty("--len", String(Math.ceil(p.getTotalLength()))));
     };
 
-    const pick = (g) => {
-      const i = g.dataset.i;
-      if (cur && cur.dataset.i === i) return;
-      cur = wideOf(i);
+    const tabs = [...root.querySelectorAll(".xp__tab")];
+    const pick = (g, fromTab) => {
+      if (g === cur) return;
+      cur = g;
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.i === g.dataset.i)));
       layers.forEach((x) => {
-        const on = x.dataset.i === i;
+        const on = x === g;
         x.setAttribute("aria-pressed", String(on));
-        x.querySelector(".xp__slab").style.transform = on ? x.dataset.out : "none";
-        x.classList.toggle("is-flash", false);
+        x.querySelector(".xp__slab").style.transform = on ? OUT : "none";
+        x.classList.remove("is-flash");
       });
       placeSparks();
-      root.querySelectorAll("[data-xp]").forEach((p) => (p.hidden = p.dataset.xp !== i));
+      root.querySelectorAll("[data-xp]").forEach((p) => (p.hidden = p.dataset.xp !== g.dataset.i));
       root.classList.remove("is-go");
       void root.offsetWidth; // restart the chip and panel animations
       root.classList.add("is-go");
       g.classList.add("is-flash");
-      g.focus({ preventScroll: true });
+      if (fromTab) fromTab.focus({ preventScroll: true });
+      else g.focus({ preventScroll: true });
       drawWire(true);
     };
 
+    const layerFor = (tab) => layers.find((x) => x.dataset.i === tab.dataset.i);
     root.addEventListener("click", (e) => {
-      const g = e.target.closest(".xp__layer"); if (g) pick(g);
+      const g = e.target.closest(".xp__layer"); if (g) return pick(g);
+      const t = e.target.closest(".xp__tab"); if (t) pick(layerFor(t), t);
+    });
+    // the grid of tiles (3 across): left and right step along it, up and down move a row
+    root.querySelector(".xp__tabs")?.addEventListener("keydown", (e) => {
+      const t = e.target.closest(".xp__tab");
+      const step = { ArrowRight: 1, ArrowDown: 3, ArrowLeft: -1, ArrowUp: -3 }[e.key];
+      if (!t || !step) return;
+      e.preventDefault();
+      const next = tabs[tabs.indexOf(t) + step];
+      if (next) pick(layerFor(next), next);
     });
     root.addEventListener("keydown", (e) => {
       const g = e.target.closest(".xp__layer");
       if (!g) return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g); }
-      // arrows move through the stack, top to bottom, within the same drawing
+      // arrows move through the stack, top to bottom
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        const k = +g.dataset.k + (e.key === "ArrowDown" ? 1 : -1);
-        const next = g.ownerSVGElement.querySelector(`.xp__layer[data-k="${k}"]`);
+        const next = layers.find((x) => +x.dataset.k === +g.dataset.k + (e.key === "ArrowDown" ? 1 : -1));
         if (next) pick(next);
       }
     });
 
     // the reveal moves the slabs into place; redraw once they land
     root.addEventListener("transitionend", (e) => { if (e.target.classList?.contains("rv")) drawWire(false); });
-    const ro = new ResizeObserver(() => { placeSparks(); drawWire(false); });
+    const ro = new ResizeObserver(() => drawWire(false));
     ro.observe(root);
     placeSparks();
     document.fonts?.ready.then(() => { placeSparks(); drawWire(false); });
