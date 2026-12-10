@@ -28,12 +28,15 @@
       "category": "Frontend and mobile",
       "short": "Frontend",
       "technologies": [
+        "TypeScript",
         "React",
         "React Native",
         "Flutter",
-        "Real-time UI",
         "Offline-first",
-        "Responsive UI",
+        "Real-time UI",
+        "Design Systems",
+        "Optimistic UI",
+        "Performance",
         "Accessibility"
       ],
       "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
