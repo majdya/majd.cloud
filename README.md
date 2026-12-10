@@ -75,3 +75,18 @@ To track another link, add `data-umami-event="name"` and optional `data-umami-ev
 - `src/components/Timeline.astro`: the experience timeline, newest first
 - `src/styles/`: one stylesheet per feature (`base.css` holds the colour and type tokens)
 - `scripts/content-api.mjs`: the dev-only `/api/content` route behind the editor
+
+## Visit log (who visits)
+
+Umami doesn't keep IP addresses, so a [Netlify Edge Function](netlify/edge-functions/visit-log.ts) also logs every page view on www.majd.cloud server-side, with no extra request from the browser. After the page is sent it writes one row to the Supabase table `public.visits` (project `majd-cloud`, Frankfurt): time, path, `?ref=` and `utm_` tags, referrer, user agent, language, IP, Netlify's IP location (country, region, city) and, from [IPinfo](https://ipinfo.io), the network owner (`org`, for example `AS1680 Cellcom` or a company's own network) and reverse-DNS `hostname`. Bots and link previews (LinkedInBot, Slackbot, WhatsApp) are kept but marked `is_bot`.
+
+To read it, open Supabase > Table editor:
+
+| View | Shows |
+| --- | --- |
+| `visit_log` | every view, newest first, Israel time |
+| `visitor_orgs` | one line per network: views, IPs, cities, tags, last seen (bots left out) |
+
+Row level security lets the site's publishable key insert rows only, never read them. Rows older than 12 months are deleted nightly (pg_cron job `visits-retention`). Deploy previews and `npm run dev` log nothing. Settings are at the top of the edge function. The [privacy page](src/pages/privacy.astro) describes all of this; keep it in step.
+
+**Tagged links are the reliable signal.** An IP usually shows only an internet provider, so send a different link to each company or recruiter, such as `https://www.majd.cloud/?ref=acme`, and look for `acme` in the `tag` column.
