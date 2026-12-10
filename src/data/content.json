@@ -30,14 +30,11 @@
       "technologies": [
         "TypeScript",
         "React",
-        "React Native",
         "Flutter",
         "Offline-first",
         "Real-time UI",
         "Design Systems",
-        "Optimistic UI",
-        "Performance",
-        "Accessibility"
+        "Performance"
       ],
       "proof": "Live asset dashboards and a Flutter field app at Feelit; a React monitoring platform at Lynxight",
       "ai": "AI drafts components and tests from a written spec, and I review every diff.",
