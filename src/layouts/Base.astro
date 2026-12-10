@@ -3,9 +3,10 @@ import "../styles/base.css";
 import "../styles/layout.css";
 import "../styles/reveal.css";
 import Dock from "../components/Dock.astro";
+import Analytics from "../components/Analytics.astro";
 import geologica from "../assets/fonts/geologica-latin.woff2?url";
-interface Props { title: string; description?: string; noindex?: boolean }
-const { title, noindex = false, description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud." } = Astro.props;
+interface Props { title: string; description?: string; noindex?: boolean; analytics?: boolean }
+const { title, noindex = false, analytics = true, description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud." } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -31,6 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
     <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {analytics && <Analytics />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

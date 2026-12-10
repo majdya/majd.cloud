@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22.23.5"
+  # Umami Cloud visitor analytics: paste the website ID from cloud.umami.is > Settings > Websites.
+  # Empty turns analytics off. See src/components/Analytics.astro.
+  PUBLIC_UMAMI_WEBSITE_ID = "c6fc5d08-5eac-40f5-9def-afdf9e6cb82d"
 
 # Files under /_astro (scripts, styles and fonts) never change at the same URL (Astro puts a hash of the content in each file name), so browsers can keep them for a year.
 [[headers]]
