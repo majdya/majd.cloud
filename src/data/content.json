@@ -470,6 +470,13 @@
       "merged": "2026-12-09",
       "ai": "A phone layout for the log demo: one row of incident picks, a full-width Triage button and wrapped log lines",
       "decided": "Phones only. Desktop keeps the side-by-side panels and the scrolling log."
+    },
+    {
+      "pr": 34,
+      "title": "Scope on phones",
+      "merged": "2026-12-10",
+      "ai": "Four phone layouts for the Expertise scope mocked up side by side, then a mini slab stack sharing one geometry with the desktop drawing",
+      "decided": "Keep the slab stack on phones, small, with every layer visible. Desktop is unchanged."
     }
   ],
   "triage": [
