@@ -15,9 +15,9 @@ const topics = contact.topics ?? [];
     {(email || linkedinUrl || githubUrl) && (
       <p class="contact__alt">
         <span>Or reach me directly</span>
-        {email && <a href={`mailto:${email}`}>{email}</a>}
-        {linkedinUrl && <a href={linkedinUrl} rel="me noopener">LinkedIn</a>}
-        {githubUrl && <a href={githubUrl} rel="me noopener">GitHub</a>}
+        {email && <a href={`mailto:${email}`} data-umami-event="email-click" data-umami-event-location="contact">{email}</a>}
+        {linkedinUrl && <a href={linkedinUrl} rel="me noopener" data-umami-event="linkedin-click" data-umami-event-location="contact">LinkedIn</a>}
+        {githubUrl && <a href={githubUrl} rel="me noopener" data-umami-event="github-click" data-umami-event-location="contact">GitHub</a>}
       </p>
     )}
   </div>
@@ -57,6 +57,9 @@ const topics = contact.topics ?? [];
       const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
       const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
       if (!res.ok) throw new Error(String(res.status));
+      // Analytics: count successful sends only (never the message itself), by topic. No-op without Umami.
+      const topic = String(new FormData(form).get("topic") ?? "");
+      (window as any).umami?.track("contact-form-sent", topic ? { topic } : undefined);
       form.reset();
       if (status) { status.textContent = form.dataset.success || "Thanks, your message is in."; status.dataset.state = "ok"; status.focus(); }
     } catch {

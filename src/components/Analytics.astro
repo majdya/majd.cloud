@@ -1,0 +1,19 @@
+---
+// Visitor analytics with Umami Cloud (cookieless, no consent banner needed). This is the site's only
+// third-party request, on purpose. The script loads only in production builds that have a website ID,
+// and data-domains makes it count visits on www.majd.cloud only, so deploy previews and local
+// `npm run preview` load it but send nothing.
+//
+// Settings (netlify.toml [build.environment], or Netlify > Site configuration > Environment variables):
+//   PUBLIC_UMAMI_WEBSITE_ID  the website ID from Umami Cloud > Settings > Websites. Empty = no analytics.
+//   PUBLIC_UMAMI_SRC         script URL, defaults to Umami Cloud's.
+//   PUBLIC_UMAMI_DOMAINS     comma-separated hostnames to count, defaults to the site's own host.
+//
+// Custom events are plain attributes on links: data-umami-event="name" plus data-umami-event-<prop>="value".
+// Umami records them on click. The contact form calls window.umami.track() itself after a successful send.
+const id = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const src = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js";
+const domains = import.meta.env.PUBLIC_UMAMI_DOMAINS || new URL(Astro.site ?? "https://www.majd.cloud").hostname;
+const on = import.meta.env.PROD && !!id;
+---
+{on && <script is:inline defer src={src} data-website-id={id} data-domains={domains}></script>}

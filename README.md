@@ -45,6 +45,25 @@ Every source returns the same document as `content.json`, so switching is a data
 
 Write a `ContentSource` (a `name` and an async `load()` that returns `Content`) in `src/lib/sources/`, then register it in the `SOURCES` map in `src/lib/content.ts`. Pages and types stay the same.
 
+## Analytics
+
+Visits are counted with [Umami Cloud](https://cloud.umami.is) (cookieless, so no consent banner). It is the site's only third-party request. The script loads only in production builds with a website ID, never in `npm run dev` or on `/admin`, and it counts visits on www.majd.cloud only, so deploy previews send nothing.
+
+To turn it on, set `PUBLIC_UMAMI_WEBSITE_ID` in `netlify.toml` (or in Netlify's environment variables, which win) and redeploy.
+
+Custom events, under Events in Umami:
+
+| Event | When | Property |
+| --- | --- | --- |
+| `contact-click` | Contact link in the nav, dock, hero or footer | `location` |
+| `contact-form-sent` | The contact form sent successfully | `topic` |
+| `case-studies-click` | Hero "Case studies" button | `location` |
+| `case-study-open` | A case study card | `slug` |
+| `linkedin-click`, `github-click`, `email-click` | Those links anywhere | `location` |
+| `cv-download` | CV link (shows when `cvUrl` is set) | `location` |
+
+To track another link, add `data-umami-event="name"` and optional `data-umami-event-<prop>="value"` attributes.
+
 ## Structure
 
 - `src/pages/index.astro`: the home page
