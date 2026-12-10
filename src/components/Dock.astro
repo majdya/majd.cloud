@@ -1,6 +1,6 @@
 ---
 // Floating dock, bottom right: a back-to-top arrow above a Contact button, in one vertical bar.
-// It shows once the visitor has scrolled past about one screen. While the contact form is on screen,
+// It shows as soon as the top of the page has scrolled out of view. While the contact form is on screen,
 // the Contact button folds away and only the arrow stays. Without JavaScript it stays hidden.
 import "../styles/dock.css";
 const onHome = Astro.url.pathname === "/";
@@ -20,10 +20,13 @@ const onHome = Astro.url.pathname === "/";
     const contact = dock.querySelector<HTMLAnchorElement>(".dock__contact")!;
     const top = dock.querySelector<HTMLAnchorElement>(".dock__top")!;
     const form = document.querySelector(".contact__form");
+    // "Top of the page" = the first 120px (the name and nav). Past that, the dock shows.
+    const TOP = 120;
+    const past = () => window.scrollY > TOP;
     let shown = false;
     let formVisible = false;
     const render = () => {
-      const show = window.scrollY > window.innerHeight * 0.9;
+      const show = past();
       shown = show;
       dock.classList.toggle("is-on", show);
       dock.classList.toggle("is-compact", formVisible);
@@ -31,7 +34,7 @@ const onHome = Astro.url.pathname === "/";
       contact.tabIndex = show && !formVisible ? 0 : -1;
     };
     render();
-    window.addEventListener("scroll", () => { if ((window.scrollY > window.innerHeight * 0.9) !== shown) render(); }, { passive: true });
+    window.addEventListener("scroll", () => { if (past() !== shown) render(); }, { passive: true });
     if (form && "IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; render(); }).observe(form);
     }
