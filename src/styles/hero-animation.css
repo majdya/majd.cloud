@@ -1,6 +1,9 @@
-/* Hero with the interactive request flow beside the text on wide screens */
+/* Hero with the interactive request flow beside the text on wide screens.
+   The flow's top lines up with the top of the headline: both columns start at the top, and the flow
+   is pushed down by the height of the avatar row above the h1 (80px avatar + 20px gap, see layout.css). */
 @media (min-width: 1000px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; min-height: 560px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; min-height: 560px; }
+  .hero > .sim { margin-top: calc(80px + 20px); }
 }
 .mesh { width: 100%; height: auto; display: block; }
 .sim { margin: 0; display: grid; gap: 12px; }
