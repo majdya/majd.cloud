@@ -44,7 +44,6 @@ import "../styles/hero-animation.css";
   const T = (x, y, s, cls, p, anchor = "middle") => { const t = E("text", { x, y, class: cls || "lbl", "text-anchor": anchor }, p); t.textContent = s; return t; };
   const rnd = (a, b) => a + Math.random() * (b - a);
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
-  const near = (list, p) => list.reduce((b, c) => (!b || Math.hypot(c.x - p.x, c.y - p.y) < Math.hypot(b.x - p.x, b.y - p.y) ? c : b), null);
   
   function makeSim(fig) {
     const svg = fig.querySelector("svg");
@@ -83,9 +82,9 @@ import "../styles/hero-animation.css";
     return s;
   }
   
-  // A shared queue (topic, hub or checkout queue) feeding a pool of workers, one of them a spare.
+  // The queue feeding a pool of workers, one of them a spare that starts when the queue backs up.
   function pool(s, o) {
-    const { q, ws, spare = 3, service, done, busy = () => false, msg } = o;
+    const { q, ws, spare = 3, service, done, busy, downFor, msg } = o;
     const qg = E("g", { class: "nd", tabindex: 0, role: "button", "aria-label": o.qlabel }, s.mid);
     E("rect", { x: q.x - 30, y: q.y - 50, width: 60, height: 100, rx: 8, class: "qbox" }, qg);
     const qlab = T(q.x, q.y - 60, o.qlabel, "lbl", qg);
@@ -109,7 +108,7 @@ import "../styles/hero-animation.css";
     P.fail = () => {
       const w = W.find((x) => x.state === "up"); if (!w) return;
       w.state = "down"; free(w); s.say(msg.fail(w.i + 1));
-      s.after(o.downFor || 3.5, () => { w.state = "booting"; s.say(msg.boot(w.i + 1)); s.after(1.2, () => { w.state = "up"; s.say(msg.back(w.i + 1)); }); });
+      s.after(downFor, () => { w.state = "booting"; s.say(msg.boot(w.i + 1)); s.after(1.2, () => { w.state = "up"; s.say(msg.back(w.i + 1)); }); });
     };
     P.anyDown = () => W.some((w) => w.state === "down" || (w.state === "booting" && w.i !== spare));
     s.ticks.push((dt) => {
@@ -121,7 +120,7 @@ import "../styles/hero-animation.css";
       Q.forEach((m, i) => { s.place(m, slot(Math.min(i, 24))); m.el.style.opacity = i < 25 ? 1 : 0; });
       lag.textContent = `${Q.length} waiting`;
       const sp = W[spare];
-      if (sp.state === "standby" && Q.length > (o.scaleAt || 8)) {
+      if (sp.state === "standby" && Q.length > 8) {
         sp.state = "booting"; s.say(msg.scale);
         s.after(1, () => { if (sp.state === "booting") { sp.state = "up"; s.say(msg.up); } });
       }
@@ -147,7 +146,7 @@ import "../styles/hero-animation.css";
   // A generic request flow: clients, API gateway, service, cache (Redis), a queue with workers, and a database.
   // Reads try the cache first; writes go through the queue and come back as a live update the cache broadcasts.
   function flow(s, L) {
-    if (L.bands) L.bands.forEach((b, i) => { b.cls = i % 2 ? "lay alt" : "lay"; b.r = E("rect", { x: b.x0 ?? 4, y: b.y0, width: b.w ?? 592, height: b.h, rx: 10, class: b.cls }, s.bg); b.t = T((b.x0 ?? 4) + (b.w ?? 592) / 2, b.y0 + 22, b.name, "lbl ink", s.bg, b.w ? "middle" : "start"); if (b.w) b.hl = E("line", { x1: b.x0 + 10, y1: b.y0 + 34, x2: b.x0 + b.w - 10, y2: b.y0 + 34, class: "ln" }, s.bg); if (!b.w) b.t.setAttribute("x", 16); });
+    L.bands.forEach((b, i) => { b.cls = i % 2 ? "lay alt" : "lay"; b.r = E("rect", { x: b.x0, y: b.y0, width: b.w, height: b.h, rx: 10, class: b.cls }, s.bg); b.t = T(b.x0 + b.w / 2, b.y0 + 22, b.name, "lbl ink", s.bg); b.hl = E("line", { x1: b.x0 + 10, y1: b.y0 + 34, x2: b.x0 + b.w - 10, y2: b.y0 + 34, class: "ln" }, s.bg); });
     const C = L.clients, gw = L.gw, sv = L.sv, rd = L.redis, db = L.db, q = L.q;
     C.forEach((c) => s.line(c, gw));
     s.line(gw, sv); s.line(sv, rd); s.line(rd, db); s.line(sv, q);
@@ -159,10 +158,10 @@ import "../styles/hero-animation.css";
       s.tap(g, `${c.name}: the screens people use. They send requests and receive live updates.`);
     });
     let load = "normal", hit = 0.8, rejected = 0;
-    const gwn = s.node(gw, "API gateway", () => `API gateway: one front door. It checks tokens, rate-limits and routes each call.${rejected ? ` It has turned away ${rejected} calls over the limit.` : ""}`, { r: 12, ly: L.gwly || -20 });
-    const svn = s.node(sv, "service", "Service: the business logic. It answers reads, and hands slow work to the queue so the caller never waits for it.", { ly: L.svly || -18 });
-    const rdn = s.node(rd, "cache", () => `Cache: an in-memory store in front of the database. It also broadcasts changes for live updates. Hit rate now about ${Math.round(hit * 100)}%.`, { r: 12, cls: "redis", ly: L.rdly || -20 });
-    const hitT = T(rd.x, rd.y + (L.rdhy || 32), "", "lbl sm", s.mid);
+    const gwn = s.node(gw, "API gateway", () => `API gateway: one front door. It checks tokens, rate-limits and routes each call.${rejected ? ` It has turned away ${rejected} calls over the limit.` : ""}`, { r: 12, ly: 34 });
+    const svn = s.node(sv, "service", "Service: the business logic. It answers reads, and hands slow work to the queue so the caller never waits for it.", { ly: 30 });
+    const rdn = s.node(rd, "cache", () => `Cache: an in-memory store in front of the database. It also broadcasts changes for live updates. Hit rate now about ${Math.round(hit * 100)}%.`, { r: 12, cls: "redis", ly: -20 });
+    const hitT = T(rd.x, rd.y + 32, "", "lbl sm", s.mid);
     // On call: logs collect errors, and an AI triage step groups them into one summary.
     const lg = L.logs, ai = L.ai;
     L.aiLine = s.line(lg, ai, "ln ai");
@@ -171,7 +170,7 @@ import "../styles/hero-animation.css";
     lab.logs = T(lg.x, lg.y + 26, "logs", "lbl", s.mid);
     lab.ai = T(ai.x, ai.y + 28, "AI triage", "lbl", s.mid);
     L.logsLab = lab.logs; L.aiLab = lab.ai;
-    const dbn = s.node(db, "database", "Database: the durable source of truth, managed in the cloud.", { r: 12, ly: L.dbly || -20 });
+    const dbn = s.node(db, "database", "Database: the durable source of truth, managed in the cloud.", { r: 12, ly: -20 });
     lab.gw = gwn.t; lab.sv = svn.t; lab.redis = rdn.t; lab.db = dbn.t;
     const P = pool(s, {
       q, ws: L.ws, service: 0.5, busy: () => load === "spike", downFor: 7.5,
@@ -186,9 +185,9 @@ import "../styles/hero-animation.css";
         boot: (i) => `Worker ${i} restarts after someone on call checks the metrics.`,
         back: (i) => `Worker ${i} is healthy again.`,
       },
-      done(m) { s.move(m, db, () => s.move(m, rd, () => reply(m, true))); },
+      done(m) { s.move(m, db, () => s.move(m, rd, () => reply(m))); },
     });
-    lab.q = P.qlab; lab.w = L.wlab ? T(L.wlab.x, L.wlab.y, "workers", "lbl", s.mid) : null;
+    lab.q = P.qlab; lab.w = T(L.wlab.x, L.wlab.y, "workers", "lbl", s.mid);
     P.W.forEach((w) => s.line(w.p, db));
     const reply = (m) => { m.el.setAttribute("class", m.hero ? "pk hero" : "pk dim"); s.path(m, [sv, gw, m.c], null, 300); };
     const RATE = { low: 2, normal: 4.5, spike: 11 };
@@ -215,8 +214,8 @@ import "../styles/hero-animation.css";
     ];
     let act = 0;
     const hl = (k) => {
-      for (const key in lab) lab[key] && lab[key].setAttribute("class", key === k ? "lbl hl" : "lbl");
-      if (L.bands) L.bands.forEach((b) => { const on = b.keys.includes(k); b.r.setAttribute("class", on ? "lay on" : b.cls); b.t.setAttribute("class", on ? "lbl hl" : "lbl ink"); });
+      for (const key in lab) lab[key].setAttribute("class", key === k ? "lbl hl" : "lbl");
+      L.bands.forEach((b) => { const on = b.keys.includes(k); b.r.setAttribute("class", on ? "lay on" : b.cls); b.t.setAttribute("class", on ? "lbl hl" : "lbl ink"); });
     };
     // Tour state: which act (0 read, 1 write) and step, whether it plays on its own, and a generation
     // counter so a click cancels any pending move or pause.
@@ -296,7 +295,6 @@ import "../styles/hero-animation.css";
     gw: { x: 160, y: 220 }, sv: { x: 255, y: 220 }, redis: { x: 380, y: 100 }, db: { x: 627, y: 100 }, q: { x: 380, y: 330 },
     ws: [235, 290, 345, 400].map((y) => ({ x: 485, y })), wlab: { x: 485, y: 208 },
     logs: WIDE ? { x: 420, y: 506 } : { x: 250, y: 506 }, ai: WIDE ? { x: 580, y: 506 } : { x: 430, y: 506 },
-    gwly: 34, svly: 30,
   };
   const sims = [...document.querySelectorAll(".sim")].map((fig) => { const s = makeSim(fig); flow(s, L); fit(fig); return s; });
   // Move the On call lane and its nodes between the wide and narrow layouts. Packets read L.logs and L.ai,

@@ -83,10 +83,12 @@ Every page has a canonical URL, a description, Open Graph and Twitter card tags,
 - `src/components/Timeline.astro`: the experience timeline, newest first
 - `src/styles/`: one stylesheet per feature (`base.css` holds the colour and type tokens)
 - `scripts/content-api.mjs`: the dev-only `/api/content` route behind the editor
+- `src/components/SectionHead.astro`, `Chips.astro`, `ProfileLink.astro`: shared pieces (section heading and lede, technology chips, profile links with their analytics events)
+- `supabase/schema.sql`: the visit log database
 
 ## Visit log (who visits)
 
-Umami doesn't keep IP addresses, so a [Netlify Edge Function](netlify/edge-functions/visit-log.ts) also logs every page view on www.majd.cloud server-side, with no extra request from the browser. After the page is sent it writes one row to the Supabase table `public.visits` (project `majd-cloud`, Frankfurt): time, path, `?ref=` and `utm_` tags, referrer, user agent, language, IP, Netlify's IP location (country, region, city) and, from [IPinfo](https://ipinfo.io), the network owner (`org`, for example `AS1680 Cellcom` or a company's own network) and reverse-DNS `hostname`. Bots and link previews (LinkedInBot, Slackbot, WhatsApp) are kept but marked `is_bot`.
+Umami doesn't keep IP addresses, so a [Netlify Edge Function](netlify/edge-functions/visit-log.ts) also logs every page view on www.majd.cloud server-side, with no extra request from the browser. After the page is sent it writes one row to the Supabase table `public.visits` (project `majd-cloud`, Frankfurt): time, path, `?ref=` and `utm_` tags, referrer, user agent, language, IP, Netlify's IP location (country, region, city) and, from [IPinfo](https://ipinfo.io), the network owner (`org`, for example `AS1680 Cellcom` or a company's own network) and reverse-DNS `hostname`. Bots and link previews (LinkedInBot, Slackbot, WhatsApp) are flagged `is_bot` by the function and then dropped by the database trigger below.
 
 Only visits with value are stored. The edge function skips anything that isn't a real page (404 scanner probes such as `/.env`), and a database trigger (`keep_valuable_visit`) drops bots, data-centre and VPN traffic (`visit_kind()`), and reloads of the same page from the same IP within 30 minutes.
 
@@ -107,6 +109,8 @@ To read it, open Supabase > Table editor:
 Score: left their email 30, came from a channel (not direct or search) 5, contact form sent 20, CV 8, contact or email click 6, LinkedIn or GitHub 4, each case study 3, each page 1 (up to 6), 2 per minute (up to 10 minutes), scrolled 75% or more 3. Hot is 20 or more, warm 8 or more.
 
 The `visits` table keeps the raw fields (IP, user agent, IPinfo answer) behind those views.
+
+The whole schema (table, trigger, functions, views, retention job) is in [supabase/schema.sql](supabase/schema.sql), one file that reflects the live database and can be re-run safely. Change the database through it.
 
 It needs one setting: in Netlify > Site configuration > Environment variables, add `VISITS_SUPABASE_KEY` (a Supabase publishable key, from Project Settings > API Keys) and redeploy. Row level security lets that key insert rows only, never read them, and it stays out of the repo so nobody can post fake visits. Rows older than 12 months are deleted nightly (pg_cron job `visits-retention`). Deploy previews and `npm run dev` log nothing. Settings are at the top of the edge function. The [privacy page](src/pages/privacy.astro) describes all of this; keep it in step.
 

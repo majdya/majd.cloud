@@ -3,8 +3,8 @@
 .dock.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s; }
 @media (min-width: 720px) { .dock { right: 24px; bottom: 24px; } }
 .dock a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; }
-.dock__contact { max-height: 44px; overflow: hidden; color: var(--on-red); background: linear-gradient(180deg, color-mix(in srgb, var(--red) 88%, #fff), var(--red)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -8px color-mix(in srgb, var(--red) 70%, transparent); transition: max-height .3s var(--ease), opacity .2s, transform .2s var(--ease); }
-.dock__contact:hover { color: var(--on-red); background: linear-gradient(180deg, color-mix(in srgb, var(--red-hover) 88%, #fff), var(--red-hover)); transform: scale(1.05); }
+.dock__contact { max-height: 44px; overflow: hidden; color: var(--on-red); background: var(--red-fill); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -8px color-mix(in srgb, var(--red) 70%, transparent); transition: max-height .3s var(--ease), opacity .2s, transform .2s var(--ease); }
+.dock__contact:hover { color: var(--on-red); background: var(--red-fill-hover); transform: scale(1.05); }
 .dock__sep { width: 24px; height: 1px; margin: 4px 0; background: var(--line); transition: margin .3s var(--ease), opacity .2s; }
 .dock__top { color: var(--ink); transition: color .2s, background-color .2s; }
 .dock__top:hover { color: var(--red); background: var(--bg); }

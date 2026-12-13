@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import Nav from "../components/Nav.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Chips from "../components/Chips.astro";
+import ProfileLink from "../components/ProfileLink.astro";
 import Mesh from "../components/Mesh.astro";
 import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
@@ -31,7 +33,6 @@ const getInTouch: Cta[] = contact ? [{ href: "#contact", label: "Get in touch", 
 const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "case-studies-click" }, ...links.slice(1)] : [...getInTouch, ...links]).slice(0, 2);
 ---
 <Base title={seo.title} description={seo.description} jsonLd={homeLd(content, Astro.site!)}>
-  <Nav name={profile.name} />
   <main id="main">
     <header class="hero wrap">
       <div>
@@ -42,7 +43,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
         <h1>{profile.headline.split(" ").map((w, i) => <>{i > 0 && " "}<span class="nowrap">{w}</span></>)}</h1>
         <p class="hero__sub">{profile.subheadline.split(" · ").map((w, i) => <>{i > 0 && " · "}<span class="nowrap">{w}</span></>)}</p>
         <p class="hero__intro">{profile.intro}</p>
-        <ul class="chips" aria-label="Core technologies">{profile.featuredTech.map((t) => <li>{t}</li>)}</ul>
+        <Chips items={profile.featuredTech} label="Core technologies" />
         <div class="btns">
           <a class="btn btn--primary" href={primary.href} data-umami-event={primary.event} data-umami-event-location="hero">{primary.label}</a>
           {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined} data-umami-event={l.event} data-umami-event-location="hero">{l.label}</a>)}
@@ -52,14 +53,12 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
     </header>
 
     <section id="expertise" class="section wrap">
-      <h2>Expertise</h2>
-      <p class="section__lede">The layers of a system, from the screen down to the infrastructure. Pick a layer to see its stack and where I've used it. Sparks mark where AI is part of the work.</p>
+      <SectionHead title="Expertise" lede="The layers of a system, from the screen down to the infrastructure. Pick a layer to see its stack and where I've used it. Sparks mark where AI is part of the work." />
       <Expertise layers={expertise} studies={studies} />
     </section>
 
     <section id="work" class="section wrap">
-      <h2>Case studies</h2>
-      <p class="section__lede">Three production systems: what they were for, what was hard, and the decisions I made.</p>
+      <SectionHead title="Case studies" lede="Three production systems: what they were for, what was hard, and the decisions I made." />
       <div class="cards" data-reveal>
         {studies.map((c) => (
           <a class="card rv" href={`/work/${c.slug}`} data-umami-event="case-study-open" data-umami-event-slug={c.slug}>
@@ -74,8 +73,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
     </section>
 
     <section id="experience" class="section wrap">
-      <h2>Experience</h2>
-      <p class="section__lede">Newest first. A filled dot marks a current role.</p>
+      <SectionHead title="Experience" lede="Newest first. A filled dot marks a current role." />
       <Timeline jobs={experience} />
       {earlier && <p class="earlier">{earlier}</p>}
       {education.length > 0 && (
@@ -92,8 +90,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
 
     <section id="workflow" class="section wrap">
       <div class="ai">
-        <h2>How I work with AI</h2>
-        <p class="section__lede">AI speeds up the drafting. Architecture, judgment and the final review stay with me.</p>
+        <SectionHead title="How I work with AI" lede="AI speeds up the drafting. Architecture, judgment and the final review stay with me." />
         <ol data-reveal>
           {workflow.map((s, i) => (
             <li class="rv"><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
@@ -104,14 +101,14 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
       {triage.length > 0 && <LogTriage incidents={triage} />}
     </section>
 
-    {contact && <ContactForm contact={contact} email={profile.email} linkedinUrl={profile.linkedinUrl} githubUrl={profile.githubUrl} />}
+    {contact && <ContactForm contact={contact} profile={profile} />}
   </main>
   <footer id={contact ? undefined : "contact"} class="footer wrap">
-    <span>Hiring for a full-stack or platform role? {contact ? <a href="#contact" data-umami-event="contact-click" data-umami-event-location="footer">Reach me here</a> : profile.email ? <a href={`mailto:${profile.email}`} data-umami-event="email-click" data-umami-event-location="footer">{profile.email}</a> : "Reach me here:"}</span>
+    <span>Hiring for a full-stack or platform role? {contact ? <a href="#contact" data-umami-event="contact-click" data-umami-event-location="footer">Reach me here</a> : profile.email ? <ProfileLink profile={profile} kind="email" location="footer">{profile.email}</ProfileLink> : "Reach me here:"}</span>
     <nav aria-label="Elsewhere">
-      {profile.linkedinUrl && <a href={profile.linkedinUrl} rel="me noopener" data-umami-event="linkedin-click" data-umami-event-location="footer">LinkedIn</a>}
-      {profile.githubUrl && <a href={profile.githubUrl} rel="me noopener" data-umami-event="github-click" data-umami-event-location="footer">GitHub</a>}
-      {profile.cvUrl && <a href={profile.cvUrl} data-umami-event="cv-download" data-umami-event-location="footer">CV</a>}
+      <ProfileLink profile={profile} kind="linkedin" location="footer">LinkedIn</ProfileLink>
+      <ProfileLink profile={profile} kind="github" location="footer">GitHub</ProfileLink>
+      <ProfileLink profile={profile} kind="cv" location="footer">CV</ProfileLink>
       <a href="/privacy/">Privacy</a>
     </nav>
   </footer>

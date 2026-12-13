@@ -49,9 +49,3 @@ export function formatMonth(ym: string): string {
   const [y, m] = ym.split("-").map(Number);
   return `${MONTHS[(m || 1) - 1]} ${y}`;
 }
-/** Decimal year for timeline maths: "2019-08" -> 2019.58. Empty means today. */
-export function toYear(ym: string): number {
-  if (!ym) { const d = new Date(); return d.getFullYear() + d.getMonth() / 12; }
-  const [y, m] = ym.split("-").map(Number);
-  return y + ((m || 1) - 1) / 12;
-}

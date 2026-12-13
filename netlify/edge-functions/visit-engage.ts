@@ -23,7 +23,7 @@ export function parseLead(raw: unknown) {
   if (!l || typeof l !== "object") return null;
   const email = str(l.email, 200);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
-  return { p_email: email, p_name: str(l.name, 100), p_company: str(l.company, 120), p_role: str(l.role, 120) };
+  return { p_email: email, p_name: str(l.name, 100), p_company: str(l.company, 120) };
 }
 
 export default async (request: Request, context: Context) => {

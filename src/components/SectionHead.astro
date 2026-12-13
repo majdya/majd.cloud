@@ -1,0 +1,7 @@
+---
+// A section's heading and its one-line lede, the same on every page.
+interface Props { title: string; lede?: string }
+const { title, lede } = Astro.props;
+---
+<h2>{title}</h2>
+{lede && <p class="section__lede">{lede}</p>}

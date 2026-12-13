@@ -1,0 +1,6 @@
+---
+// A row of technology chips (hero and case study pages).
+interface Props { items: string[]; label?: string }
+const { items, label } = Astro.props;
+---
+<ul class="chips" aria-label={label}>{items.map((t) => <li>{t}</li>)}</ul>

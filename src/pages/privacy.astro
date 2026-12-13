@@ -2,16 +2,14 @@
 // Privacy notice, linked from the footer. Keep it in step with netlify/edge-functions/visit-log.ts,
 // the Umami setup (Analytics.astro) and the contact form.
 import Base from "../layouts/Base.astro";
-import Nav from "../components/Nav.astro";
+import SectionHead from "../components/SectionHead.astro";
 import { loadContent } from "../lib/content";
 const { profile, contact } = await loadContent();
 const updated = "13 December 2026";
 ---
 <Base title={`Privacy | ${profile.name}`} description="What this site records about visits, and why.">
-  <Nav name={profile.name} />
   <main id="main" class="section wrap privacy">
-    <h2>Privacy</h2>
-    <p class="section__lede">This is a personal portfolio. I keep a log of visits so I can see who is interested in my work. Here is exactly what that means.</p>
+    <SectionHead title="Privacy" lede="This is a personal portfolio. I keep a log of visits so I can see who is interested in my work. Here is exactly what that means." />
 
     <h3>What is recorded</h3>
     <p>For each page you open: the time, the page and any link tags in its address (such as <code>?ref=</code> or <code>utm_</code>), the page that linked here, your browser's user agent and language, and your IP address. From the IP address I store an approximate location (country, region, city) and the network it belongs to (for example your company or internet provider), looked up through <a href="https://ipinfo.io" rel="noopener">IPinfo</a>.</p>
@@ -34,7 +32,7 @@ const updated = "13 December 2026";
   </main>
 </Base>
 
-<style>
+<style is:global>
   .privacy { max-width: 720px; }
   .privacy h3 { margin: 32px 0 8px; font-size: 20px; font-weight: 600; }
   .privacy p { margin: 0 0 12px; }

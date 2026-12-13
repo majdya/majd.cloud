@@ -38,7 +38,6 @@
 /* AI marks: a red spark to the left of the label, unpicked AI slabs get a faint red top, and the panel gains a "With AI" note */
 .xp__aitoggle { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 14px; font-weight: 400; min-height: 44px; padding: 0 18px; border-radius: 999px; transition: background-color .25s, color .25s, box-shadow .25s; border: 1.5px solid var(--red); background: none; color: var(--red); cursor: pointer; }
 .xp__aitoggle[aria-pressed="true"] { background: var(--red); color: var(--on-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px -8px color-mix(in srgb, var(--red) 70%, transparent); }
-.xp__aitoggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .xp__spark { fill: var(--red); opacity: 0; transition: opacity .3s; }
 .xp.ai-on .xp__spark { opacity: 1; }
 .xp.ai-on .xp__layer[data-ai]:not([aria-pressed="true"]) .xp__t { fill: var(--red-tint); }

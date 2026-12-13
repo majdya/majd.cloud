@@ -61,9 +61,10 @@ const note = last ? byPR.get(last.n) : undefined;
   <p class="bt__foot"><a href={`https://github.com/${repo}/pulls?q=is%3Apr+is%3Amerged`} rel="noopener">All pull requests on GitHub</a></p>
 </div>
 <script>
+  import type { BuildNote } from "../lib/content-types";
   // Step through the trail. The list itself is rendered at build time, and every merge to main redeploys the site.
   for (const root of document.querySelectorAll<HTMLElement>(".bt")) {
-    const notes: { pr: number | string; title: string; ai: string; decided: string }[] = JSON.parse(root.querySelector(".bt__notes")!.textContent || "[]");
+    const notes: BuildNote[] = JSON.parse(root.querySelector(".bt__notes")!.textContent || "[]");
     const byPR = new Map(notes.map((x) => [Number(x.pr), x]));
     const trail = root.querySelector<HTMLElement>(".bt__trail")!, card = root.querySelector<HTMLElement>(".bt__card")!;
 

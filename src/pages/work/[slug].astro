@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Nav from "../../components/Nav.astro";
+import Chips from "../../components/Chips.astro";
 import Icon from "../../components/Icon.astro";
 import "../../styles/case-studies.css";
 import { loadContent, type CaseStudy } from "../../lib/content";
@@ -21,7 +21,6 @@ const { profile } = content;
   imageAlt={`Case study: ${study.title} at ${study.name}. ${study.summary}`}
   jsonLd={studyLd(study, content, Astro.site!, new URL(Astro.url.pathname, Astro.site))}
 >
-  <Nav name={profile.name} />
   <main id="main" class="wrap">
     <article class="prose study">
       <a href="/#work">All case studies</a>
@@ -33,7 +32,7 @@ const { profile } = content;
       <section><h2>Problem</h2><p>{study.problem}</p></section>
       <section><h2>What I did</h2><ul>{study.decisions.map((d) => <li>{d}</li>)}</ul></section>
       {study.impact.length > 0 && <section><h2>Results</h2><ul>{study.impact.map((d) => <li>{d}</li>)}</ul></section>}
-      <section><h2>Technologies</h2><ul class="chips">{study.technologies.map((t) => <li>{t}</li>)}</ul></section>
+      <section><h2>Technologies</h2><Chips items={study.technologies} /></section>
     </article>
   </main>
 </Base>

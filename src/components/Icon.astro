@@ -1,7 +1,7 @@
 ---
 // One small line-icon set for the whole site, drawn on a 24px grid with a 1.75 stroke.
-// Content picks an icon by name (see ICON_NAMES); unknown names render nothing.
-export const ICONS: Record<string, string> = {
+// Content picks an icon by name (a key of ICONS); unknown names render nothing.
+const ICONS: Record<string, string> = {
   screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   server: '<rect x="4" y="3.5" width="16" height="7" rx="1.5"/><rect x="4" y="13.5" width="16" height="7" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/>',
   stream: '<path d="M3 8h14M14 5l3 3-3 3M21 16H7M10 13l-3 3 3 3"/>',
