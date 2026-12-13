@@ -1,0 +1,94 @@
+---
+// "Hiring? Let's talk" card for engaged visitors. It appears once, bottom left, only after real interest:
+// 25 seconds on a case study, or 90 seconds and half the page scrolled anywhere else. Never while the contact
+// form is on screen. Closing it hides it for 30 days (localStorage, no cookie).
+// A submission goes to Netlify Forms (form "intro", emailed like the contact form) and, through the /_v
+// beacon, onto the visitor's row in the Supabase visit log, so the lead shows by name in the `leads` view.
+---
+<aside class="lead" data-lead hidden aria-labelledby="lead-title">
+  <button class="lead__x" type="button" aria-label="Close" data-lead-close>×</button>
+  <h2 id="lead-title" class="lead__title">Hiring? Let's talk.</h2>
+  <p class="lead__lede">Leave your work email and I'll reply within a day with my CV and availability.</p>
+  <form name="intro" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website" class="lead__form">
+    <input type="hidden" name="form-name" value="intro" />
+    <p class="lead__trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+    <input type="hidden" name="page" value="" />
+    <label><span>Work email</span><input name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" /></label>
+    <div class="lead__row">
+      <label><span>Name</span><input name="name" maxlength="100" autocomplete="name" /></label>
+      <label><span>Company</span><input name="company" maxlength="120" autocomplete="organization" /></label>
+    </div>
+    <button class="btn btn--primary" type="submit">Send</button>
+    <p class="lead__status" role="status" aria-live="polite"></p>
+  </form>
+</aside>
+
+<style>
+  .lead { position: fixed; z-index: 10; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); max-width: 380px; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); animation: lead-in .3s var(--ease); }
+  @media (min-width: 720px) { .lead { left: 24px; bottom: 24px; right: auto; } }
+  .lead[hidden] { display: none; }
+  .lead__x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; border-radius: 50%; }
+  .lead__x:hover { color: var(--ink); background: var(--bg); }
+  .lead__title { margin: 0 32px 4px 0; font-size: 18px; font-weight: 600; }
+  .lead__lede { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+  .lead__form { display: grid; gap: 10px; }
+  .lead__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lead label { display: grid; gap: 4px; }
+  .lead label span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .lead input { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+  .lead input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-tint); }
+  .lead__status { margin: 0; font-size: 14px; }
+  .lead__status:empty { display: none; }
+  .lead__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @keyframes lead-in { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .lead { animation: none; } }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-lead]");
+  const KEY = "lead-prompt";
+  const dismissedRecently = () => { try { const t = Number(localStorage.getItem(KEY)); return t > 0 && Date.now() - t < 30 * 864e5; } catch { return false; } };
+  if (box && !dismissedRecently()) {
+    const form = box.querySelector<HTMLFormElement>("form")!;
+    const status = box.querySelector<HTMLElement>(".lead__status")!;
+    const onCaseStudy = location.pathname.startsWith("/work/");
+    const needMs = onCaseStudy ? 25_000 : 90_000;
+    let visibleMs = 0, since = document.visibilityState === "visible" ? performance.now() : -1, scroll = 0, shown = false, contactOnScreen = false;
+    const contactForm = document.querySelector(".contact__form");
+    if (contactForm && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { contactOnScreen = e.isIntersecting; }).observe(contactForm);
+    addEventListener("scroll", () => { const max = document.documentElement.scrollHeight - innerHeight; scroll = Math.max(scroll, max > 0 ? scrollY / max : 1); }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && since >= 0) { visibleMs += performance.now() - since; since = -1; }
+      else if (document.visibilityState === "visible") since = performance.now();
+    });
+    const timer = setInterval(() => {
+      const ms = visibleMs + (since >= 0 ? performance.now() - since : 0);
+      if (!shown && !contactOnScreen && ms >= needMs && (onCaseStudy || scroll >= 0.5)) {
+        shown = true; clearInterval(timer); box.hidden = false;
+        dispatchEvent(new CustomEvent("lead-action", { detail: "intro-shown" }));
+      }
+    }, 1000);
+    const close = () => { box.hidden = true; try { localStorage.setItem(KEY, String(Date.now())); } catch {} };
+    box.querySelector("[data-lead-close]")!.addEventListener("click", close);
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      (form.elements.namedItem("page") as HTMLInputElement).value = location.pathname;
+      const data = new FormData(form);
+      status.textContent = "Sending…";
+      try {
+        const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data as unknown as Record<string, string>).toString() });
+        if (!res.ok) throw new Error(String(res.status));
+        const lead = { email: data.get("email"), name: data.get("name"), company: data.get("company") };
+        navigator.sendBeacon?.("/_v", new Blob([JSON.stringify({ path: location.pathname, lead })], { type: "application/json" }));
+        dispatchEvent(new CustomEvent("lead-action", { detail: "intro-sent" }));
+        (window as any).umami?.track("intro-sent");
+        form.hidden = true;
+        box.querySelector(".lead__lede")!.textContent = `Thanks! I'll reply to ${lead.email} within a day.`;
+        try { localStorage.setItem(KEY, String(Date.now() + 3650 * 864e5)); } catch {}
+        setTimeout(() => (box.hidden = true), 6000);
+      } catch { status.textContent = "That didn't go through. Please try again."; }
+    });
+  }
+</script>

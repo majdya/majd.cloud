@@ -5,6 +5,7 @@ import "../styles/reveal.css";
 import Dock from "../components/Dock.astro";
 import Analytics from "../components/Analytics.astro";
 import Engagement from "../components/Engagement.astro";
+import LeadPrompt from "../components/LeadPrompt.astro";
 import geologica from "../assets/fonts/geologica-latin.woff2?url";
 interface Props { title: string; description?: string; noindex?: boolean; analytics?: boolean }
 const { title, noindex = false, analytics = true, description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud." } = Astro.props;
@@ -40,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot />
     <Dock />
     {analytics && import.meta.env.PROD && <Engagement />}
+    {analytics && <LeadPrompt />}
     <script>
       // Reveal each [data-reveal] group as it scrolls into view. Items inside (.rv) stagger by --i.
       const groups = document.querySelectorAll<HTMLElement>("[data-reveal]");
