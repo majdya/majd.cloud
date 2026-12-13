@@ -20,9 +20,9 @@ const { seo, profile, expertise, caseStudies, experience, earlier, education, wo
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 // `event` is the Umami custom event each button sends on click (see components/Analytics.astro).
-type Cta = { href: string; label: string; event: string };
+type Cta = { href: string; label: string; event: string; download?: string };
 const links = [
-  profile.cvUrl && { href: profile.cvUrl, label: "Download CV", event: "cv-download" },
+  profile.cvUrl && { href: profile.cvUrl, label: "Download CV", event: "cv-download", download: profile.cvUrl.startsWith("/") ? `${profile.name.replace(/\s+/g, "-")}-CV.pdf` : undefined },
   profile.email && { href: `mailto:${profile.email}`, label: "Email me", event: "email-click" },
   profile.linkedinUrl && { href: profile.linkedinUrl, label: "LinkedIn", event: "linkedin-click" },
   profile.githubUrl && { href: profile.githubUrl, label: "GitHub", event: "github-click" },
@@ -30,7 +30,7 @@ const links = [
 const hasDirect = !!(profile.cvUrl || profile.email);
 const primary: Cta = hasDirect ? links[0] : { href: "#work", label: "See case studies", event: "case-studies-click" };
 const getInTouch: Cta[] = contact ? [{ href: "#contact", label: "Get in touch", event: "contact-click" }] : [];
-const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "case-studies-click" }, ...links.slice(1)] : [...getInTouch, ...links]).slice(0, 2);
+const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "case-studies-click" }, ...getInTouch, ...links.slice(1)] : [...getInTouch, ...links]).slice(0, 2);
 ---
 <Base title={seo.title} description={seo.description} jsonLd={homeLd(content, Astro.site!)}>
   <main id="main">
@@ -45,7 +45,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
         <p class="hero__intro">{profile.intro}</p>
         <Chips items={profile.featuredTech} label="Core technologies" />
         <div class="btns">
-          <a class="btn btn--primary" href={primary.href} data-umami-event={primary.event} data-umami-event-location="hero">{primary.label}</a>
+          <a class="btn btn--primary" href={primary.href} download={primary.download} data-umami-event={primary.event} data-umami-event-location="hero">{primary.label}</a>
           {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined} data-umami-event={l.event} data-umami-event-location="hero">{l.label}</a>)}
         </div>
       </div>
