@@ -10,9 +10,11 @@ import BuildTrail from "../components/BuildTrail.astro";
 import LogTriage from "../components/LogTriage.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { loadContent } from "../lib/content";
+import { homeLd } from "../lib/seo";
 import "../styles/case-studies.css";
 import "../styles/workflow.css";
-const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact } = await loadContent();
+const content = await loadContent();
+const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact } = content;
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 // `event` is the Umami custom event each button sends on click (see components/Analytics.astro).
@@ -28,7 +30,7 @@ const primary: Cta = hasDirect ? links[0] : { href: "#work", label: "See case st
 const getInTouch: Cta[] = contact ? [{ href: "#contact", label: "Get in touch", event: "contact-click" }] : [];
 const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "case-studies-click" }, ...links.slice(1)] : [...getInTouch, ...links]).slice(0, 2);
 ---
-<Base title={seo.title} description={seo.description}>
+<Base title={seo.title} description={seo.description} jsonLd={homeLd(content, Astro.site!)}>
   <Nav name={profile.name} />
   <main id="main">
     <header class="hero wrap">

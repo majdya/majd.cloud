@@ -64,6 +64,14 @@ Custom events, under Events in Umami:
 
 To track another link, add `data-umami-event="name"` and optional `data-umami-event-<prop>="value"` attributes.
 
+## Link previews and search
+
+Every page has a canonical URL, a description, Open Graph and Twitter card tags, and a 1200×630 share image, so links look right on LinkedIn, Slack, WhatsApp and X. The home page also carries JSON-LD for the person and the site; each case study carries an Article.
+
+- Share images are drawn at build time from `content.json` by `src/lib/og.ts` (Satori and resvg, with the fonts from `@fontsource`): `/og/home.png` and `/og/<slug>.png` per published case study. Edit the content and the images follow on the next deploy. Colours are copied from the Ink theme in `base.css`.
+- Structured data is built in `src/lib/seo.ts`. Adding `linkedinUrl` to the profile adds it to `sameAs`.
+- LinkedIn caches previews: after a change, paste the URL into the [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
+
 ## Structure
 
 - `src/pages/index.astro`: the home page

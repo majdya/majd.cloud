@@ -12,6 +12,10 @@
     "astro": "^7.4.14"
   },
   "devDependencies": {
+    "@fontsource/geologica": "^5.3.1",
+    "@fontsource/martian-mono": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.65.0",
     "typescript": "^7.0.2"
   }
 }

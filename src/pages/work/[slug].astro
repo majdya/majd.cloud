@@ -4,14 +4,23 @@ import Nav from "../../components/Nav.astro";
 import Icon from "../../components/Icon.astro";
 import "../../styles/case-studies.css";
 import { loadContent, type CaseStudy } from "../../lib/content";
+import { studyLd } from "../../lib/seo";
 export async function getStaticPaths() {
   const { caseStudies } = await loadContent();
   return caseStudies.filter((c) => c.published).map((c) => ({ params: { slug: c.slug }, props: { study: c } }));
 }
 const { study } = Astro.props as { study: CaseStudy };
-const { profile } = await loadContent();
+const content = await loadContent();
+const { profile } = content;
 ---
-<Base title={`${study.title} at ${study.name} | ${profile.name}`} description={study.summary}>
+<Base
+  title={`${study.title} at ${study.name} | ${profile.name}`}
+  description={study.summary}
+  type="article"
+  image={`/og/${study.slug}.png`}
+  imageAlt={`Case study: ${study.title} at ${study.name}. ${study.summary}`}
+  jsonLd={studyLd(study, content, Astro.site!, new URL(Astro.url.pathname, Astro.site))}
+>
   <Nav name={profile.name} />
   <main id="main" class="wrap">
     <article class="prose study">
