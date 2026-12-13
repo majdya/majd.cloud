@@ -102,6 +102,6 @@ export default async (request: Request, context: Context) => {
 
 export const config = {
   path: "/*",
-  excludedPath: ["/_astro/*", "/.netlify/*"],
+  excludedPath: ["/_astro/*", "/.netlify/*", "/_v"],
   onError: "bypass",
 };

@@ -5,7 +5,7 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import { loadContent } from "../lib/content";
 const { profile, contact } = await loadContent();
-const updated = "10 December 2026";
+const updated = "13 December 2026";
 ---
 <Base title={`Privacy | ${profile.name}`} description="What this site records about visits, and why.">
   <Nav name={profile.name} />
@@ -15,6 +15,8 @@ const updated = "10 December 2026";
 
     <h3>What is recorded</h3>
     <p>For each page you open: the time, the page and any link tags in its address (such as <code>?ref=</code> or <code>utm_</code>), the page that linked here, your browser's user agent and language, and your IP address. From the IP address I store an approximate location (country, region, city) and the network it belongs to (for example your company or internet provider), looked up through <a href="https://ipinfo.io" rel="noopener">IPinfo</a>.</p>
+    <p>When you leave a page, the site also sends itself a short note with how long the page was open, how far you scrolled, and which links you used (for example contact, LinkedIn or CV). It is added to the same record. No cookies or identifiers are used for this.</p>
+    <p>If you arrived through a personal link I sent you (one ending in <code>?ref=</code>), the visit is linked to the person I sent it to.</p>
     <p>Separately, <a href="https://umami.is" rel="noopener">Umami</a> counts page views and button clicks without cookies and without storing IP addresses. This site sets no cookies.</p>
     <p>If you send a message through the contact form, I receive what you wrote and the details you entered.</p>
 

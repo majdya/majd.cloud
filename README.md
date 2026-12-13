@@ -87,7 +87,14 @@ To read it, open Supabase > Table editor:
 | View | Shows |
 | --- | --- |
 | `visit_log` | time, page, tag, came_from, company, place, device, views_from_ip; newest first, Israel time |
-| `visitor_orgs` | one line per company: views, places, tags, last seen |
+| `leads` | one line per visitor, hottest first: heat (hot, warm, cold), score, who (from `ref_links`), tag, where they came from, pages, case studies read, minutes, scroll, actions |
+| `visitor_orgs` | one line per business network (telecoms and ISPs hidden): views, places, tags, last seen |
+
+**Engagement.** [Engagement.astro](src/components/Engagement.astro) sends one first-party beacon per page (`POST /_v`, handled by [visit-engage.ts](netlify/edge-functions/visit-engage.ts)) with seconds visible, scroll depth and the `data-umami-event` links used. `record_engagement()` adds it to that visit's row.
+
+**Tagged links.** Add a row to the `ref_links` table for each person you send the site to (`tag` like `acme-dana`, `who`, `company`). Its `link` column is the URL to send. Their visits then show by name in `leads`. The tag is removed from the address bar after the visit is logged, so a forwarded link isn't credited to them.
+
+Score: tagged link 10, contact form sent 20, CV 8, contact or email click 6, LinkedIn or GitHub 4, each case study 3, each page 1 (up to 6), 2 per minute (up to 10 minutes), scrolled 75% or more 3. Hot is 20 or more, warm 8 or more.
 
 The `visits` table keeps the raw fields (IP, user agent, IPinfo answer) behind those views.
 
