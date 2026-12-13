@@ -60,6 +60,7 @@ const topics = contact.topics ?? [];
       // Analytics: count successful sends only (never the message itself), by topic. No-op without Umami.
       const topic = String(new FormData(form).get("topic") ?? "");
       (window as any).umami?.track("contact-form-sent", topic ? { topic } : undefined);
+      dispatchEvent(new CustomEvent("lead-action", { detail: "contact-form-sent" })); // visit log (Engagement.astro)
       form.reset();
       if (status) { status.textContent = form.dataset.success || "Thanks, your message is in."; status.dataset.state = "ok"; status.focus(); }
     } catch {

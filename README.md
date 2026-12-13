@@ -87,7 +87,16 @@ To read it, open Supabase > Table editor:
 | View | Shows |
 | --- | --- |
 | `visit_log` | time, page, tag, came_from, company, place, device, views_from_ip; newest first, Israel time |
-| `visitor_orgs` | one line per company: views, places, tags, last seen |
+| `leads` | one line per visitor, hottest first: heat (hot, warm, cold), score, name, email and company if they left them, source, pages, case studies read, minutes, scroll, actions |
+| `visitor_orgs` | one line per business network (telecoms and ISPs hidden): views, places, tags, last seen |
+
+**Engagement.** [Engagement.astro](src/components/Engagement.astro) sends one first-party beacon per page (`POST /_v`, handled by [visit-engage.ts](netlify/edge-functions/visit-engage.ts)) with seconds visible, scroll depth and the `data-umami-event` links used. `record_engagement()` adds it to that visit's row.
+
+**Channels.** Every visit gets a `source`: its `?ref=` tag if the link had one, otherwise the referring site mapped to `linkedin`, `github`, `search`, `x`, `meta`, or `direct`. The `channels` view counts visitors, hot and warm leads and emails per source. Ready-made tagged links are in the `ref_links` table (`link` column): `linkedin`, `linkedin-post`, `github`, `cv`, `email`, `apply`. Rows are optional; any `?ref=` tag works without one, and a row only gives it a label. The tag is removed from the address bar after the visit is logged.
+
+**"Hiring? Let's talk."** [LeadPrompt.astro](src/components/LeadPrompt.astro) shows a small card bottom left after 25 seconds on a case study, or 90 seconds plus half a page scrolled elsewhere; never over the contact form, and not again for 30 days once closed. It posts to Netlify Forms (form `intro`; set its email notification in Netlify like the contact form) and sends the details through `/_v` to `record_lead()`, so the visitor shows with name, email and company at the top of `leads`.
+
+Score: left their email 30, came from a channel (not direct or search) 5, contact form sent 20, CV 8, contact or email click 6, LinkedIn or GitHub 4, each case study 3, each page 1 (up to 6), 2 per minute (up to 10 minutes), scrolled 75% or more 3. Hot is 20 or more, warm 8 or more.
 
 The `visits` table keeps the raw fields (IP, user agent, IPinfo answer) behind those views.
 
