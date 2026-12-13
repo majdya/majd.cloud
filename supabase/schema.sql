@@ -1,6 +1,7 @@
 -- Visit log schema: the current state of Supabase project "majd-cloud" (eu-central-1), in one file.
 -- It replaces reading the five applied migrations in order (visits_log, visits_people_only,
--- visits_engagement_leads, visits_channels_self_id; portfolio_schema is the parked content tables).
+-- visits_engagement_leads, visits_channels_self_id, drop_leftovers). The parked content tables from
+-- portfolio_schema were dropped on 2026-12-13; the site's content lives in src/data/content.json.
 -- Written from the live database on 2026-12-13. Safe to re-run: every statement is create-or-replace or guarded.
 -- Used by netlify/edge-functions/visit-log.ts (insert) and visit-engage.ts (record_engagement, record_lead).
 
@@ -29,7 +30,7 @@ create table if not exists public.visits (
   scroll_pct smallint,
   actions text[],
   -- "Hiring? Let's talk" card (record_lead)
-  lead_email text, lead_name text, lead_company text, lead_role text
+  lead_email text, lead_name text, lead_company text
 );
 create index if not exists visits_created_at_idx on public.visits (created_at desc);
 create index if not exists visits_ip_idx on public.visits (ip);
@@ -99,6 +100,7 @@ revoke execute on function public.record_engagement(inet, text, integer, integer
 grant execute on function public.record_engagement(inet, text, integer, integer, text[]) to anon;
 
 -- 6. Lead card submission, onto the visitor's latest visit (same page preferred).
+-- p_role is accepted and ignored, so callers that still send it keep working.
 create or replace function public.record_lead(p_ip inet, p_path text, p_email text, p_name text, p_company text, p_role text default null)
  returns void language sql security definer set search_path to ''
 as $function$
@@ -106,7 +108,6 @@ as $function$
     lead_email = left(nullif(trim(p_email), ''), 200),
     lead_name = left(nullif(trim(p_name), ''), 100),
     lead_company = left(nullif(trim(p_company), ''), 120),
-    lead_role = left(nullif(trim(p_role), ''), 120),
     actions = (select array_agg(distinct a) from unnest(coalesce(v.actions, '{}') || array['intro-sent']) a)
   where v.id = (select id from public.visits where ip = p_ip and created_at > now() - interval '6 hours' order by (path = p_path) desc, created_at desc limit 1)
     and p_email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
