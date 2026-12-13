@@ -3,21 +3,23 @@
 // Without JavaScript the form posts normally and lands on /thanks/. With it, the form sends in the background and shows the reply in place.
 // Spam: a hidden honeypot field (bots fill it, people never see it) that Netlify drops, plus Netlify's own spam filter.
 import "../styles/contact.css";
-import type { Contact } from "../lib/content-types";
-interface Props { contact: Contact; email?: string; linkedinUrl?: string; githubUrl?: string }
-const { contact, email, linkedinUrl, githubUrl } = Astro.props;
+import type { Contact, Profile } from "../lib/content-types";
+import SectionHead from "./SectionHead.astro";
+import ProfileLink from "./ProfileLink.astro";
+interface Props { contact: Contact; profile: Profile }
+const { contact, profile } = Astro.props;
+const { email, linkedinUrl, githubUrl } = profile;
 const topics = contact.topics ?? [];
 ---
 <section id="contact" class="section wrap contact">
   <div class="contact__intro">
-    <h2>{contact.title}</h2>
-    <p class="section__lede">{contact.lede}</p>
+    <SectionHead title={contact.title} lede={contact.lede} />
     {(email || linkedinUrl || githubUrl) && (
       <p class="contact__alt">
         <span>Or reach me directly</span>
-        {email && <a href={`mailto:${email}`} data-umami-event="email-click" data-umami-event-location="contact">{email}</a>}
-        {linkedinUrl && <a href={linkedinUrl} rel="me noopener" data-umami-event="linkedin-click" data-umami-event-location="contact">LinkedIn</a>}
-        {githubUrl && <a href={githubUrl} rel="me noopener" data-umami-event="github-click" data-umami-event-location="contact">GitHub</a>}
+        <ProfileLink profile={profile} kind="email" location="contact">{email}</ProfileLink>
+        <ProfileLink profile={profile} kind="linkedin" location="contact">LinkedIn</ProfileLink>
+        <ProfileLink profile={profile} kind="github" location="contact">GitHub</ProfileLink>
       </p>
     )}
   </div>
@@ -54,11 +56,11 @@ const topics = contact.topics ?? [];
     if (button) button.disabled = true;
     if (status) { status.textContent = "Sending…"; status.dataset.state = ""; }
     try {
-      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      const data = new FormData(form);
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data as unknown as Record<string, string>).toString() });
       if (!res.ok) throw new Error(String(res.status));
       // Analytics: count successful sends only (never the message itself), by topic. No-op without Umami.
-      const topic = String(new FormData(form).get("topic") ?? "");
+      const topic = String(data.get("topic") ?? "");
       (window as any).umami?.track("contact-form-sent", topic ? { topic } : undefined);
       dispatchEvent(new CustomEvent("lead-action", { detail: "contact-form-sent" })); // visit log (Engagement.astro)
       form.reset();
