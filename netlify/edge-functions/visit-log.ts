@@ -14,7 +14,7 @@
 
 declare const Netlify: { env: { get(name: string): string | undefined } };
 interface Geo { city?: string; country?: { code?: string; name?: string }; subdivision?: { code?: string; name?: string }; latitude?: number; longitude?: number; timezone?: string; postalCode?: string }
-interface Context { ip: string; geo: Geo; waitUntil(p: Promise<unknown>): void }
+interface Context { ip: string; geo: Geo; waitUntil(p: Promise<unknown>): void; next(): Promise<Response> }
 
 const SUPABASE_URL = "https://yneacvfafqeqoriosidr.supabase.co";
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|skype|curl|wget|python|go-http|java\/|node-fetch|axios|headless|lighthouse|pingdom|uptime|monitor|scan/i;
@@ -88,10 +88,16 @@ export function shouldLog(request: Request, hosts: string[]): boolean {
   return accept === "" || accept.includes("text/html") || accept.includes("*/*");
 }
 
-export default (request: Request, context: Context) => {
+// Only a real page counts: the static site must answer 200 with HTML. Scanners probing for /.env,
+// /.git/config or /phpinfo get a 404 and are never stored.
+export const isPage = (res: Response) => res.status === 200 && (res.headers.get("content-type") ?? "").includes("text/html");
+
+export default async (request: Request, context: Context) => {
   const hosts = (env("VISITS_HOSTS") ?? "www.majd.cloud,majd.cloud").split(",").map((s) => s.trim());
-  if (shouldLog(request, hosts)) context.waitUntil(log(request, context).catch((e) => console.error("visit-log", e)));
-  return; // fall through to the static page
+  if (!shouldLog(request, hosts)) return; // fall through to the static page untouched
+  const res = await context.next();
+  if (isPage(res)) context.waitUntil(log(request, context).catch((e) => console.error("visit-log", e)));
+  return res;
 };
 
 export const config = {

@@ -80,12 +80,16 @@ To track another link, add `data-umami-event="name"` and optional `data-umami-ev
 
 Umami doesn't keep IP addresses, so a [Netlify Edge Function](netlify/edge-functions/visit-log.ts) also logs every page view on www.majd.cloud server-side, with no extra request from the browser. After the page is sent it writes one row to the Supabase table `public.visits` (project `majd-cloud`, Frankfurt): time, path, `?ref=` and `utm_` tags, referrer, user agent, language, IP, Netlify's IP location (country, region, city) and, from [IPinfo](https://ipinfo.io), the network owner (`org`, for example `AS1680 Cellcom` or a company's own network) and reverse-DNS `hostname`. Bots and link previews (LinkedInBot, Slackbot, WhatsApp) are kept but marked `is_bot`.
 
+Only visits with value are stored. The edge function skips anything that isn't a real page (404 scanner probes such as `/.env`), and a database trigger (`keep_valuable_visit`) drops bots, data-centre and VPN traffic (`visit_kind()`), and reloads of the same page from the same IP within 30 minutes.
+
 To read it, open Supabase > Table editor:
 
 | View | Shows |
 | --- | --- |
-| `visit_log` | every view, newest first, Israel time |
-| `visitor_orgs` | one line per network: views, IPs, cities, tags, last seen (bots left out) |
+| `visit_log` | time, page, tag, came_from, company, place, device, views_from_ip; newest first, Israel time |
+| `visitor_orgs` | one line per company: views, places, tags, last seen |
+
+The `visits` table keeps the raw fields (IP, user agent, IPinfo answer) behind those views.
 
 It needs one setting: in Netlify > Site configuration > Environment variables, add `VISITS_SUPABASE_KEY` (a Supabase publishable key, from Project Settings > API Keys) and redeploy. Row level security lets that key insert rows only, never read them, and it stays out of the repo so nobody can post fake visits. Rows older than 12 months are deleted nightly (pg_cron job `visits-retention`). Deploy previews and `npm run dev` log nothing. Settings are at the top of the edge function. The [privacy page](src/pages/privacy.astro) describes all of this; keep it in step.
 
