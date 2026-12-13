@@ -7,9 +7,22 @@ import Analytics from "../components/Analytics.astro";
 import Engagement from "../components/Engagement.astro";
 import LeadPrompt from "../components/LeadPrompt.astro";
 import geologica from "../assets/fonts/geologica-latin.woff2?url";
-interface Props { title: string; description?: string; noindex?: boolean; analytics?: boolean }
-const { title, noindex = false, analytics = true, description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud." } = Astro.props;
+interface Props {
+  title: string; description?: string; noindex?: boolean; analytics?: boolean;
+  /** Share image for link previews, a path under /og/ drawn by src/pages/og/[name].png.ts. */
+  image?: string; imageAlt?: string;
+  /** "website" for the home page, "article" for a case study. */
+  type?: "website" | "article";
+  /** Structured data (schema.org) for search engines, printed as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
+}
+const {
+  title, noindex = false, analytics = true, type = "website", jsonLd,
+  description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud.",
+  image = "/og/home.png", imageAlt = "Majd Yaqub, Senior Full-Stack Platform Engineer. UI, APIs, Distributed Systems, Cloud.",
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -20,11 +33,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:type" content="website" />
+    {/* Link previews (LinkedIn, Slack, WhatsApp, X...). Images are 1200x630 PNGs made at build time. */}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Majd Yaqub" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="author" content="Majd Yaqub" />
+    <meta name="theme-color" content="#f4f3ef" />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
     <meta name="color-scheme" content="light" />
     <script is:inline>
       // Before the first paint: apply a saved colour theme (Ink when none), and turn on scroll reveals
