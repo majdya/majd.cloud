@@ -2,7 +2,7 @@
 html.reveal [data-reveal] .rv {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+  transition: opacity .5s ease, transform .6s var(--ease);
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 /* the stack assembles from the bottom up: each layer settles onto the one below */

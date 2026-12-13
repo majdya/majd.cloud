@@ -25,9 +25,9 @@ const first = incidents[0];
   <p class="lt__foot">Synthetic sample logs, triaged ahead of time to show the workflow. Nothing is sent to a model from this page.</p>
 </div>
 <script>
+  import type { TriageIncident } from "../lib/content-types";
   for (const root of document.querySelectorAll<HTMLElement>(".lt")) {
-    type Inc = { name: string; lines: { text: string; group: number }[]; groups: { title: string; body: string }[]; cause: string; next: string; confirm: string };
-    const data: Inc[] = JSON.parse(root.querySelector(".lt__data")!.textContent || "[]");
+    const data: TriageIncident[] = JSON.parse(root.querySelector(".lt__data")!.textContent || "[]");
     const raw = root.querySelector<HTMLElement>(".lt__raw")!, out = root.querySelector<HTMLElement>(".lt__out")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };

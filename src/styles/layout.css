@@ -5,18 +5,15 @@
 .nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; padding-block: 10px; background: var(--nav-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
 @media (min-width: 720px) { .nav { padding-block: 16px; } }
 .nav.is-stuck { border-bottom-color: var(--line); }
-.nav__name { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-.nav__links { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; gap: 0 18px; font-weight: 400; font-size: 15px; }
-@media (max-width: 719px) { .nav__links { gap: 0 12px; font-size: 14px; } }
+.nav__name { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; flex: 1; }
+.nav__links { order: 2; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; gap: 0 18px; font-weight: 400; font-size: 15px; }
+@media (max-width: 719px) { .nav__links { flex-basis: 100%; gap: 0 12px; font-size: 14px; } }
 .nav__links::-webkit-scrollbar { display: none; }
 .nav__links a { color: var(--ink); text-decoration: none; padding-block: 8px; white-space: nowrap; }
 .nav__links a.is-cta { color: var(--red); font-weight: 600; }
 
 /* Theme picker: a swatch button beside the name on phones, after the links on wider screens */
-.nav__name { flex: 1; }
-.nav__links { order: 2; }
 .theme { position: relative; order: 1; }
-@media (max-width: 719px) { .nav__links { flex-basis: 100%; } }
 @media (min-width: 720px) { .nav__name { flex: 0 1 auto; } .nav__links { order: 1; margin-left: auto; } .theme { order: 2; } }
 .theme summary { list-style: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--hi), var(--elev-1); cursor: pointer; }
 .theme summary::-webkit-details-marker { display: none; }
