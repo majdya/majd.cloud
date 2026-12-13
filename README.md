@@ -59,6 +59,7 @@ Custom events, under Events in Umami:
 | `contact-form-sent` | The contact form sent successfully | `topic` |
 | `case-studies-click` | Hero "Case studies" button | `location` |
 | `case-study-open` | A case study card | `slug` |
+| `post-open` | A Writing post card on the home page or /writing/ | `slug`, `location` |
 | `linkedin-click`, `github-click`, `email-click` | Those links anywhere | `location` |
 | `cv-download` | CV link (shows when `cvUrl` is set) | `location` |
 
@@ -66,9 +67,9 @@ To track another link, add `data-umami-event="name"` and optional `data-umami-ev
 
 ## Link previews and search
 
-Every page has a canonical URL, a description, Open Graph and Twitter card tags, and a 1200×630 share image, so links look right on LinkedIn, Slack, WhatsApp and X. The home page also carries JSON-LD for the person and the site; each case study carries an Article.
+Every page has a canonical URL, a description, Open Graph and Twitter card tags, and a 1200×630 share image, so links look right on LinkedIn, Slack, WhatsApp and X. The home page also carries JSON-LD for the person and the site; each case study carries an Article and each post a BlogPosting.
 
-- Share images are drawn at build time from `content.json` by `src/lib/og.ts` (Satori and resvg, with the fonts from `@fontsource`): `/og/home.png` and `/og/<slug>.png` per published case study. Edit the content and the images follow on the next deploy. Colours are copied from the Ink theme in `base.css`.
+- Share images are drawn at build time from `content.json` by `src/lib/og.ts` (Satori and resvg, with the fonts from `@fontsource`): `/og/home.png`, `/og/<slug>.png` per published case study and `/og/writing-<slug>.png` per post. Edit the content and the images follow on the next deploy. Colours are copied from the Ink theme in `base.css`.
 - Structured data is built in `src/lib/seo.ts`. Adding `linkedinUrl` to the profile adds it to `sameAs`.
 - LinkedIn caches previews: after a change, paste the URL into the [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
 
@@ -76,6 +77,7 @@ Every page has a canonical URL, a description, Open Graph and Twitter card tags,
 
 - `src/pages/index.astro`: the home page
 - `src/pages/work/[slug].astro`: one page per published case study
+- `src/pages/writing/`: the Writing index and one page per post (see Writing below)
 - `src/pages/admin.astro`: the local content editor
 - `src/lib/content.ts`, `src/lib/content-types.ts`, `src/lib/sources/`: content loading, schema and sources
 - `src/components/Mesh.astro`: the interactive pipeline in the hero (paused for visitors who prefer reduced motion)
@@ -85,6 +87,20 @@ Every page has a canonical URL, a description, Open Graph and Twitter card tags,
 - `scripts/content-api.mjs`: the dev-only `/api/content` route behind the editor
 - `src/components/SectionHead.astro`, `Chips.astro`, `ProfileLink.astro`: shared pieces (section heading and lede, technology chips, profile links with their analytics events)
 - `supabase/schema.sql`: the visit log database
+
+## Writing
+
+Posts are Markdown files in `src/content/writing/`; the file name is the URL (`/writing/<file-name>/`). Front matter:
+
+```yaml
+title: A visit log that keeps only people
+summary: One or two sentences, used on the card, as the meta description and on the share image.
+date: 2026-12-13
+tags: [PostgreSQL, Netlify Edge Functions]
+draft: true   # optional: shows in `npm run dev` only, never on the live site
+```
+
+A new post gets its page, a card on the home page (newest three) and on `/writing/`, a share image, a sitemap entry and BlogPosting JSON-LD on the next deploy. Code blocks use the theme's code colours (no syntax highlighter).
 
 ## Visit log (who visits)
 

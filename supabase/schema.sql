@@ -77,7 +77,7 @@ create or replace function public.keep_valuable_visit()
 as $function$
 begin
   if public.visit_kind(new) <> 'person' then return null; end if;
-  if not (new.path = '/' or new.path ~ '^/(privacy|thanks)/$' or new.path ~ '^/work/[a-z0-9-]+/$') then return null; end if;
+  if not (new.path = '/' or new.path ~ '^/(privacy|thanks)/$' or new.path ~ '^/work/[a-z0-9-]+/$' or new.path ~ '^/writing/([a-z0-9-]+/)?$') then return null; end if;
   if exists (select 1 from public.visits v where v.ip = new.ip and v.path = new.path and v.created_at > now() - interval '30 minutes') then return null; end if;
   return new;
 end

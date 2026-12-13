@@ -43,3 +43,18 @@ export function studyLd(study: CaseStudy, content: Content, site: URL, pageUrl: 
     author: person(content, site),
   };
 }
+
+/** A Writing post: a blog posting by the person. */
+export function postLd(post: { title: string; summary: string; date: Date; tags: string[] }, slug: string, content: Content, site: URL, pageUrl: URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    url: pageUrl.href,
+    datePublished: post.date.toISOString().slice(0, 10),
+    image: new URL(`/og/writing-${slug}.png`, site).href,
+    keywords: post.tags.join(", "),
+    author: person(content, site),
+  };
+}

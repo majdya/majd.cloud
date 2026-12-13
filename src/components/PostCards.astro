@@ -1,0 +1,17 @@
+---
+// Writing posts as cards (home page and /writing/), in the case study card style.
+import "../styles/case-studies.css";
+import { postDate, readMinutes, type Post } from "../lib/writing";
+interface Props { posts: Post[]; location: string }
+const { posts, location } = Astro.props;
+---
+<div class="cards cards--posts" data-reveal>
+  {posts.map((p) => (
+    <a class="card rv" href={`/writing/${p.id}/`} data-umami-event="post-open" data-umami-event-slug={p.id} data-umami-event-location={location}>
+      <span class="card__meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{postDate(p.data.date)}</time> · {readMinutes(p.body)} min read</span>
+      <span class="card__title">{p.data.title}</span>
+      <span class="card__summary">{p.data.summary}</span>
+      {p.data.tags.length > 0 && <span class="card__tags">{p.data.tags.join(", ")}</span>}
+    </a>
+  ))}
+</div>
