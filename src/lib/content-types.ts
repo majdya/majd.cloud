@@ -34,6 +34,8 @@ export interface Content {
   /** owner/name of this site's repository; its merged PRs make the build trail. Empty hides the trail. */
   siteRepo?: string;
   buildNotes?: BuildNote[];
+  /** Slug of the case study about how this site was built. It shows in the AI section instead of with the production case studies. */
+  workflowStudy?: string;
   /** Sample incidents for the log triage demo. Empty hides it. */
   triage?: TriageIncident[];
   /** The contact form at the end of the home page. Missing hides it. */

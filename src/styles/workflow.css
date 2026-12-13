@@ -10,3 +10,10 @@
 .ai__step .icon { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: var(--red-tint); }
 .ai h3 { margin: 8px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .ai p { margin: 0; color: var(--muted); }
+.ai__study { display: grid; gap: 6px; margin-top: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--edge); border-radius: 16px; box-shadow: var(--hi), var(--elev-1); color: var(--ink); text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.ai__study:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--blue) 35%, var(--edge)); box-shadow: var(--hi), var(--elev-2); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ai__study { transition: none; } .ai__study:hover { transform: none; } }
+.ai__study-meta { font-family: var(--mono); font-size: 12px; color: var(--red); }
+.ai__study-title { font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.ai__study-title::after { content: " →"; color: var(--blue); }
+.ai__study-summary { color: var(--muted); max-width: 70ch; }
