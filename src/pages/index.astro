@@ -9,6 +9,7 @@ import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
 import Avatar from "../components/Avatar.astro";
 import Lights from "../components/Lights.astro";
+import Ornament from "../components/Ornament.astro";
 import BuildTrail from "../components/BuildTrail.astro";
 import LogTriage from "../components/LogTriage.astro";
 import ContactForm from "../components/ContactForm.astro";
@@ -19,6 +20,7 @@ import "../styles/workflow.css";
 const content = await loadContent();
 const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact } = content;
 const season = content.season?.enabled ? content.season : null;
+const hunt = !!season?.hunt;
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 // `event` is the Umami custom event each button sends on click (see components/Analytics.astro).
@@ -64,7 +66,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
           {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined} data-umami-event={l.event} data-umami-event-location="hero">{l.label}</a>)}
         </div>
       </div>
-      <Mesh />
+      <Mesh goats={!!season?.goats}>{hunt && <Ornament id="hero" tone="gold" cls="orn--stage" />}</Mesh>
     </header>
 
     <section id="expertise" class="section wrap">
@@ -73,7 +75,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
     </section>
 
     <section id="work" class="section wrap">
-      <SectionHead title="Case studies" lede="Three production systems: what they were for, what was hard, and the decisions I made." />
+      <SectionHead title="Case studies" lede="Three production systems: what they were for, what was hard, and the decisions I made.">{hunt && <Ornament id="work" />}</SectionHead>
       <div class="cards" data-reveal>
         {studies.map((c) => (
           <a class="card rv" href={`/work/${c.slug}`} data-umami-event="case-study-open" data-umami-event-slug={c.slug}>
@@ -93,7 +95,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
       {earlier && <p class="earlier">{earlier}</p>}
       {education.length > 0 && (
         <div class="edu" data-reveal>
-          <h3><Icon name="cap" size={22} />Education and courses</h3>
+          <h3><Icon name="cap" size={22} />Education and courses{hunt && <Ornament id="edu" tone="gold" />}</h3>
           <ul>
             {education.map((e) => (
               <li class="rv"><span class="edu__name">{e.name}</span><span class="edu__period">{e.period}</span><span class="edu__detail">{e.detail}</span></li>
@@ -105,7 +107,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
 
     <section id="workflow" class="section wrap">
       <div class="ai">
-        <SectionHead title="How I work with AI" lede="AI speeds up the drafting. Architecture, judgment and the final review stay with me." />
+        <SectionHead title="How I work with AI" lede="AI speeds up the drafting. Architecture, judgment and the final review stay with me.">{hunt && <Ornament id="ai" />}</SectionHead>
         <ol data-reveal>
           {workflow.map((s, i) => (
             <li class="rv"><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
@@ -125,6 +127,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
       <ProfileLink profile={profile} kind="github" location="footer">GitHub</ProfileLink>
       <ProfileLink profile={profile} kind="cv" location="footer">CV</ProfileLink>
       <a href="/privacy/">Privacy</a>
+      {hunt && <Ornament id="footer" tone="gold" />}
     </nav>
   </footer>
 </Base>

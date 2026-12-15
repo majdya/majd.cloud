@@ -39,6 +39,18 @@ export interface Season {
   hat: boolean;
   /** A Christmas tree emoji in place of the back-to-top arrow on the floating dock. */
   tree?: boolean;
+  /** A gift emoji in place of the envelope on the dock's Contact button. */
+  gift?: boolean;
+  /** A bell emoji on the theme-menu button. */
+  bell?: boolean;
+  /** A star as the browser tab icon. */
+  star?: boolean;
+  /** Clicking the hero diagram turns background traffic into goats for a few seconds. */
+  goats?: boolean;
+  /** Ornament hunt: five ornaments hidden on the home page, a counter in the dock, and a "Get in touch" message when all are found. */
+  hunt?: boolean;
+  /** Typing "xmas" or the Konami code brings a blizzard and Santa's sleigh. */
+  code?: boolean;
   /** String of lights: "top" (under the top bar), "headline" (over the hero title) or "" for none. */
   lights: "top" | "headline" | "";
 }

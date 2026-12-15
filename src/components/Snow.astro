@@ -16,7 +16,7 @@ import "../styles/season.css";
 
   if (canvas && ctx && root.classList.contains("xmas")) {
     type Flake = { x: number; y: number; r: number; vy: number; sway: number; ph: number; a: number };
-    let w = 0, h = 0, dpr = 1, flakes: Flake[] = [], edge = "#8c93a6", raf = 0, last = 0;
+    let blizzard = false, w = 0, h = 0, dpr = 1, flakes: Flake[] = [], edge = "#8c93a6", raf = 0, last = 0;
     const make = (y?: number): Flake => ({
       x: Math.random() * w, y: y ?? Math.random() * h, r: 2 + Math.random() * 3.5,
       vy: 14 + Math.random() * 26, sway: 6 + Math.random() * 14, ph: Math.random() * Math.PI * 2, a: 0.55 + Math.random() * 0.4,
@@ -26,7 +26,7 @@ import "../styles/season.css";
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, Math.max(24, (w * h) / 26000)));
+      const n = Math.round(Math.min(70, Math.max(24, (w * h) / 26000))) * (blizzard ? 4 : 1);
       while (flakes.length < n) flakes.push(make());
       flakes.length = n;
     };
@@ -46,7 +46,7 @@ import "../styles/season.css";
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
-        f.y += f.vy * dt; f.ph += dt * 0.8;
+        f.y += f.vy * dt * (blizzard ? 2.4 : 1); f.ph += dt * 0.8;
         if (f.y - f.r > h) Object.assign(f, make(-4));
         ctx.globalAlpha = f.a;
         flake(f.x + Math.sin(f.ph) * f.sway, f.y, f.r, f.ph * 0.5);
@@ -55,7 +55,7 @@ import "../styles/season.css";
     };
     const run = () => {
       cancelAnimationFrame(raf); last = 0;
-      const live = on && !reduce.matches && !document.hidden;
+      const live = (on || blizzard) && !reduce.matches && !document.hidden;
       canvas.style.visibility = live ? "" : "hidden";
       if (live) raf = requestAnimationFrame(frame);
     };
@@ -65,6 +65,13 @@ import "../styles/season.css";
     document.addEventListener("visibilitychange", run);
     reduce.addEventListener?.("change", run);
     new MutationObserver(readColour).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    // Secret code (season.code, SeasonFun.astro): a 10-second blizzard, even if the visitor switched snow off.
+    let calm = 0;
+    addEventListener("season:blizzard", () => {
+      blizzard = true; size(); run();
+      clearTimeout(calm);
+      calm = window.setTimeout(() => { blizzard = false; size(); run(); }, 10000);
+    });
     pick?.addEventListener("click", () => {
       on = !on;
       try { on ? localStorage.removeItem("snow") : localStorage.setItem("snow", "off"); } catch {}

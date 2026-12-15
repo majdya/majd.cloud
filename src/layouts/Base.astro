@@ -9,6 +9,7 @@ import Analytics from "../components/Analytics.astro";
 import Engagement from "../components/Engagement.astro";
 import LeadPrompt from "../components/LeadPrompt.astro";
 import Snow from "../components/Snow.astro";
+import SeasonFun from "../components/SeasonFun.astro";
 import geologica from "../assets/fonts/geologica-latin.woff2?url";
 import { loadContent } from "../lib/content";
 interface Props {
@@ -79,6 +80,10 @@ const imageUrl = new URL(image, Astro.site);
       try { saved = localStorage.getItem("theme"); } catch (e) {}
       if (["dark", "brass", "copper"].includes(saved) || (saved === "xmas" && festive)) root.dataset.theme = saved;
       else if (!saved && festive && season.theme) root.dataset.theme = "xmas";
+      if (festive && season.star) addEventListener("DOMContentLoaded", () => {
+        const icon = document.querySelector('link[rel="icon"]');
+        if (icon) icon.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">⭐</text></svg>');
+      });
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("reveal");
     </script>
     <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
@@ -89,7 +94,8 @@ const imageUrl = new URL(image, Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     {nav && <Nav name={profile.name} season={season} />}
     <slot />
-    <Dock tree={!!season?.tree} />
+    <Dock tree={!!season?.tree} gift={!!season?.gift} hunt={!!season?.hunt} />
+    {season && (season.hunt || season.code) && <SeasonFun season={season} />}
     {season?.snow && <Snow />}
     {analytics && import.meta.env.PROD && <Engagement />}
     {analytics && <LeadPrompt />}

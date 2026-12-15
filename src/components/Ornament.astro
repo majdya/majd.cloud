@@ -1,0 +1,13 @@
+---
+// One hidden ornament for the Christmas hunt (season.hunt). Hidden outside the season; found ones stay hidden (localStorage "ornaments").
+interface Props { id: string; tone?: "red" | "gold"; cls?: string }
+const { id, tone = "red", cls = "" } = Astro.props;
+---
+<button type="button" class={`orn orn--${tone} xmas-only ${cls}`} data-orn={id} aria-label="A hidden Christmas ornament. Collect it" title="You found an ornament!">
+  <svg viewBox="0 0 20 24" width="16" height="19" aria-hidden="true">
+    <path class="orn__hook" d="M10 1.5a2 2 0 0 1 2 2" fill="none" />
+    <rect class="orn__cap" x="7" y="3.5" width="6" height="4" rx="1" />
+    <circle class="orn__ball" cx="10" cy="15" r="8" />
+    <path class="orn__shine" d="M6 12.5a5 5 0 0 1 3-3" fill="none" />
+  </svg>
+</button>

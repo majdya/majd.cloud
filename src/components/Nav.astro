@@ -22,7 +22,7 @@ const themes = [
     <a class="is-cta" href="/#contact" data-umami-event="contact-click" data-umami-event-location="nav">Contact</a>
   </div>
   <details class="theme">
-    <summary aria-label="Colour theme"><span class="theme__sw" aria-hidden="true"></span></summary>
+    <summary aria-label="Colour theme"><span class={season?.bell ? "theme__sw xmas-hide" : "theme__sw"} aria-hidden="true"></span>{season?.bell && <span class="theme__bell xmas-only" aria-hidden="true">🔔</span>}</summary>
     <div class="theme__menu" role="group" aria-label="Colour theme">
       {themes.map((t) => (
         <button type="button" class={"seasonal" in t ? "xmas-only" : undefined} data-theme-pick={t.id} aria-pressed="false">

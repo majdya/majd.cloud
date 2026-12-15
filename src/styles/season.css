@@ -52,3 +52,49 @@ html.xmas .nav:has(.lights--top) ~ main .hero { padding-top: 46px; }
 /* Christmas tree emoji on the dock's back-to-top button (season.tree): replaces the arrow while the season is on */
 html.xmas .xmas-hide { display: none !important; }
 .dock__tree { font-size: 20px; line-height: 1; }
+
+/* Small emoji swaps (season.tree / gift / bell) */
+.theme__bell { font-size: 18px; line-height: 1; }
+.dock__contact .dock__tree { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
+
+/* Goats (season.goats): background dots wear a goat for a few seconds after a click on the diagram */
+.mesh.goats .pk:not(.hero) { opacity: 0; }
+.mesh .goat { font-size: 15px; pointer-events: none; }
+
+/* Ornament hunt (season.hunt) */
+.orn { display: inline-grid; place-items: center; vertical-align: middle; width: 28px; height: 28px; margin: -6px 0 -6px 6px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transform-origin: 50% 10%; }
+.orn[hidden] { display: none !important; }
+.orn__ball { fill: var(--red); }
+.orn--gold .orn__ball { fill: #e2a722; }
+.orn__cap { fill: color-mix(in srgb, var(--ink) 55%, #c9a227); }
+.orn__hook { stroke: var(--muted); stroke-width: 1.2; }
+.orn__shine { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.6; stroke-linecap: round; }
+.orn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.orn--stage { position: absolute; z-index: 2; right: 3.5%; top: 48%; margin: 0; } /* the empty lower part of the Cloud lane */
+.sim__stage { position: relative; }
+.orn.is-got { pointer-events: none; animation: orn-got .45s var(--ease) forwards; }
+@keyframes orn-got { to { transform: translateY(-14px) scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .orn { animation: orn-swing 3.4s ease-in-out infinite; }
+  .orn:hover { animation-duration: .8s; }
+  @keyframes orn-swing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+}
+.dock__hunt { display: grid; justify-items: center; gap: 1px; padding: 6px 0 4px; font: 600 10px/1 var(--mono); color: var(--ink); cursor: help; }
+.dock__hunt[hidden] { display: none !important; }
+.dock__hunt.is-bump { animation: hunt-bump .5s var(--ease); }
+@keyframes hunt-bump { 40% { transform: scale(1.35); color: var(--red); } }
+.hunt-done { position: fixed; z-index: 30; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(92vw, 380px); padding: 20px 20px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); text-align: center; }
+.hunt-done[hidden] { display: none !important; }
+.hunt-done__t { margin: 0 0 6px; font-weight: 700; font-size: 18px; }
+.hunt-done__b { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.hunt-done__x { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+
+/* Secret code (season.code): Santa's sleigh across the top of the page */
+.sleigh { position: fixed; z-index: 9; top: 18vh; left: 0; font-size: 34px; white-space: nowrap; pointer-events: none; transform: translateX(-110%) scaleX(-1); }
+.sleigh[hidden] { display: none !important; }
+.sleigh.is-flying { animation: sleigh 6s linear forwards; }
+@keyframes sleigh {
+  0% { transform: translate(-30vw, 6vh) scaleX(-1); }
+  50% { transform: translate(50vw, -2vh) scaleX(-1); }
+  100% { transform: translate(110vw, 4vh) scaleX(-1); }
+}
