@@ -7,6 +7,7 @@ import Dock from "../components/Dock.astro";
 import Analytics from "../components/Analytics.astro";
 import Engagement from "../components/Engagement.astro";
 import LeadPrompt from "../components/LeadPrompt.astro";
+import Snow from "../components/Snow.astro";
 import geologica from "../assets/fonts/geologica-latin.woff2?url";
 import { loadContent } from "../lib/content";
 interface Props {
@@ -64,6 +65,9 @@ const imageUrl = new URL(image, Astro.site);
       // only when JavaScript runs and the visitor hasn't asked for less motion.
       try { const t = localStorage.getItem("theme"); if (["dark", "brass", "copper"].includes(t)) document.documentElement.dataset.theme = t; } catch (e) {}
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal");
+      // Christmas touch from 1 Dec to 6 Jan, by the visitor's date. ?season=xmas previews it any day.
+      const d = new Date();
+      if (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) || location.search.includes("season=xmas")) document.documentElement.classList.add("xmas");
     </script>
     <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -74,6 +78,7 @@ const imageUrl = new URL(image, Astro.site);
     {nav && <Nav name={profile.name} />}
     <slot />
     <Dock />
+    <Snow />
     {analytics && import.meta.env.PROD && <Engagement />}
     {analytics && <LeadPrompt />}
     <script>

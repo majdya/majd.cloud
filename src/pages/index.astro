@@ -37,7 +37,14 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
     <header class="hero wrap">
       <div>
         <div class="hero__id">
-          <Avatar name={profile.name} photo={profile.photo} variant={profile.avatar} />
+          <span class="hero__av">
+            <Avatar name={profile.name} photo={profile.photo} variant={profile.avatar} />
+            <svg class="xmas-hat xmas-only" viewBox="0 0 56 48" aria-hidden="true">
+              <path class="xmas-hat__cone" d="M8 38 C12 20 24 6 42 6 C46 6 49 10 47 14 C40 16 38 26 40 38 Z" />
+              <rect class="xmas-hat__fur" x="4" y="34" width="40" height="10" rx="5" />
+              <circle class="xmas-hat__fur" cx="47" cy="12" r="5" />
+            </svg>
+          </span>
           <span class="hero__name">{profile.name}</span>
         </div>
         <h1>{profile.headline.split(" ").map((w, i) => <>{i > 0 && " "}<span class="nowrap">{w}</span></>)}</h1>
