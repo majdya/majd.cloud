@@ -23,7 +23,7 @@ const { profile } = content;
 >
   <main id="main" class="wrap">
     <article class="prose study">
-      <a href="/#work">All case studies</a>
+      {study.slug === content.workflowStudy ? <a href="/#workflow">How I work with AI</a> : <a href="/#work">All case studies</a>}
       <span class="card__icon study__icon"><Icon name={study.icon} size={28} /></span>
       <p class="study__meta">{study.name}, {study.role}, {study.period}</p>
       <h1>{study.title}</h1>

@@ -230,6 +230,43 @@
       ],
       "published": true,
       "icon": "eye"
+    },
+    {
+      "slug": "how-this-site-was-built",
+      "name": "majd.cloud",
+      "title": "How this site was built with AI",
+      "summary": "This portfolio, shipped in 37 merged pull requests over six days by AI coding agents working in parallel, with me deciding the design and approving every merge.",
+      "role": "Owner, architect and reviewer",
+      "period": "Dec 2026",
+      "context": "I wanted a portfolio that shows how I work, not only where I've worked. I built it with Claude Code projects: one coordinating session that I talk to, and separate threads that each take one piece of work, such as the hero, the colour themes or the visit log, from a request to a pull request.",
+      "problem": "Agents write code quickly. The hard part is keeping that speed reviewable and honest: changes small enough to read properly, copy that never claims something I haven't done, and proof that a refactor didn't quietly change how the site looks or behaves.",
+      "decisions": [
+        "Small stacked pull requests from the first day. The first version arrived as one large PR, so I closed it and had it split into ten stacked PRs (skeleton, content layer, layout, case studies and so on), each based on the one before and reviewed on its own.",
+        "One coordinator, many threads. Each piece of work ran in its own thread on its own branch, often several at once. The coordinator kept a shared project memory of my decisions, the code conventions and what the site must never claim, so new threads started with the same rules.",
+        "Prototypes before builds. For the hero, the expertise stack, the colour themes and the phone layouts, the agents built working options side by side. I picked or combined one, and only then was it built into the site.",
+        "Hard rules on content. No invented metrics: evidence I can't back up goes to an admin-only list instead of onto a page, and the AI claims on this site are limited to what I actually do.",
+        "Verification by tools, not by eye. Each change was built and driven in Playwright at phone and desktop widths. Refactors were compared screenshot by screenshot against main; the cleanup in PR 39 checked 5 pages in 4 themes on desktop and phone, and all 40 were pixel-identical.",
+        "Infrastructure through connectors, with production behind my approval. The agents wrote and applied the Supabase schema for the visit log and checked Netlify deploys through its API. Changes to live data, like dropping old tables, waited for my go-ahead.",
+        "A person merges. Agents open the pull requests; I review them, ask for changes and merge. Nothing reaches main, and so nothing deploys, without me."
+      ],
+      "impact": [
+        "39 pull requests opened and 37 merged between 8 and 13 December 2026, in 69 commits. The other two were the replaced first version and a preview-only PR.",
+        "An agent-led performance audit cut the home page's first load from 530 KB to 131 KB (PR 24), mostly by self-hosting the fonts and moving a GitHub call to build time.",
+        "The build trail in the AI section of the home page lists every merged PR with what AI drafted and what I decided."
+      ],
+      "technologies": [
+        "Claude Code",
+        "Astro",
+        "TypeScript",
+        "Playwright",
+        "GitHub",
+        "Netlify",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "confirm": [],
+      "published": true,
+      "icon": "spark"
     }
   ],
   "experience": [
@@ -679,6 +716,7 @@
     ],
     "success": "Thanks, your message is in. I'll reply to the email you gave."
   },
+  "workflowStudy": "how-this-site-was-built",
   "season": {
     "enabled": true,
     "name": "xmas",

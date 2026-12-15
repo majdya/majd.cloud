@@ -18,10 +18,12 @@ import { homeLd } from "../lib/seo";
 import "../styles/case-studies.css";
 import "../styles/workflow.css";
 const content = await loadContent();
-const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact } = content;
+const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact, workflowStudy } = content;
 const season = content.season?.enabled ? content.season : null;
 const hunt = !!season?.hunt;
-const studies = caseStudies.filter((c) => c.published);
+const published = caseStudies.filter((c) => c.published);
+const studies = published.filter((c) => c.slug !== workflowStudy);
+const siteStudy = published.find((c) => c.slug === workflowStudy);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 // `event` is the Umami custom event each button sends on click (see components/Analytics.astro).
 type Cta = { href: string; label: string; event: string };
@@ -113,6 +115,13 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
             <li class="rv"><span class="ai__step"><Icon name={s.icon} size={18} />Step {i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
           ))}
         </ol>
+        {siteStudy && (
+          <a class="ai__study" href={`/work/${siteStudy.slug}`} data-umami-event="case-study-open" data-umami-event-slug={siteStudy.slug}>
+            <span class="ai__study-meta">Case study</span>
+            <span class="ai__study-title">{siteStudy.title}</span>
+            <span class="ai__study-summary">{siteStudy.summary}</span>
+          </a>
+        )}
       </div>
       {siteRepo && <BuildTrail repo={siteRepo} notes={buildNotes} />}
       {triage.length > 0 && <LogTriage incidents={triage} />}
