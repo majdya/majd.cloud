@@ -1,7 +1,5 @@
 ---
 import "../styles/hero-animation.css";
-interface Props { /** season.goats: a click on the diagram turns background traffic into goats for a few seconds (Christmas season only) */ goats?: boolean }
-const { goats = false } = Astro.props;
 // Hero: one request moving left to right through the layers of a system (UI, APIs, distributed systems, cloud).
 // A guided request stops at each part with a caption, alternating a read (cache miss, then fill) and a write
 // (queue, worker, database, live update). Background traffic flows around it. Visitors can change the traffic,
@@ -10,7 +8,7 @@ const { goats = false } = Astro.props;
 // for whoever is on call; a person still confirms before the worker restarts.
 // Everything is simulated, pauses when off screen, and stops under reduced motion.
 ---
-<figure class="sim" data-goats={goats ? "" : undefined}>
+<figure class="sim">
   <div class="sim__track">
     <p class="sim__cap" aria-live="polite"><span class="n"></span><span class="t"></span></p>
     <div class="sim__steps" role="group" aria-label="Steps">
@@ -55,27 +53,12 @@ const { goats = false } = Astro.props;
     const s = { fig, svg, bg, mid, top, t: 0, movers: new Set(), timers: [], ticks: [], visible: true };
     s.say = (x) => (note.textContent = x);
     s.after = (sec, fn) => s.timers.push({ at: s.t + sec, fn });
-    s.place = (m, p) => {
-      m.x = p.x; m.y = p.y; m.el.setAttribute("cx", p.x.toFixed(1)); m.el.setAttribute("cy", p.y.toFixed(1));
-      // Christmas goats: while s.goat is on, background dots wear a goat (the circle is hidden by CSS)
-      if (s.goat && !m.hero && !m.g) { m.g = E("text", { class: "goat", "text-anchor": "middle", "dominant-baseline": "central" }, top); m.g.textContent = "🐐"; }
-      else if (!s.goat && m.g) { m.g.remove(); m.g = null; }
-      if (m.g) { m.g.setAttribute("x", p.x.toFixed(1)); m.g.setAttribute("y", p.y.toFixed(1)); }
-    };
+    s.place = (m, p) => { m.x = p.x; m.y = p.y; m.el.setAttribute("cx", p.x.toFixed(1)); m.el.setAttribute("cy", p.y.toFixed(1)); };
     s.dot = (p, cls = "pk", r = 4) => ({ el: E("circle", { cx: p.x, cy: p.y, r, class: cls }, top), x: p.x, y: p.y });
     s.move = (m, to, done, speed = 240) => { m.hold = false; m.from = { x: m.x, y: m.y }; m.to = to; m.k = 0; m.len = Math.hypot(to.x - m.x, to.y - m.y) || 1; m.speed = speed; m.done = done; s.movers.add(m); return m; };
     s.path = (m, pts, done, speed) => { const [h, ...r] = pts; s.move(m, h, r.length ? () => s.path(m, r, done, speed) : done, speed); };
     s.fly = (from, to, cls, done, speed, r) => s.move(s.dot(from, cls, r), to, done, speed);
-    s.kill = (m) => { m.el.remove(); m.g?.remove(); s.movers.delete(m); m.dead = true; };
-    if (fig.hasAttribute("data-goats")) {
-      let calm = 0;
-      svg.addEventListener("click", () => {
-        if (!document.documentElement.classList.contains("xmas")) return;
-        s.goat = true; svg.classList.add("goats");
-        clearTimeout(calm);
-        calm = setTimeout(() => { s.goat = false; svg.classList.remove("goats"); }, 6000);
-      });
-    }
+    s.kill = (m) => { m.el.remove(); s.movers.delete(m); m.dead = true; };
     s.line = (a, b, cls = "ln") => E("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls }, bg);
     s.tap = (g, txt) => { const f = () => s.say(typeof txt === "function" ? txt() : txt); g.addEventListener("click", f); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); };
     s.node = (p, label, txt, { r = 9, cls = "hub", ly = -18 } = {}) => {

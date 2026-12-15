@@ -66,7 +66,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
           {secondary.map((l) => <a class="btn btn--ghost" href={l.href} rel={l.href.startsWith("http") ? "me noopener" : undefined} data-umami-event={l.event} data-umami-event-location="hero">{l.label}</a>)}
         </div>
       </div>
-      <Mesh goats={!!season?.goats}>{hunt && <Ornament id="hero" tone="gold" cls="orn--stage" />}</Mesh>
+      <Mesh>{hunt && <Ornament id="hero" tone="gold" cls="orn--stage" />}</Mesh>
     </header>
 
     <section id="expertise" class="section wrap">

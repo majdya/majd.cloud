@@ -57,10 +57,6 @@ html.xmas .xmas-hide { display: none !important; }
 .theme__bell { font-size: 18px; line-height: 1; }
 .dock__contact .dock__tree { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
 
-/* Goats (season.goats): background dots wear a goat for a few seconds after a click on the diagram */
-.mesh.goats .pk:not(.hero) { opacity: 0; }
-.mesh .goat { font-size: 15px; pointer-events: none; }
-
 /* Ornament hunt (season.hunt) */
 .orn { display: inline-grid; place-items: center; vertical-align: middle; width: 28px; height: 28px; margin: -6px 0 -6px 6px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transform-origin: 50% 10%; }
 .orn[hidden] { display: none !important; }

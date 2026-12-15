@@ -45,8 +45,6 @@ export interface Season {
   bell?: boolean;
   /** A star as the browser tab icon. */
   star?: boolean;
-  /** Clicking the hero diagram turns background traffic into goats for a few seconds. */
-  goats?: boolean;
   /** Ornament hunt: five ornaments hidden on the home page, a counter in the dock, and a "Get in touch" message when all are found. */
   hunt?: boolean;
   /** Typing "xmas" or the Konami code brings a blizzard and Santa's sleigh. */
