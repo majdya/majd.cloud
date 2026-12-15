@@ -1,0 +1,96 @@
+/* Christmas touch, 1 Dec to 6 Jan only. The head script in Base.astro adds html.xmas in that window
+   (by the visitor's own date, so it switches itself on and off without a deploy).
+   Everything here is hidden outside the season. */
+html:not(.xmas) .xmas-only { display: none !important; }
+
+/* Snow: one fixed canvas above the page, never takes clicks. White crystals edged in the theme's --slab-line. */
+.snow { position: fixed; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
+
+/* A small hat sitting on the hero avatar's top-right corner. The SVG shares the avatar's box (viewBox 0 0 96 96)
+   and overflows it, so the white brim hugs the top edge, the rounded corner and the right edge exactly. */
+.hero__av { position: relative; display: inline-flex; flex: none; }
+html.xmas .hero__av { margin-right: 12px; } /* room for the pompom */
+.xmas-hat { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.xmas-hat__cone { fill: var(--red); }
+.xmas-hat__fur { fill: #fff; stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1; }
+.xmas-hat__edge, .xmas-hat__brim { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.xmas-hat__edge { stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 13; }
+.xmas-hat__brim { stroke: #fff; stroke-width: 11; }
+
+/* Snow switch: a row in the theme menu */
+.theme__menu .snow-pick { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; margin-top: 4px; padding-top: 10px; }
+.theme__menu .snow-pick i { box-shadow: none; width: 30px; justify-content: center; font-style: normal; font-size: 18px; color: var(--blue); }
+
+/* String of lights. One 44px tile of wire per bulb, so the wire's dips line up with the bulbs.
+   Bulb colours cycle cranberry, gold, pine, ice; each glows in its own colour. */
+.lights { --wire: color-mix(in srgb, var(--ink) 55%, transparent); display: flex; height: 30px; overflow: hidden; pointer-events: none; }
+.lights i { position: relative; flex: none; width: 44px; height: 30px; }
+.lights i::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; border-bottom: 1.5px solid var(--wire); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.lights i::after { content: ""; position: absolute; left: 18px; top: 13px; width: 8px; height: 13px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c); box-shadow: 0 0 6px 1px color-mix(in srgb, var(--c) 70%, transparent), inset 0 -3px 4px rgba(0, 0, 0, 0.18);
+  border-top: 3px solid color-mix(in srgb, var(--ink) 70%, #000); }
+.lights i:nth-child(4n + 1) { --c: #d8263a; }
+.lights i:nth-child(4n + 2) { --c: #f2b632; }
+.lights i:nth-child(4n + 3) { --c: #2f9e5c; }
+.lights i:nth-child(4n + 4) { --c: #cfe6ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .lights i::after { animation: twinkle 3.2s ease-in-out infinite; }
+  .lights i:nth-child(3n + 2)::after { animation-delay: -1.1s; }
+  .lights i:nth-child(3n + 3)::after { animation-delay: -2.2s; }
+  .lights i:nth-child(5n)::after { animation-duration: 2.4s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; box-shadow: none; } }
+}
+/* top: hangs from the top bar's bottom edge, full bleed */
+.lights--top { position: absolute; top: calc(100% - 1px); left: 50%; width: 100vw; transform: translateX(-50%); justify-content: center; }
+html.xmas body { overflow-x: clip; }
+/* headline: strung across over the hero title */
+.lights--headline { margin: -6px 0 6px; max-width: 34em; }
+/* make room under the top bar for the hanging bulbs */
+html.xmas .nav:has(.lights--top) ~ main .hero { padding-top: 46px; }
+
+
+/* Christmas tree emoji on the dock's back-to-top button (season.tree): replaces the arrow while the season is on */
+html.xmas .xmas-hide { display: none !important; }
+.dock__tree { font-size: 20px; line-height: 1; }
+
+/* Small emoji swaps (season.tree / gift / bell) */
+.theme__bell { font-size: 18px; line-height: 1; }
+.dock__contact .dock__tree { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
+
+/* Ornament hunt (season.hunt) */
+.orn { display: inline-grid; place-items: center; vertical-align: middle; width: 28px; height: 28px; margin: -6px 0 -6px 6px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transform-origin: 50% 10%; }
+.orn[hidden] { display: none !important; }
+.orn__ball { fill: var(--red); }
+.orn--gold .orn__ball { fill: #e2a722; }
+.orn__cap { fill: color-mix(in srgb, var(--ink) 55%, #c9a227); }
+.orn__hook { stroke: var(--muted); stroke-width: 1.2; }
+.orn__shine { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.6; stroke-linecap: round; }
+.orn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.orn--stage { position: absolute; z-index: 2; right: 3.5%; top: 48%; margin: 0; } /* the empty lower part of the Cloud lane */
+.sim__stage { position: relative; }
+.orn.is-got { pointer-events: none; animation: orn-got .45s var(--ease) forwards; }
+@keyframes orn-got { to { transform: translateY(-14px) scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .orn { animation: orn-swing 3.4s ease-in-out infinite; }
+  .orn:hover { animation-duration: .8s; }
+  @keyframes orn-swing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+}
+.dock__hunt { display: grid; justify-items: center; gap: 1px; padding: 6px 0 4px; font: 600 10px/1 var(--mono); color: var(--ink); cursor: help; }
+.dock__hunt[hidden] { display: none !important; }
+.dock__hunt.is-bump { animation: hunt-bump .5s var(--ease); }
+@keyframes hunt-bump { 40% { transform: scale(1.35); color: var(--red); } }
+.hunt-done { position: fixed; z-index: 30; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(92vw, 380px); padding: 20px 20px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--hi), var(--elev-2); text-align: center; }
+.hunt-done[hidden] { display: none !important; }
+.hunt-done__t { margin: 0 0 6px; font-weight: 700; font-size: 18px; }
+.hunt-done__b { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.hunt-done__x { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+
+/* Secret code (season.code): Santa's sleigh across the top of the page */
+.sleigh { position: fixed; z-index: 9; top: 18vh; left: 0; font-size: 34px; white-space: nowrap; pointer-events: none; transform: translateX(-110%) scaleX(-1); }
+.sleigh[hidden] { display: none !important; }
+.sleigh.is-flying { animation: sleigh 6s linear forwards; }
+@keyframes sleigh {
+  0% { transform: translate(-30vw, 6vh) scaleX(-1); }
+  50% { transform: translate(50vw, -2vh) scaleX(-1); }
+  100% { transform: translate(110vw, 4vh) scaleX(-1); }
+}

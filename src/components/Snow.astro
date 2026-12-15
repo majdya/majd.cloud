@@ -1,0 +1,81 @@
+---
+// Seasonal snow (Christmas touch). Hidden unless the head script set html.xmas.
+// Flakes are white crystals with a hairline edge, so they never read as the hero's traffic dots.
+// Light by design: few flakes, paused when the tab is hidden, off for reduced motion, switch in the theme menu.
+import "../styles/season.css";
+---
+<canvas class="snow xmas-only" aria-hidden="true"></canvas>
+<script>
+  const root = document.documentElement;
+  const canvas = document.querySelector<HTMLCanvasElement>("canvas.snow");
+  const ctx = canvas?.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const pick = document.querySelector<HTMLButtonElement>("[data-snow-pick]");
+  let on = true;
+  try { on = localStorage.getItem("snow") !== "off"; } catch {}
+
+  if (canvas && ctx && root.classList.contains("xmas")) {
+    type Flake = { x: number; y: number; r: number; vy: number; sway: number; ph: number; a: number };
+    let blizzard = false, w = 0, h = 0, dpr = 1, flakes: Flake[] = [], edge = "#8c93a6", raf = 0, last = 0;
+    const make = (y?: number): Flake => ({
+      x: Math.random() * w, y: y ?? Math.random() * h, r: 2 + Math.random() * 3.5,
+      vy: 14 + Math.random() * 26, sway: 6 + Math.random() * 14, ph: Math.random() * Math.PI * 2, a: 0.55 + Math.random() * 0.4,
+    });
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, Math.max(24, (w * h) / 26000))) * (blizzard ? 4 : 1);
+      while (flakes.length < n) flakes.push(make());
+      flakes.length = n;
+    };
+    const readColour = () => { edge = getComputedStyle(root).getPropertyValue("--slab-line").trim() || edge; };
+    // a six-armed crystal: white arms over a slightly wider edge stroke
+    const ARMS = [0, 1, 2].map((i) => [Math.cos((i * Math.PI) / 3), Math.sin((i * Math.PI) / 3)]);
+    const flake = (x: number, y: number, r: number, rot: number) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      ctx.beginPath();
+      for (const [c, s] of ARMS) { ctx.moveTo(-c * r, -s * r); ctx.lineTo(c * r, s * r); }
+      ctx.lineCap = "round";
+      ctx.strokeStyle = edge; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.restore();
+    };
+    const frame = (t: number) => {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy * dt * (blizzard ? 2.4 : 1); f.ph += dt * 0.8;
+        if (f.y - f.r > h) Object.assign(f, make(-4));
+        ctx.globalAlpha = f.a;
+        flake(f.x + Math.sin(f.ph) * f.sway, f.y, f.r, f.ph * 0.5);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => {
+      cancelAnimationFrame(raf); last = 0;
+      const live = (on || blizzard) && !reduce.matches && !document.hidden;
+      canvas.style.visibility = live ? "" : "hidden";
+      if (live) raf = requestAnimationFrame(frame);
+    };
+    const mark = () => pick?.setAttribute("aria-pressed", String(on));
+    size(); readColour(); mark(); run();
+    addEventListener("resize", size);
+    document.addEventListener("visibilitychange", run);
+    reduce.addEventListener?.("change", run);
+    new MutationObserver(readColour).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    // Secret code (season.code, SeasonFun.astro): a 10-second blizzard, even if the visitor switched snow off.
+    let calm = 0;
+    addEventListener("season:blizzard", () => {
+      blizzard = true; size(); run();
+      clearTimeout(calm);
+      calm = window.setTimeout(() => { blizzard = false; size(); run(); }, 10000);
+    });
+    pick?.addEventListener("click", () => {
+      on = !on;
+      try { on ? localStorage.removeItem("snow") : localStorage.setItem("snow", "off"); } catch {}
+      mark(); run();
+    });
+  }
+</script>
