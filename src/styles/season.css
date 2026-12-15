@@ -6,16 +6,16 @@ html:not(.xmas) .xmas-only { display: none !important; }
 /* Snow: one fixed canvas above the page, never takes clicks. White crystals edged in the theme's --slab-line. */
 .snow { position: fixed; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
 
-/* A small hat on the hero avatar's top-right corner (tilted outward, tip falling right), in the theme's accent colour */
+/* A small hat sitting on the hero avatar's top-right corner. The SVG shares the avatar's box (viewBox 0 0 96 96)
+   and overflows it, so the white brim hugs the top edge, the rounded corner and the right edge exactly. */
 .hero__av { position: relative; display: inline-flex; flex: none; }
-.xmas-hat { position: absolute; right: -18px; top: -20px; width: 46px; height: 40px; transform: rotate(24deg); transform-origin: 30% 90%; pointer-events: none; }
-@media (min-width: 720px) { .xmas-hat { right: -22px; top: -24px; width: 56px; height: 48px; } }
+html.xmas .hero__av { margin-right: 12px; } /* room for the pompom */
+.xmas-hat { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .xmas-hat__cone { fill: var(--red); }
 .xmas-hat__fur { fill: #fff; stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .xmas-hat { animation: xmas-hat 5s ease-in-out infinite; }
-  @keyframes xmas-hat { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(19deg); } }
-}
+.xmas-hat__edge, .xmas-hat__brim { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.xmas-hat__edge { stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 13; }
+.xmas-hat__brim { stroke: #fff; stroke-width: 11; }
 
 /* Snow switch: a row in the theme menu */
 .theme__menu .snow-pick { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; margin-top: 4px; padding-top: 10px; }
