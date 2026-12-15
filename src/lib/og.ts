@@ -1,4 +1,5 @@
 // Share images (Open Graph / Twitter cards), drawn at build time: 1200x630 PNGs at /og/<name>.png.
+// home, one per case study (/og/<slug>.png) and one per Writing post (/og/writing-<slug>.png).
 // Satori lays out the text with the site's fonts, resvg turns the SVG into a PNG. Nothing runs in the browser.
 // Colours are the default "Ink" theme from src/styles/base.css; keep them in step.
 import satori from "satori";
@@ -110,14 +111,23 @@ export function homeCard(p: Profile): Node {
 
 /** A case study card: company, title, summary and the first few technologies, centred above the footer. */
 export function studyCard(s: CaseStudy, p: Profile): Node {
-  const chips = s.technologies.slice(0, 6);
+  return articleCard(`Case study · ${s.name}`, s.title, s.summary, s.technologies, p);
+}
+
+/** A Writing post card: the same layout as a case study, with the post's tags as chips. */
+export function postCard(post: { title: string; summary: string; tags: string[] }, p: Profile): Node {
+  return articleCard("Writing", post.title, post.summary, post.tags, p);
+}
+
+function articleCard(kicker: string, title: string, summary: string, tags: string[], p: Profile): Node {
+  const chips = tags.slice(0, 6);
   return frame(
     h("div", { position: "absolute", left: 72, right: 72, top: 56, bottom: 96, flexDirection: "column", justifyContent: "center" },
       h("div", { alignItems: "center", gap: 18 }, monogram(56),
-        h("div", { fontFamily: "Martian Mono", fontSize: 20, color: C.muted }, `Case study · ${s.name}`)),
-      h("div", { marginTop: 34, fontSize: 68, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2.4, maxWidth: 1056 }, s.title),
-      h("div", { marginTop: 22, fontSize: 28, lineHeight: 1.4, color: C.muted, maxWidth: 960 }, s.summary),
-      h("div", { marginTop: 32, gap: 12, flexWrap: "wrap" }, ...chips.map((t) =>
+        h("div", { fontFamily: "Martian Mono", fontSize: 20, color: C.muted }, kicker)),
+      h("div", { marginTop: 34, fontSize: title.length > 42 ? 58 : 68, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2.4, maxWidth: 1056 }, title),
+      h("div", { marginTop: 22, fontSize: 28, lineHeight: 1.4, color: C.muted, maxWidth: 960 }, summary),
+      chips.length > 0 && h("div", { marginTop: 32, gap: 12, flexWrap: "wrap" }, ...chips.map((t) =>
         h("div", { fontFamily: "Martian Mono", fontSize: 18, padding: "9px 16px", borderRadius: 10, background: C.surface, border: `1.5px solid ${C.line}` }, t))),
     ),
     footer(`${p.name} · ${p.headline}`),

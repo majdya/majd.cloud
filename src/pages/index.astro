@@ -15,6 +15,8 @@ import LogTriage from "../components/LogTriage.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { loadContent } from "../lib/content";
 import { homeLd } from "../lib/seo";
+import PostCards from "../components/PostCards.astro";
+import { loadPosts } from "../lib/writing";
 import "../styles/case-studies.css";
 import "../styles/workflow.css";
 const content = await loadContent();
@@ -22,6 +24,7 @@ const { seo, profile, expertise, caseStudies, experience, earlier, education, wo
 const season = content.season?.enabled ? content.season : null;
 const hunt = !!season?.hunt;
 const studies = caseStudies.filter((c) => c.published);
+const posts = await loadPosts();
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 // `event` is the Umami custom event each button sends on click (see components/Analytics.astro).
 type Cta = { href: string; label: string; event: string };
@@ -118,6 +121,14 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
       {triage.length > 0 && <LogTriage incidents={triage} />}
     </section>
 
+    {posts.length > 0 && (
+      <section id="writing" class="section wrap">
+        <SectionHead title="Writing" lede="Notes on systems I've built: how they work and why they're shaped that way." />
+        <PostCards posts={posts.slice(0, 3)} location="home" />
+        <p><a href="/writing/">All writing</a></p>
+      </section>
+    )}
+
     {contact && <ContactForm contact={contact} profile={profile} />}
   </main>
   <footer id={contact ? undefined : "contact"} class="footer wrap">
@@ -126,6 +137,7 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
       <ProfileLink profile={profile} kind="linkedin" location="footer">LinkedIn</ProfileLink>
       <ProfileLink profile={profile} kind="github" location="footer">GitHub</ProfileLink>
       <ProfileLink profile={profile} kind="cv" location="footer">CV</ProfileLink>
+      {posts.length > 0 && <a href="/writing/">Writing</a>}
       <a href="/privacy/">Privacy</a>
       {hunt && <Ornament id="footer" tone="gold" />}
     </nav>

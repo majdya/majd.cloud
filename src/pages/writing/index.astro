@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import PostCards from "../../components/PostCards.astro";
+import { loadContent } from "../../lib/content";
+import { loadPosts } from "../../lib/writing";
+const { profile } = await loadContent();
+const posts = await loadPosts();
+const lede = "Notes on systems I've built: how they work, why they're shaped that way, and what I'd watch out for.";
+---
+<Base title={`Writing | ${profile.name}`} description={`Technical writing by ${profile.name}. ${lede}`}>
+  <main id="main" class="section wrap writing-index">
+    <a href="/">Home</a>
+    <h1>Writing</h1>
+    <p class="section__lede">{lede}</p>
+    <PostCards posts={posts} location="writing" />
+  </main>
+</Base>
+<style>
+  .writing-index h1 { margin: 12px 0 8px; font-size: clamp(30px, 7vw, 48px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import Chips from "../../components/Chips.astro";
+import { render } from "astro:content";
+import "../../styles/writing.css";
+import { loadContent } from "../../lib/content";
+import { loadPosts, postDate, readMinutes, type Post } from "../../lib/writing";
+import { postLd } from "../../lib/seo";
+export async function getStaticPaths() {
+  return (await loadPosts()).map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const content = await loadContent();
+const { title, summary, date, tags } = post.data;
+---
+<Base
+  title={`${title} | ${content.profile.name}`}
+  description={summary}
+  type="article"
+  image={`/og/writing-${post.id}.png`}
+  imageAlt={`${title}. ${summary}`}
+  jsonLd={postLd(post.data, post.id, content, Astro.site!, new URL(Astro.url.pathname, Astro.site))}
+>
+  <main id="main" class="wrap">
+    <article class="prose post">
+      <a href="/writing/">All writing</a>
+      <p class="post__meta"><time datetime={date.toISOString().slice(0, 10)}>{postDate(date)}</time> · {readMinutes(post.body)} min read</p>
+      <h1>{title}</h1>
+      <p class="post__summary">{summary}</p>
+      <div class="post__body"><Content /></div>
+      {tags.length > 0 && <footer class="post__foot"><Chips items={tags} label="Topics" /></footer>}
+    </article>
+  </main>
+</Base>
