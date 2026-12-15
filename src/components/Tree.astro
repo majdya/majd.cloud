@@ -1,0 +1,28 @@
+---
+// A Christmas tree drawn in the site's own language: a graph of nodes and edges, each node wired to the two below it,
+// with ornaments that twinkle and a packet that runs down from the star. Shown only in season (html.xmas), flag season.tree.
+const rows = [[48], [38, 58], [28, 48, 68], [18, 38, 58, 78], [8, 28, 48, 68, 88]].map((xs, r) => xs.map((x) => ({ x, y: 22 + r * 18 })));
+const edges: string[] = [];
+rows.slice(0, -1).forEach((row, r) => row.forEach((n, i) => {
+  for (const b of [rows[r + 1][i], rows[r + 1][i + 1]]) edges.push(`M${n.x} ${n.y}L${b.x} ${b.y}`);
+}));
+// which nodes are ornaments, and their colour
+const ORN: Record<string, string> = { "1-0": "red", "2-2": "gold", "3-1": "gold", "3-3": "red", "4-0": "gold", "4-2": "red", "4-4": "gold" };
+const star = Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 3.4 : 8;
+  return `${(48 + r * Math.cos(a)).toFixed(1)},${(9 + r * Math.sin(a)).toFixed(1)}`;
+}).join(" ");
+// the packet's route: star, then down the left-right zigzag to the base
+const route = "M48 22L38 40L48 58L38 76L48 94";
+---
+<svg class="tree xmas-only" viewBox="0 0 96 116" aria-hidden="true">
+  <path class="tree__edge" d={edges.join("")} />
+  <rect class="tree__trunk" x="42" y="99" width="12" height="13" rx="2" />
+  <rect class="tree__base" x="30" y="110" width="36" height="5" rx="2.5" />
+  {rows.flatMap((row, r) => row.map((n, i) => {
+    const o = ORN[`${r}-${i}`];
+    return <circle class={o ? `tree__orn tree__orn--${o}` : "tree__node"} cx={n.x} cy={n.y} r={o ? 4.6 : 3.4} style={o ? `--d:${(r * 0.7 + i * 0.45) % 2.4}s` : undefined} />;
+  }))}
+  <circle class="tree__packet" r="2.6" style={`offset-path: path("${route}")`} />
+  <polygon class="tree__star" points={star} />
+</svg>

@@ -37,6 +37,8 @@ export interface Season {
   snow: boolean;
   /** The hat on the hero avatar. */
   hat: boolean;
+  /** A node-graph Christmas tree at the end of the hero name row. */
+  tree?: boolean;
   /** String of lights: "top" (under the top bar), "headline" (over the hero title) or "" for none. */
   lights: "top" | "headline" | "";
 }

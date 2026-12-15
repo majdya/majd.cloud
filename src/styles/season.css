@@ -47,3 +47,23 @@ html.xmas body { overflow-x: clip; }
 .lights--headline { margin: -6px 0 6px; max-width: 34em; }
 /* make room under the top bar for the hanging bulbs */
 html.xmas .nav:has(.lights--top) ~ main .hero { padding-top: 46px; }
+
+/* Christmas tree (season.tree): a node graph in the theme's structure colour, at the far end of the hero name row */
+.tree { flex: none; width: 66px; height: 80px; margin-left: auto; overflow: visible; }
+@media (min-width: 720px) { .tree { width: 84px; height: 102px; } }
+.tree__edge { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; opacity: 0.85; }
+.tree__node { fill: var(--surface); stroke: var(--blue); stroke-width: 2; }
+.tree__orn { stroke: var(--surface); stroke-width: 1.5; }
+.tree__orn--red { fill: var(--red); }
+.tree__orn--gold { fill: #e2a722; }
+.tree__trunk { fill: color-mix(in srgb, #7a4a24 80%, var(--ink)); }
+.tree__base { fill: var(--ink); opacity: 0.85; }
+.tree__star { fill: #f2b632; stroke: color-mix(in srgb, #f2b632 60%, #000); stroke-width: 0.8; stroke-linejoin: round; }
+.tree__packet { fill: var(--red); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tree__orn { animation: tree-glow 2.4s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }
+  @keyframes tree-glow { 50% { opacity: 0.45; } }
+  .tree__star { transform-box: fill-box; transform-origin: center; animation: tree-star 3s ease-in-out infinite; }
+  @keyframes tree-star { 50% { transform: scale(1.15); filter: drop-shadow(0 0 3px #f2b632); } }
+  .tree__packet { animation: av-run 3.6s cubic-bezier(.45, 0, .55, 1) infinite 1s; }
+}
