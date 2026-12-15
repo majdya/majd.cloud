@@ -1,22 +1,19 @@
 ---
-// Local content editor. It saves through the dev-only /api/content route, so it works
-// while `npm run dev` runs on your machine and shows a notice on the deployed site.
+// Local content editor, served at /admin by `npm run dev` only (see scripts/admin-route.mjs).
+// It saves through the dev-only /api/content route. Production builds don't include this page.
 import Base from "../layouts/Base.astro";
 import AdminEditor from "../components/AdminEditor.astro";
-const isDev = import.meta.env.DEV;
 ---
 <Base title="Edit content | majd.cloud" noindex nav={false} analytics={false}>
   <main id="main" class="wrap admin">
     <header class="admin__bar">
       <div>
         <h1>Edit content</h1>
-        <p class="muted" id="status" role="status">{isDev ? "Loading your content…" : ""}</p>
+        <p class="muted" id="status" role="status">Loading your content…</p>
       </div>
-      {isDev && <div class="btns"><a class="btn btn--ghost" href="/" target="_blank">Open site</a><button class="btn btn--primary" id="save" type="button" disabled>Save changes</button></div>}
+      <div class="btns"><a class="btn btn--ghost" href="/" target="_blank">Open site</a><button class="btn btn--primary" id="save" type="button" disabled>Save changes</button></div>
     </header>
-    {isDev ? <AdminEditor /> : (
-      <p>Editing works on your computer: run <code>npm run dev</code> and open <code>localhost:4321/admin</code>. Saving writes <code>src/data/content.json</code>; commit and push it to publish.</p>
-    )}
+    <AdminEditor />
   </main>
 </Base>
 

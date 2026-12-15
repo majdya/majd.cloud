@@ -716,5 +716,21 @@
     ],
     "success": "Thanks, your message is in. I'll reply to the email you gave."
   },
-  "workflowStudy": "how-this-site-was-built"
+  "workflowStudy": "how-this-site-was-built",
+  "season": {
+    "enabled": true,
+    "name": "xmas",
+    "from": "12-01",
+    "to": "01-06",
+    "theme": true,
+    "snow": true,
+    "hat": true,
+    "tree": true,
+    "gift": true,
+    "bell": true,
+    "star": true,
+    "hunt": true,
+    "code": true,
+    "lights": "top"
+  }
 }

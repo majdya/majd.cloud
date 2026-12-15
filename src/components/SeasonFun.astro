@@ -1,0 +1,69 @@
+---
+// Christmas extras that need a script: the ornament hunt (season.hunt) and the secret codes (season.code).
+// Only rendered when a flag is on, and only active while the season is on (html.xmas).
+import type { Season } from "../lib/content-types";
+interface Props { season: Season }
+const { season } = Astro.props;
+---
+{season.hunt && (
+  <div class="hunt-done xmas-only" role="dialog" aria-labelledby="hunt-done-t" hidden>
+    <button type="button" class="hunt-done__x" aria-label="Close">×</button>
+    <p id="hunt-done-t" class="hunt-done__t">🎉 You found all the ornaments!</p>
+    <p class="hunt-done__b">Thanks for looking this closely. I pay the same attention to the systems I build. Happy holidays!</p>
+    <a class="btn btn--primary" href="/#contact" data-umami-event="contact-click" data-umami-event-location="ornament-hunt">Get in touch</a>
+  </div>
+)}
+<div class="sleigh" aria-hidden="true" hidden>🦌🦌🛷🎅</div>
+<script define:vars={{ hunt: !!season.hunt, code: !!season.code }} is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains("xmas")) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // --- Ornament hunt: collect every .orn on the page; the dock shows the count.
+    const orns = [...document.querySelectorAll("[data-orn]")];
+    if (hunt && orns.length) {
+      let found = [];
+      try { found = JSON.parse(localStorage.getItem("ornaments") || "[]"); } catch (e) {}
+      const total = orns.length;
+      const counter = document.querySelector("[data-hunt]");
+      const done = document.querySelector(".hunt-done");
+      const show = () => {
+        orns.forEach((o) => { o.hidden = found.includes(o.dataset.orn); });
+        if (counter) { counter.hidden = false; counter.querySelector("b").textContent = `${found.length}/${total}`; counter.title = found.length === total ? "All ornaments found!" : `Ornaments found: ${found.length} of ${total}. They're hidden around the page.`; }
+      };
+      orns.forEach((o) => o.addEventListener("click", () => {
+        if (found.includes(o.dataset.orn)) return;
+        found.push(o.dataset.orn);
+        try { localStorage.setItem("ornaments", JSON.stringify(found)); } catch (e) {}
+        o.classList.add("is-got");
+        setTimeout(show, reduce.matches ? 0 : 450);
+        if (counter) { counter.classList.remove("is-bump"); void counter.offsetWidth; counter.classList.add("is-bump"); }
+        if (found.length === total && done) {
+          done.hidden = false;
+          window.umami?.track?.("ornament-hunt-complete");
+        }
+      }));
+      done?.querySelector(".hunt-done__x").addEventListener("click", () => (done.hidden = true));
+      show();
+    }
+
+    // --- Secret codes: type "xmas" or the Konami code for a blizzard and Santa's sleigh across the top of the page.
+    if (code) {
+      const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+      let keys = [];
+      const sleigh = document.querySelector(".sleigh");
+      const go = () => {
+        window.dispatchEvent(new CustomEvent("season:blizzard"));
+        if (reduce.matches || !sleigh) return;
+        sleigh.hidden = false; sleigh.classList.remove("is-flying"); void sleigh.offsetWidth; sleigh.classList.add("is-flying");
+        setTimeout(() => (sleigh.hidden = true), 6200);
+      };
+      addEventListener("keydown", (e) => {
+        if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+        keys = [...keys, e.key.toLowerCase()].slice(-10);
+        if (keys.join() === KONAMI.join() || keys.slice(-4).join("") === "xmas") { keys = []; go(); }
+      });
+    }
+  })();
+</script>

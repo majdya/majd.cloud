@@ -1,0 +1,12 @@
+---
+// A string of Christmas lights (content.json season.lights). Hidden unless the season is on (html.xmas).
+// "top" hangs it from the bottom edge of the sticky top bar, across the full width; "headline" strings it over the hero title.
+// Bulbs are plain elements on a repeating wire; they twinkle in turn unless the visitor asked for less motion.
+import "../styles/season.css";
+interface Props { place: "top" | "headline" }
+const { place } = Astro.props;
+const count = place === "top" ? 60 : 24; // enough for a 2560px screen; extra bulbs are clipped
+---
+<div class={`lights lights--${place} xmas-only`} aria-hidden="true">
+  {Array.from({ length: count }, () => <i></i>)}
+</div>

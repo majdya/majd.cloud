@@ -11,6 +11,9 @@ function validate(data) {
   for (const k of KEYS) if (!(k in data)) return `Missing section "${k}".`;
   for (const c of data.caseStudies) if (!/^[a-z0-9-]+$/.test(c.slug || "")) return `Case study "${c.name || c.title}" needs a slug of lowercase letters, numbers and dashes.`;
   for (const j of data.experience) if (!/^\d{4}-\d{2}$/.test(j.start || "") || (j.end && !/^\d{4}-\d{2}$/.test(j.end))) return `Job "${j.title}" needs dates as YYYY-MM (leave end empty for a current role).`;
+  const z = data.season;
+  if (z?.enabled && (!/^\d{2}-\d{2}$/.test(z.from || "") || !/^\d{2}-\d{2}$/.test(z.to || ""))) return "Seasonal decorations need From and To as MM-DD.";
+  if (z && z.lights && !["top", "headline"].includes(z.lights)) return 'String of lights must be "top", "headline" or empty.';
   return null;
 }
 
