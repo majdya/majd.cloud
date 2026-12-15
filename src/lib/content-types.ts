@@ -28,6 +28,18 @@ export interface BuildNote { pr: number; title: string; merged: string; ai: stri
 export interface TriageIncident { name: string; lines: { text: string; group: number }[]; groups: { title: string; body: string }[]; cause: string; next: string; confirm: string }
 /** The contact form. Topics show as pick-one chips; an empty list hides them. */
 export interface Contact { title: string; lede: string; topics?: string[]; success: string }
+/** Seasonal decorations (Christmas). Each piece is a flag, so they can be switched on again next year.
+ *  from/to are "MM-DD" by the visitor's own date (a window may wrap the new year). Outside it nothing shows. */
+export interface Season {
+  enabled: boolean; name: "xmas"; from: string; to: string;
+  /** Christmas colour theme as the default while the season is on (a visitor's own pick still wins). */
+  theme: boolean;
+  snow: boolean;
+  /** The hat on the hero avatar. */
+  hat: boolean;
+  /** String of lights: "top" (under the top bar), "headline" (over the hero title) or "" for none. */
+  lights: "top" | "headline" | "";
+}
 export interface Content {
   seo: Seo; profile: Profile; expertise: Expertise[]; caseStudies: CaseStudy[];
   experience: Job[]; earlier: string; education: Education[]; workflow: Step[];
@@ -38,4 +50,6 @@ export interface Content {
   triage?: TriageIncident[];
   /** The contact form at the end of the home page. Missing hides it. */
   contact?: Contact;
+  /** Seasonal decorations. Missing or enabled:false shows none. */
+  season?: Season;
 }

@@ -26,7 +26,9 @@ const {
   description = "Majd Yaqub, Senior Full-Stack Platform Engineer: UI, APIs, distributed systems and cloud.",
   image = "/og/home.png", imageAlt = "Majd Yaqub, Senior Full-Stack Platform Engineer. UI, APIs, Distributed Systems, Cloud.",
 } = Astro.props;
-const { profile } = await loadContent();
+const { profile, season: rawSeason } = await loadContent();
+// Seasonal flags (content.json "season"). The date window is checked in the visitor's browser, so it turns itself on and off.
+const season = rawSeason?.enabled ? rawSeason : null;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---
@@ -60,14 +62,23 @@ const imageUrl = new URL(image, Astro.site);
     <meta name="theme-color" content="#f4f3ef" />
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
     <meta name="color-scheme" content="light" />
-    <script is:inline>
-      // Before the first paint: apply a saved colour theme (Ink when none), and turn on scroll reveals
+    <script is:inline define:vars={{ season }}>
+      // Before the first paint: switch on the season's decorations inside its date window (?season=xmas previews them),
+      // apply a saved colour theme (else the season's theme, else Ink), and turn on scroll reveals
       // only when JavaScript runs and the visitor hasn't asked for less motion.
-      try { const t = localStorage.getItem("theme"); if (["dark", "brass", "copper"].includes(t)) document.documentElement.dataset.theme = t; } catch (e) {}
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal");
-      // Christmas touch from 1 Dec to 6 Jan, by the visitor's date. ?season=xmas previews it any day.
-      const d = new Date();
-      if (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) || location.search.includes("season=xmas")) document.documentElement.classList.add("xmas");
+      const root = document.documentElement;
+      let festive = false;
+      if (season) {
+        const d = new Date(), now = (d.getMonth() + 1) * 100 + d.getDate();
+        const from = +season.from.replace("-", ""), to = +season.to.replace("-", "");
+        festive = (from <= to ? now >= from && now <= to : now >= from || now <= to) || location.search.includes("season=" + season.name);
+        if (festive) root.classList.add(season.name);
+      }
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      if (["dark", "brass", "copper"].includes(saved) || (saved === "xmas" && festive)) root.dataset.theme = saved;
+      else if (!saved && festive && season.theme) root.dataset.theme = "xmas";
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("reveal");
     </script>
     <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -75,10 +86,10 @@ const imageUrl = new URL(image, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {nav && <Nav name={profile.name} />}
+    {nav && <Nav name={profile.name} season={season} />}
     <slot />
     <Dock />
-    <Snow />
+    {season?.snow && <Snow />}
     {analytics && import.meta.env.PROD && <Engagement />}
     {analytics && <LeadPrompt />}
     <script>

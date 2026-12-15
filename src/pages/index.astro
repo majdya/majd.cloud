@@ -8,6 +8,7 @@ import Timeline from "../components/Timeline.astro";
 import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
 import Avatar from "../components/Avatar.astro";
+import Lights from "../components/Lights.astro";
 import BuildTrail from "../components/BuildTrail.astro";
 import LogTriage from "../components/LogTriage.astro";
 import ContactForm from "../components/ContactForm.astro";
@@ -17,6 +18,7 @@ import "../styles/case-studies.css";
 import "../styles/workflow.css";
 const content = await loadContent();
 const { seo, profile, expertise, caseStudies, experience, earlier, education, workflow, siteRepo, buildNotes = [], triage = [], contact } = content;
+const season = content.season?.enabled ? content.season : null;
 const studies = caseStudies.filter((c) => c.published);
 // Primary call to action: the strongest link that exists. Empty fields simply hide their button.
 // `event` is the Umami custom event each button sends on click (see components/Analytics.astro).
@@ -39,16 +41,20 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
         <div class="hero__id">
           <span class="hero__av">
             <Avatar name={profile.name} photo={profile.photo} variant={profile.avatar} />
-            <svg class="xmas-hat xmas-only" viewBox="0 0 96 96" aria-hidden="true">
-              {/* Drawn in the avatar's own 96-unit box: the brim follows its top edge, rounded corner (r 22) and right edge */}
+            {season?.hat && <svg class="xmas-hat xmas-only" viewBox="0 0 96 96" aria-hidden="true">
+              {/* Drawn in the avatar's own 96-unit box: the brim follows its top edge, rounded corner (r 22) and right edge,
+                  then the whole hat is nudged 7 units down and in so it sits slightly over the corner */}
+              <g transform="translate(-7 7)">
               <path class="xmas-hat__cone" d="M46 0 C54 -22 86 -32 108 -24 C118 -20 123 -10 121 0 C117 -6 113 -8 108 -6 C109 14 106 34 100 52 H96 V22 A22 22 0 0 0 74 0 Z" />
               <circle class="xmas-hat__fur" cx="121" cy="4" r="6" />
               <path class="xmas-hat__edge" d="M46 0 H74 A22 22 0 0 1 96 22 V52" />
               <path class="xmas-hat__brim" d="M46 0 H74 A22 22 0 0 1 96 22 V52" />
-            </svg>
+              </g>
+            </svg>}
           </span>
           <span class="hero__name">{profile.name}</span>
         </div>
+        {season?.lights === "headline" && <Lights place="headline" />}
         <h1>{profile.headline.split(" ").map((w, i) => <>{i > 0 && " "}<span class="nowrap">{w}</span></>)}</h1>
         <p class="hero__sub">{profile.subheadline.split(" · ").map((w, i) => <>{i > 0 && " · "}<span class="nowrap">{w}</span></>)}</p>
         <p class="hero__intro">{profile.intro}</p>

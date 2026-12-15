@@ -678,5 +678,15 @@
       "Something else"
     ],
     "success": "Thanks, your message is in. I'll reply to the email you gave."
+  },
+  "season": {
+    "enabled": true,
+    "name": "xmas",
+    "from": "12-01",
+    "to": "01-06",
+    "theme": true,
+    "snow": true,
+    "hat": true,
+    "lights": "top"
   }
 }
