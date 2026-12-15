@@ -78,7 +78,7 @@ Every page has a canonical URL, a description, Open Graph and Twitter card tags,
 - `src/pages/index.astro`: the home page
 - `src/pages/work/[slug].astro`: one page per published case study
 - `src/pages/writing/`: the Writing index and one page per post (see Writing below)
-- `src/pages/admin.astro`: the local content editor
+- `src/admin/admin.astro`: the local content editor, added to `npm run dev` only by `scripts/admin-route.mjs` (production has no /admin)
 - `src/lib/content.ts`, `src/lib/content-types.ts`, `src/lib/sources/`: content loading, schema and sources
 - `src/components/Mesh.astro`: the interactive pipeline in the hero (paused for visitors who prefer reduced motion)
 - `src/components/Expertise.astro`: the expertise stack

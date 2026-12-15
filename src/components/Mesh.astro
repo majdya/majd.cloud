@@ -19,6 +19,7 @@ import "../styles/hero-animation.css";
   </div>
   <div class="sim__stage">
     <svg class="mesh" viewBox="0 0 680 548" role="group" aria-label="Interactive simulation of a request moving through UI, APIs, distributed systems and cloud, with an AI triage step on call"></svg>
+    <slot />
     <div class="sim__controls">
       <div class="sim__seg" role="group" aria-label="Traffic">
         <span class="sim__seglabel">Traffic</span>
@@ -46,7 +47,7 @@ import "../styles/hero-animation.css";
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   
   function makeSim(fig) {
-    const svg = fig.querySelector("svg");
+    const svg = fig.querySelector("svg.mesh");
     const bg = E("g", {}, svg), mid = E("g", {}, svg), top = E("g", {}, svg);
     const note = fig.querySelector(".sim__note");
     const s = { fig, svg, bg, mid, top, t: 0, movers: new Set(), timers: [], ticks: [], visible: true };

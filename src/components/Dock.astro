@@ -3,15 +3,24 @@
 // It shows as soon as the top of the page has scrolled out of view. While the contact form is on screen,
 // the Contact button folds away and only the arrow stays. Without JavaScript it stays hidden.
 import "../styles/dock.css";
+interface Props {
+  /** season.tree: a Christmas tree instead of the arrow while the season is on */ tree?: boolean;
+  /** season.gift: a gift instead of the envelope on Contact */ gift?: boolean;
+  /** season.hunt: the ornament counter (filled in by SeasonFun.astro) */ hunt?: boolean;
+}
+const { tree = false, gift = false, hunt = false } = Astro.props;
 const onHome = Astro.url.pathname === "/";
 ---
 <div class="dock" data-dock>
+  {hunt && onHome && <span class="dock__hunt xmas-only" data-hunt hidden><svg viewBox="0 0 20 24" width="12" height="14" aria-hidden="true"><rect x="7" y="2" width="6" height="4" rx="1" fill="currentColor" opacity=".6" /><circle cx="10" cy="14" r="8" fill="var(--red)" /></svg><b>0/5</b></span>}
   <a class="dock__top" href="#" aria-label="Back to top" title="Back to top" tabindex="-1">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    <svg class={tree ? "xmas-hide" : undefined} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    {tree && <span class="dock__tree xmas-only" aria-hidden="true">🎄</span>}
   </a>
   <i class="dock__sep" aria-hidden="true"></i>
   <a class="dock__contact" href={onHome ? "#contact" : "/#contact"} aria-label="Contact" title="Contact" tabindex="-1" data-umami-event="contact-click" data-umami-event-location="dock">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+    <svg class={gift ? "xmas-hide" : undefined} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+    {gift && <span class="dock__tree xmas-only" aria-hidden="true">🎁</span>}
   </a>
 </div>
 <script>

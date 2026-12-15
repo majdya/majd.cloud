@@ -59,6 +59,15 @@
   --slab-line: #86a094; --slab-l: #e7ece8; --slab-r: #cfd9d3; --base-side: #1d2b25;
   --code-fg: #cfd9d3; --code-dim: #86a094; --shadow: rgba(15, 26, 22, 0.16);
 }
+/* Christmas: pine green structure, cranberry accent on warm cream. Default while the season flag is on (content.json "season"). */
+[data-theme="xmas"] {
+  color-scheme: light;
+  --bg: #f6f2e9; --surface: #fffdf8; --ink: #13201a; --muted: #59625c; --line: #ddd5c6;
+  --blue: #1d4a35; --blue-tint: #e2ebe5; --red: #b8202f; --red-hover: #961a27; --red-tint: #f6dfe0;
+  --nav-bg: rgba(246, 242, 233, 0.9); --lay: #ede8dd;
+  --slab-line: #8aa093; --slab-top: #fffdf8; --slab-l: #e8ece6; --slab-r: #d1dbd3; --base-side: #1b2a23;
+  --code-fg: #d6dccf; --code-dim: #8aa093; --shadow: rgba(19, 32, 26, 0.16);
+}
 /* Midnight: the dark theme, only when picked */
 [data-theme="dark"] {
   color-scheme: dark;

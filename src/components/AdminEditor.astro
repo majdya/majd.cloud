@@ -79,6 +79,21 @@
       { key: "icon", label: "Icon", kind: "text", hint: "screen, server, stream, database, cloud, layers, pulse, route, sensor, eye, pencil, spark, search, shield, cap, briefcase" },
       { key: "body", label: "Description", kind: "textarea", wide: true },
     ], blank: { title: "", body: "", icon: "" } },
+    { key: "season", title: "Seasonal decorations (Christmas)", single: true, fields: [
+      { key: "enabled", label: "On", kind: "check", hint: "Master switch. Off shows none of the pieces below" },
+      { key: "from", label: "From", kind: "text", hint: "MM-DD, by the visitor's date, e.g. 12-01" },
+      { key: "to", label: "To", kind: "text", hint: "MM-DD, may wrap the new year, e.g. 01-06" },
+      { key: "theme", label: "Christmas colours as the default theme", kind: "check" },
+      { key: "snow", label: "Snow", kind: "check" },
+      { key: "hat", label: "Hat on the avatar", kind: "check" },
+      { key: "tree", label: "Christmas tree on the back-to-top button", kind: "check" },
+      { key: "gift", label: "Gift on the dock's Contact button", kind: "check" },
+      { key: "bell", label: "Bell on the theme-menu button", kind: "check" },
+      { key: "star", label: "Star as the browser tab icon", kind: "check" },
+      { key: "hunt", label: "Ornament hunt (5 hidden ornaments, counter, Get in touch at the end)", kind: "check", wide: true },
+      { key: "code", label: "Secret code: \"xmas\" or Konami brings a blizzard and Santa's sleigh", kind: "check", wide: true },
+      { key: "lights", label: "String of lights", kind: "text", hint: "top, headline, or empty for none" },
+    ]},
   ];
 
   const status = document.getElementById("status")!;
@@ -123,7 +138,8 @@
       if (s.text) {
         fs.append(el("div", { className: "item" }, fieldInput(data, { key: s.key, label: "One line under the timeline", kind: "textarea", wide: true })));
       } else if (s.single) {
-        fs.append(el("div", { className: "item" }, ...s.fields.map((f) => fieldInput(data[s.key], f))));
+        const obj = (data[s.key] ??= {});
+        fs.append(el("div", { className: "item" }, ...s.fields.map((f) => fieldInput(obj, f))));
       } else {
         const list: any[] = (data[s.key] ??= []);
         list.forEach((item, i) => {
