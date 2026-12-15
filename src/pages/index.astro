@@ -9,7 +9,6 @@ import Expertise from "../components/Expertise.astro";
 import Icon from "../components/Icon.astro";
 import Avatar from "../components/Avatar.astro";
 import Lights from "../components/Lights.astro";
-import Tree from "../components/Tree.astro";
 import BuildTrail from "../components/BuildTrail.astro";
 import LogTriage from "../components/LogTriage.astro";
 import ContactForm from "../components/ContactForm.astro";
@@ -54,7 +53,6 @@ const secondary = (hasDirect ? [{ href: "#work", label: "Case studies", event: "
             </svg>}
           </span>
           <span class="hero__name">{profile.name}</span>
-          {season?.tree && <Tree />}
         </div>
         {season?.lights === "headline" && <Lights place="headline" />}
         <h1>{profile.headline.split(" ").map((w, i) => <>{i > 0 && " "}<span class="nowrap">{w}</span></>)}</h1>

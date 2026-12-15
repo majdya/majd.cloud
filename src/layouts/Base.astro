@@ -2,6 +2,7 @@
 import "../styles/base.css";
 import "../styles/layout.css";
 import "../styles/reveal.css";
+import "../styles/season.css";
 import Nav from "../components/Nav.astro";
 import Dock from "../components/Dock.astro";
 import Analytics from "../components/Analytics.astro";
@@ -88,7 +89,7 @@ const imageUrl = new URL(image, Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     {nav && <Nav name={profile.name} season={season} />}
     <slot />
-    <Dock />
+    <Dock tree={!!season?.tree} />
     {season?.snow && <Snow />}
     {analytics && import.meta.env.PROD && <Engagement />}
     {analytics && <LeadPrompt />}
