@@ -8,18 +8,19 @@ import SectionHead from "./SectionHead.astro";
 import ProfileLink from "./ProfileLink.astro";
 interface Props { contact: Contact; profile: Profile }
 const { contact, profile } = Astro.props;
-const { email, linkedinUrl, githubUrl } = profile;
+const { email, linkedinUrl, githubUrl, cvUrl } = profile;
 const topics = contact.topics ?? [];
 ---
 <section id="contact" class="section wrap contact">
   <div class="contact__intro">
     <SectionHead title={contact.title} lede={contact.lede} />
-    {(email || linkedinUrl || githubUrl) && (
+    {(email || linkedinUrl || githubUrl || cvUrl) && (
       <p class="contact__alt">
         <span>Or reach me directly</span>
         <ProfileLink profile={profile} kind="email" location="contact">{email}</ProfileLink>
         <ProfileLink profile={profile} kind="linkedin" location="contact">LinkedIn</ProfileLink>
         <ProfileLink profile={profile} kind="github" location="contact">GitHub</ProfileLink>
+        <ProfileLink profile={profile} kind="cv" location="contact">CV (PDF)</ProfileLink>
       </p>
     )}
   </div>

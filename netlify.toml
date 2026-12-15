@@ -20,3 +20,10 @@
   for = "/og/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# The CV (/cv.pdf) is rebuilt from content on every deploy at the same URL: cache it for a day, and give it a readable file name.
+[[headers]]
+  for = "/cv.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Disposition = 'inline; filename="Majd-Yaqub-CV.pdf"'

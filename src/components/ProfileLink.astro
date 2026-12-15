@@ -3,10 +3,12 @@
 // event names and rel values live in one place. Renders nothing when that profile field is empty.
 import type { Profile } from "../lib/content-types";
 type Kind = "cv" | "email" | "linkedin" | "github";
-interface Props { profile: Pick<Profile, "cvUrl" | "email" | "linkedinUrl" | "githubUrl">; kind: Kind; location: string; class?: string }
+interface Props { profile: Pick<Profile, "name" | "cvUrl" | "email" | "linkedinUrl" | "githubUrl">; kind: Kind; location: string; class?: string }
 const { profile, kind, location, class: cls } = Astro.props;
 const href = { cv: profile.cvUrl, email: profile.email && `mailto:${profile.email}`, linkedin: profile.linkedinUrl, github: profile.githubUrl }[kind];
 const event = { cv: "cv-download", email: "email-click", linkedin: "linkedin-click", github: "github-click" }[kind];
+// The CV is built by this site (src/pages/cv.pdf.ts), so it can be saved under a readable file name.
+const download = kind === "cv" && href?.startsWith("/") ? `${profile.name.replace(/\s+/g, "-")}-CV.pdf` : undefined;
 const rel = kind === "linkedin" || kind === "github" ? "me noopener" : undefined;
 ---
-{href && <a class={cls} href={href} rel={rel} data-umami-event={event} data-umami-event-location={location}><slot /></a>}
+{href && <a class={cls} href={href} rel={rel} download={download} data-umami-event={event} data-umami-event-location={location}><slot /></a>}
